@@ -301,6 +301,8 @@ export const pool = pgTable(
       .references(() => category.id),
     ordinal: integer('ordinal').notNull(),
     isWalkover: boolean('is_walkover').notNull(),
+    /** Number the team pinned for a pool whose only participant plays nobody; null = automatic. */
+    displayNo: integer('display_no'),
     metrics: jsonb('metrics').notNull(),
     explanation: jsonb('explanation').notNull(),
   },
@@ -309,6 +311,7 @@ export const pool = pgTable(
     unique('pool_ordinal_uq').on(t.revisionId, t.categoryId, t.ordinal),
     unique('pool_id_revision_uq').on(t.id, t.revisionId),
     check('pool_ordinal_ck', sql`${t.ordinal} >= 1`),
+    check('pool_display_no_ck', sql`${t.displayNo} is null or ${t.displayNo} >= 1`),
   ],
 );
 

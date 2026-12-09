@@ -10,6 +10,7 @@ import {
   type RawPoolRow,
   type ScheduleSlot,
 } from '@bagantkd/export';
+import { loadRevisionNumbering } from './revision-numbering.js';
 import { normalizeScheduleWeightClass, vocabularyKey } from '@bagantkd/intake';
 import type { RuleSet } from '@bagantkd/rules';
 import { categoryKeyDims, DomainError } from '@bagantkd/shared';
@@ -117,9 +118,10 @@ export async function loadExportModel(db: Db, revisionId: string): Promise<Expor
         pool_uid: string;
         ordinal: number;
         is_walkover: boolean;
+        display_no: number | null;
         explanation: unknown;
       }>(
-        `select id, category_id, pool_uid, ordinal, is_walkover, explanation
+        `select id, category_id, pool_uid, ordinal, is_walkover, display_no, explanation
          from pool where revision_id = $1 and category_id = any($2::uuid[]) order by ordinal`,
         [revisionId, categoryIds],
       )
@@ -130,6 +132,7 @@ export async function loadExportModel(db: Db, revisionId: string): Promise<Expor
     poolUid: p.pool_uid,
     ordinal: p.ordinal,
     isWalkover: p.is_walkover,
+    displayNo: p.display_no,
     warnings: Array.isArray(p.explanation)
       ? (p.explanation as readonly { message?: string; code?: string }[]).map(
           (e) => e.message ?? e.code ?? '',
@@ -228,7 +231,10 @@ export async function loadExportModel(db: Db, revisionId: string): Promise<Expor
     displayNo: m.display_no,
   }));
 
+  const numbering = await loadRevisionNumbering(db, revisionId, revision.draw_run_id);
+
   return buildExportModel({
+    numbering,
     tournament: {
       id: tournament.id,
       code: tournament.code,

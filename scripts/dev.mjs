@@ -7,6 +7,7 @@
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createInterface } from 'node:readline';
+import { createConnection } from 'node:net';
 import { existsSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -109,6 +110,36 @@ function runService(name, command, args, opts = {}) {
   }
   child.on('exit', (code, signal) => log(name, `exited (${code ?? signal})`));
   return child;
+}
+
+/** True when something already accepts connections on this local port. */
+function portInUse(port) {
+  return new Promise((resolve) => {
+    const socket = createConnection({ port, host: '127.0.0.1' });
+    socket.once('connect', () => {
+      socket.destroy();
+      resolve(true);
+    });
+    socket.once('error', () => resolve(false));
+  });
+}
+
+// An older `pnpm dev` left running (API, web or especially the export worker) keeps serving OLD code
+// and can pick up export jobs, producing PDFs that differ from what the screen shows. Refuse to start
+// on top of it.
+const busy = [];
+for (const [name, port] of [
+  ['API', 3000],
+  ['web', webPort],
+]) {
+  if (await portInUse(port)) busy.push(`${name} (port ${port})`);
+}
+if (busy.length > 0) {
+  log(
+    'setup',
+    `Masih ada pnpm dev lama yang berjalan: ${busy.join(', ')}. Tutup dulu semua terminal pnpm dev yang lama (Ctrl+C sampai berhenti total), lalu jalankan lagi.`,
+  );
+  process.exit(1);
 }
 
 ensureLocalEnv();

@@ -58,7 +58,7 @@ describe('BracketView', () => {
     expect(document.querySelectorAll('.bracket-children')).toHaveLength(31);
   });
 
-  it('a genuine bye pairing (a real entry with no opponent at all) renders only the real entry, no BYE placeholder row, and carries its own "No." field', () => {
+  it('a genuine bye pairing (a real entry with no opponent at all) renders only the real entry, no BYE placeholder row and no "No." field of its own', () => {
     // A realistic shape: a 3-real-entry pool padded to 4 slots, so round-1 match 1 is a bye
     // (e1 vs nobody) while round-1 match 2 and the round-2 final are ordinary played matches.
     const bracket = buildBracket(4);
@@ -77,8 +77,9 @@ describe('BracketView', () => {
     expect(screen.queryByText('BYE')).not.toBeInTheDocument();
     // Only one name row is rendered for the bye match (the real entry), not a boxed pair.
     expect(document.querySelectorAll('[data-row-key^="1-1-"]')).toHaveLength(1);
-    // A participant with no opponent still gets a number of its own.
-    expect(document.querySelector('[data-match-key="1-1"] [class*="match-display-no"]')).not.toBeNull();
+    // No "No." field for a match nobody actually played -- the real entry's line runs straight
+    // through into the match it actually plays instead.
+    expect(document.querySelector('[data-match-key="1-1"] [class*="match-display-no"]')).toBeNull();
     // The real, played final still gets its own "No." field as usual.
     expect(document.querySelector('[data-match-key="2-1"] [class*="match-display-no"]')).not.toBeNull();
     // The bye match (1-1) reads as "sat out this round" -- it renders BELOW the real pairing (1-2)
@@ -144,5 +145,24 @@ describe('SoloEntryView', () => {
     expect(screen.getByText('Kota Satu')).toBeInTheDocument();
     expect(screen.getByText('Putri')).toBeInTheDocument();
     expect(screen.getByTestId('solo-entry').textContent).toContain('12');
+  });
+
+  it('lets the team type the number of a lone participant, saving on blur and clearing back to automatic', () => {
+    const onSaveNumber = vi.fn();
+    const { rerender } = render(
+      <SoloEntryView entry={entry} number={73} editable onSaveNumber={onSaveNumber} />,
+    );
+    const input = screen.getByLabelText('Nomor partai peserta tanpa lawan');
+    expect(input).toHaveAttribute('placeholder', '73');
+    fireEvent.change(input, { target: { value: '5' } });
+    fireEvent.blur(input);
+    expect(onSaveNumber).toHaveBeenCalledWith(5);
+    rerender(
+      <SoloEntryView entry={entry} number={5} pinnedNumber={5} editable onSaveNumber={onSaveNumber} />,
+    );
+    const again = screen.getByLabelText('Nomor partai peserta tanpa lawan');
+    fireEvent.change(again, { target: { value: '' } });
+    fireEvent.blur(again);
+    expect(onSaveNumber).toHaveBeenLastCalledWith(null);
   });
 });

@@ -10,6 +10,7 @@ export * from './export-source.js';
 export * from './intake-repository.js';
 export * from './match-code-repository.js';
 export * from './nik-crypto.js';
+export * from './revision-numbering.js';
 export * from './rule-set-repository.js';
 export * from './sps-upload-repository.js';
 

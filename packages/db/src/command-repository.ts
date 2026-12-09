@@ -420,6 +420,15 @@ async function applyContent(
       await tx.query(`update match set display_no = $2 where id = $1`, [cmd.matchId, cmd.displayNo]);
       return { touchedPools: [] };
     }
+    case 'SET_POOL_DISPLAY_NO': {
+      const [pool] = await tx.query<{ id: string }>(
+        `select id from pool where revision_id = $1 and pool_uid = $2`,
+        [rev.id, cmd.poolUid],
+      );
+      if (!pool) return { rejected: 'POOL_NOT_FOUND', hard: [`pool ${cmd.poolUid} not found`] };
+      await tx.query(`update pool set display_no = $2 where id = $1`, [pool.id, cmd.displayNo]);
+      return { touchedPools: [] };
+    }
     case 'REGENERATE_POOL': {
       const [pool] = await tx.query<{ id: string }>(
         `select id from pool where revision_id = $1 and pool_uid = $2`,
@@ -713,6 +722,7 @@ async function applyOnce(tx: SqlExecutor, cmd: DrawCommand, actor: CommandActor)
   if (
     cmd.type !== 'LIFECYCLE' &&
     cmd.type !== 'SET_MATCH_DISPLAY_NO' &&
+    cmd.type !== 'SET_POOL_DISPLAY_NO' &&
     !acceptsDrawCommands(rev.lifecycle as never)
   ) {
     return reject('REVISION_LOCKED', [`revision is ${rev.lifecycle}, not DRAFT`]);

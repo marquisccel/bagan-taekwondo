@@ -131,6 +131,35 @@ for (const backend of testBackends()) {
       expect(json).not.toMatch(/"\d{16}"/);
     });
 
+    it('prints exactly the numbers the team set: a pinned match number and a pinned lone-pool number reach the export model', async () => {
+      const before = await loadExportModel(db, revisionId);
+      const pools = before.categories.flatMap((c) => c.pools);
+      const withMatches = pools.find((p) => (p.bracket?.matches.length ?? 0) > 0);
+      const [match] = await db.query<{ id: string }>(
+        `select m.id from match m where m.revision_id = $1 order by m.round desc, m.position limit 1`,
+        [revisionId],
+      );
+      expect(withMatches).toBeDefined();
+      await db.query(`update match set display_no = 91 where id = $1`, [match?.id]);
+      const lone = pools.find((p) => p.soloDisplayNo !== null);
+      if (lone) await db.query(`update pool set display_no = 92 where id = $1`, [lone.id]);
+
+      const after = await loadExportModel(db, revisionId);
+      const printed = after.categories.flatMap((c) => c.pools.flatMap((p) => p.bracket?.matches ?? []));
+      expect(printed.find((m) => m.resolvedDisplayNo === 91)).toBeDefined();
+      if (lone) {
+        const same = after.categories.flatMap((c) => c.pools).find((p) => p.id === lone.id);
+        expect(same?.soloDisplayNo).toBe(92);
+      }
+      const all = [
+        ...printed.map((m) => m.resolvedDisplayNo),
+        ...after.categories.flatMap((c) => c.pools.map((p) => p.soloDisplayNo)),
+      ].filter((n): n is number => n !== null);
+      expect(new Set(all).size).toBe(all.length);
+      await db.query(`update match set display_no = null where id = $1`, [match?.id]);
+      if (lone) await db.query(`update pool set display_no = null where id = $1`, [lone.id]);
+    });
+
     it('is deterministic: reading the same revision twice produces a deeply equal model', async () => {
       const [a, b] = await Promise.all([loadExportModel(db, revisionId), loadExportModel(db, revisionId)]);
       expect(a).toEqual(b);

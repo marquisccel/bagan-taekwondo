@@ -57,6 +57,8 @@ export interface RevisionNumberingPool {
   readonly categoryId: string;
   readonly ordinal: number;
   readonly memberCount: number;
+  /** Number the team pinned on a pool of one participant; null/absent = automatic. */
+  readonly displayNo?: number | null;
 }
 
 export interface RevisionNumberingMatch {
@@ -69,7 +71,7 @@ export interface RevisionNumberingMatch {
 }
 
 export interface RevisionNumbering {
-  /** Printed number of every match, including the bye of a pool with 2 or more participants. */
+  /** Printed number of every played match (a WALKOVER match is never in here). */
   readonly byMatchId: ReadonlyMap<string, number>;
   /** Printed number of every pool whose only participant plays nobody (no real match at all). */
   readonly byPoolId: ReadonlyMap<string, number>;
@@ -83,10 +85,9 @@ export interface RevisionNumbering {
  * subset such as one arena/day: a number must not change just because a page shows fewer categories.
  *
  * - A match the team pinned a number on keeps it (see resolveMatchNumbers).
- * - A bye (WALKOVER) inside a bracket of 2 or more participants is a participant with no opponent
- *   and gets a number too, after the real matches of the same round (the order it is drawn in).
+ * - A WALKOVER match (a bye inside a bracket) is never played and never gets a number.
  * - A pool whose single participant has nobody to play (no bracket, or only walkover matches) still
- *   gets exactly one number of its own, in reading order, like the committee's own SPS sheet.
+ *   gets one number of its own, in reading order, like the committee's own SPS sheet.
  */
 export function resolveRevisionNumbers(
   categoryOrder: readonly string[],
@@ -95,32 +96,25 @@ export function resolveRevisionNumbers(
 ): RevisionNumbering {
   const categoryIndex = new Map(categoryOrder.map((id, i) => [id, i]));
   const poolById = new Map(pools.map((p) => [p.id, p]));
-  const soloPools = new Set(pools.filter((p) => p.memberCount === 1).map((p) => p.id));
-  const realMatchPools = new Set(matches.filter((m) => m.status !== 'WALKOVER').map((m) => m.poolId));
+  const playedPools = new Set<string>();
   const inputs: MatchNumberInput[] = [];
   for (const m of matches) {
-    // A single participant's own walkover is that pool's solo number, not a second one.
-    if (soloPools.has(m.poolId) && m.status === 'WALKOVER' && !realMatchPools.has(m.poolId)) continue;
+    if (m.status === 'WALKOVER') continue;
     const pool = poolById.get(m.poolId);
+    playedPools.add(m.poolId);
     inputs.push({
       id: m.id,
       displayNo: m.displayNo,
-      order: [
-        pool ? (categoryIndex.get(pool.categoryId) ?? 0) : 0,
-        pool?.ordinal ?? 0,
-        m.round,
-        m.status === 'WALKOVER' ? 1 : 0,
-        m.position,
-      ],
+      order: [pool ? (categoryIndex.get(pool.categoryId) ?? 0) : 0, pool?.ordinal ?? 0, m.round, m.position],
     });
   }
   const soloPrefix = 'solo:';
   for (const p of pools) {
-    if (p.memberCount === 1 && !realMatchPools.has(p.id)) {
+    if (p.memberCount === 1 && !playedPools.has(p.id)) {
       inputs.push({
         id: soloPrefix + p.id,
-        displayNo: null,
-        order: [categoryIndex.get(p.categoryId) ?? 0, p.ordinal, 0, 0, 0],
+        displayNo: p.displayNo ?? null,
+        order: [categoryIndex.get(p.categoryId) ?? 0, p.ordinal, 0, 0],
       });
     }
   }

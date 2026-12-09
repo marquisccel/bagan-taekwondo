@@ -69,25 +69,12 @@ describe('resolveRevisionNumbers', () => {
     m('f', 'p3', 2, 1),
   ];
 
-  it('numbers every match in category order: real matches, then the bye, then later rounds; a solo pool gets its own', () => {
+  it('numbers played matches in category order, skips walkovers, and gives a solo pool its own number', () => {
     const r = resolveRevisionNumbers(['c1', 'c2'], pools, matches);
-    expect([
-      r.byMatchId.get('b'),
-      r.byMatchId.get('a'),
-      r.byMatchId.get('c'),
-      r.byPoolId.get('p2'),
-      r.byMatchId.get('d'),
-    ]).toEqual([1, 2, 3, 4, 5]);
-  });
-
-  it('a pool of one participant gets exactly one number even when its only match is a walkover', () => {
-    const r = resolveRevisionNumbers(
-      ['c1'],
-      [{ id: 'p9', categoryId: 'c1', ordinal: 1, memberCount: 1 }],
-      [m('w', 'p9', 1, 1, 'WALKOVER')],
-    );
-    expect(r.byMatchId.size).toBe(0);
-    expect(r.byPoolId.get('p9')).toBe(1);
+    expect(r.byMatchId.has('a')).toBe(false);
+    expect([r.byMatchId.get('b'), r.byMatchId.get('c'), r.byPoolId.get('p2'), r.byMatchId.get('d')]).toEqual([
+      1, 2, 3, 4,
+    ]);
   });
 
   it('follows the given category order, not the order the pools arrive in', () => {
@@ -98,7 +85,7 @@ describe('resolveRevisionNumbers', () => {
 
   it('never changes a number just because the caller only displays a subset of categories', () => {
     const all = resolveRevisionNumbers(['c1', 'c2'], pools, matches);
-    expect(all.byMatchId.get('e')).toBe(6);
+    expect(all.byMatchId.get('e')).toBe(5);
   });
 
   it('keeps a number the team pinned and skips it for everyone else', () => {
@@ -108,6 +95,13 @@ describe('resolveRevisionNumbers', () => {
       matches[5]!,
     ]);
     expect(r.byMatchId.get('e')).toBe(1);
+    expect(r.byMatchId.get('b')).toBe(2);
+  });
+
+  it('keeps a number the team typed on a lone participant and numbers the rest around it', () => {
+    const pinned = pools.map((p) => (p.id === 'p2' ? { ...p, displayNo: 1 } : p));
+    const r = resolveRevisionNumbers(['c1', 'c2'], pinned, matches);
+    expect(r.byPoolId.get('p2')).toBe(1);
     expect(r.byMatchId.get('b')).toBe(2);
   });
 });

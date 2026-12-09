@@ -250,6 +250,8 @@ export interface SessionCategory {
     readonly explanation: readonly unknown[];
     /** Printed number of a pool whose only participant plays nobody (there is no match to carry one). */
     readonly soloDisplayNo: number | null;
+    /** The number the team typed for this lone participant, or null while it is automatic. */
+    readonly displayNo?: number | null;
     readonly members: readonly EntryDisplay[];
     readonly bracket: Bracket | null;
   }[];
@@ -518,6 +520,20 @@ export const api = {
       actorId,
       body,
     ),
+  setPoolDisplayNo: (
+    actorId: string,
+    revisionId: string,
+    body: {
+      poolUid: string;
+      displayNo: number | null;
+      expectedLockVersion: number;
+      idempotencyKey: string;
+    },
+  ) =>
+    post<CommandOutcome>(`/revisions/${revisionId}/commands/set-pool-display-no`, actorId, {
+      ...body,
+      reason: null,
+    }),
   setMatchDisplayNo: (
     actorId: string,
     revisionId: string,

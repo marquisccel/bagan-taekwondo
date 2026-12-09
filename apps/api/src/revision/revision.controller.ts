@@ -115,6 +115,24 @@ export class RevisionController {
     );
   }
 
+  @Post('commands/set-pool-display-no')
+  async setPoolDisplayNo(
+    @Param('id') id: string,
+    @Body() raw: unknown,
+    @CurrentActor() actor: Actor,
+  ): Promise<CommandOutcome> {
+    const b = body(raw);
+    return this.run(
+      {
+        type: 'SET_POOL_DISPLAY_NO',
+        ...this.common(b, id),
+        poolUid: str(b, 'poolUid'),
+        displayNo: numOrNull(b, 'displayNo'),
+      },
+      actor,
+    );
+  }
+
   @Post('commands/regenerate-pool')
   async regeneratePool(
     @Param('id') id: string,

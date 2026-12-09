@@ -474,6 +474,49 @@ for (const backend of testBackends()) {
         expect(locked).toMatchObject({ lifecycle: 'LOCKED' });
         expect(locked?.content_fingerprint).toMatch(/^sha256:/);
 
+        // A printed number is presentation only: it can still be fixed on a LOCKED revision, for a
+        // match and for a lone participant's pool, while the draw content stays frozen.
+        const [anyMatch] = await db.query<{ id: string }>(
+          `select id from match where revision_id = $1 limit 1`,
+          [rev],
+        );
+        const [anyPool] = await db.query<{ pool_uid: string; id: string }>(
+          `select pool_uid, id from pool where revision_id = $1 limit 1`,
+          [rev],
+        );
+        const numberCmd = (extra: Record<string, unknown>) =>
+          applyDrawCommand(
+            db,
+            {
+              revisionId: rev,
+              expectedLockVersion: lv,
+              idempotencyKey: cmdKey(),
+              reason: null,
+              complaintId: null,
+              ...extra,
+            } as never,
+            asOfficer1(),
+          );
+        const matchNo = await numberCmd({
+          type: 'SET_MATCH_DISPLAY_NO',
+          matchId: anyMatch?.id,
+          displayNo: 7,
+        });
+        expect(matchNo, JSON.stringify(matchNo)).toMatchObject({ outcome: 'APPLIED' });
+        lv += 1;
+        const poolNo = await numberCmd({
+          type: 'SET_POOL_DISPLAY_NO',
+          poolUid: anyPool?.pool_uid,
+          displayNo: 9,
+        });
+        expect(poolNo, JSON.stringify(poolNo)).toMatchObject({ outcome: 'APPLIED' });
+        lv += 1;
+        const [stored] = await db.query<{ display_no: number | null }>(
+          `select display_no from pool where id = $1`,
+          [anyPool?.id],
+        );
+        expect(stored?.display_no).toBe(9);
+
         const publish = await act('LIFECYCLE', 'PUBLISH', lv);
         expect(publish.outcome).toBe('APPLIED');
         lv += 1;

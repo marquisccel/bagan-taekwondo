@@ -50,6 +50,12 @@ export type DrawCommand =
       /** `null` reverts to the deterministic document-order default (see `documentMatchNumbers`). */
       readonly displayNo: number | null;
     })
+  | (CommandBase & {
+      readonly type: 'SET_POOL_DISPLAY_NO';
+      readonly poolUid: string;
+      /** `null` reverts to the automatic number. Only meaningful for a pool of one participant. */
+      readonly displayNo: number | null;
+    })
   | (CommandBase & { readonly type: 'LIFECYCLE'; readonly action: RevisionAction });
 
 export type DrawCommandType = DrawCommand['type'];

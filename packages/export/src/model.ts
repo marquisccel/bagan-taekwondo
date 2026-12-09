@@ -1,4 +1,8 @@
-import { compareCategoriesByWeightClass, resolveRevisionNumbers } from '@bagantkd/shared';
+import {
+  compareCategoriesByWeightClass,
+  resolveRevisionNumbers,
+  type RevisionNumbering,
+} from '@bagantkd/shared';
 
 /**
  * The canonical export view model (Phase 6 ACCEPTANCE §3). Every renderer (PDF, XLSX) consumes
@@ -179,6 +183,8 @@ export interface RawPoolRow {
   readonly poolUid: string;
   readonly ordinal: number;
   readonly isWalkover: boolean;
+  /** Number the team pinned on a lone participant's pool, if any. */
+  readonly displayNo?: number | null;
   readonly warnings: readonly string[];
 }
 
@@ -228,6 +234,8 @@ export interface RawMatchRow {
 }
 
 export interface BuildExportModelArgs {
+  /** Printed numbers resolved by the database layer; when absent they are resolved from the raw rows. */
+  readonly numbering?: RevisionNumbering;
   readonly tournament: ExportTournamentMeta;
   readonly revision: ExportRevisionMeta;
   readonly quality: ExportQuality | null;
@@ -299,30 +307,33 @@ export function buildExportModel(args: BuildExportModelArgs): ExportModel {
   const bracketById = new Map(args.brackets.map((b) => [b.id, b]));
   // One shared resolution over the whole revision (a WALKOVER never consumes a number, a lone
   // participant gets one of their own) -- identical to what the web session view shows.
-  const numbering = resolveRevisionNumbers(
-    sortedCategories.map((c) => c.id),
-    args.pools.map((p) => ({
-      id: p.id,
-      categoryId: p.categoryId,
-      ordinal: p.ordinal,
-      memberCount: (membersByPool.get(p.id) ?? []).length,
-    })),
-    args.matches.flatMap((m) => {
-      const bracket = bracketById.get(m.bracketId);
-      return bracket
-        ? [
-            {
-              id: m.id,
-              poolId: bracket.poolId,
-              round: m.round,
-              position: m.position,
-              status: m.status,
-              displayNo: m.displayNo ?? null,
-            },
-          ]
-        : [];
-    }),
-  );
+  const numbering =
+    args.numbering ??
+    resolveRevisionNumbers(
+      sortedCategories.map((c) => c.id),
+      args.pools.map((p) => ({
+        id: p.id,
+        categoryId: p.categoryId,
+        ordinal: p.ordinal,
+        memberCount: (membersByPool.get(p.id) ?? []).length,
+        displayNo: p.displayNo ?? null,
+      })),
+      args.matches.flatMap((m) => {
+        const bracket = bracketById.get(m.bracketId);
+        return bracket
+          ? [
+              {
+                id: m.id,
+                poolId: bracket.poolId,
+                round: m.round,
+                position: m.position,
+                status: m.status,
+                displayNo: m.displayNo ?? null,
+              },
+            ]
+          : [];
+      }),
+    );
 
   const categories: ExportCategory[] = sortedCategories.map((c) => {
     const rawPools = [...(poolsByCategory.get(c.id) ?? [])].sort((a, b) => a.ordinal - b.ordinal);

@@ -200,7 +200,7 @@ function MatchVertex({
           })}
         </div>
       ) : null}
-      {onSetDisplayNo ? (
+      {onSetDisplayNo && !isWalkoverLeaf ? (
         <DisplayNoField
           match={match}
           editable={editable}
@@ -580,13 +580,36 @@ export function BracketView({
 export function SoloEntryView({
   entry,
   number,
+  pinnedNumber = null,
+  editable = false,
+  saving = false,
+  onSaveNumber,
   categoryLabels,
 }: {
   entry: EntryDisplay;
   number: number;
+  /** The number the team typed (null while automatic); only used by the editable field. */
+  pinnedNumber?: number | null;
+  editable?: boolean;
+  saving?: boolean;
+  onSaveNumber?: (value: number | null) => void;
   categoryLabels?: CategoryLabels;
 }) {
   const athlete = entry.athletes[0];
+  const [draft, setDraft] = useState(pinnedNumber != null ? String(pinnedNumber) : '');
+  const commit = () => {
+    const trimmed = draft.trim();
+    if (trimmed === '') {
+      if (pinnedNumber !== null) onSaveNumber?.(null);
+      return;
+    }
+    const n = Number(trimmed);
+    if (!Number.isInteger(n) || n < 1) {
+      setDraft(pinnedNumber != null ? String(pinnedNumber) : '');
+      return;
+    }
+    if (n !== pinnedNumber) onSaveNumber?.(n);
+  };
   return (
     <div className="bracket-scroll">
       <div className="bracket-solo" data-testid="solo-entry">
@@ -601,7 +624,24 @@ export function SoloEntryView({
           </div>
         </div>
         <div className="bracket-solo-link" title="Nomor partai (peserta tanpa lawan)">
-          {number}
+          {editable && onSaveNumber ? (
+            <input
+              className="match-display-no-input"
+              type="number"
+              min={1}
+              placeholder={String(number)}
+              value={draft}
+              disabled={saving}
+              aria-label="Nomor partai peserta tanpa lawan"
+              onChange={(e) => setDraft(e.target.value)}
+              onBlur={commit}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') e.currentTarget.blur();
+              }}
+            />
+          ) : (
+            number
+          )}
         </div>
       </div>
     </div>

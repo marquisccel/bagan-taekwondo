@@ -1,9 +1,5 @@
-import type { Db } from '@bagantkd/db';
-import {
-  compareCategoriesByWeightClass,
-  resolveRevisionNumbers,
-  type RevisionNumbering,
-} from '@bagantkd/shared';
+import { loadRevisionNumbering, type Db } from '@bagantkd/db';
+import { compareCategoriesByWeightClass, type RevisionNumbering } from '@bagantkd/shared';
 import { normalizeScheduleWeightClass } from '@bagantkd/intake';
 import { Controller, Get, Inject, Param, Query, UseGuards } from '@nestjs/common';
 
@@ -122,54 +118,9 @@ export class RevisionReadController {
     });
   }
 
-  /**
-   * Printed numbers for the WHOLE revision (see resolveRevisionNumbers): the same numbers the exports
-   * print, whatever subset of categories a given call ends up returning.
-   */
-  private async revisionNumbering(revisionId: string, drawRunId: string): Promise<RevisionNumbering> {
-    const categories = await this.db.query<{ category_id: string; category_key: string; gender: string }>(
-      `select rc.category_id, c.category_key, c.gender
-       from draw_run_category rc join category c on c.id = rc.category_id
-       where rc.draw_run_id = $1`,
-      [drawRunId],
-    );
-    categories.sort(sessionCategorySort);
-    const pools = await this.db.query<{ id: string; category_id: string; ordinal: number; n: string }>(
-      `select p.id, p.category_id, p.ordinal,
-              (select count(*) from pool_member pm where pm.pool_id = p.id)::text as n
-       from pool p where p.revision_id = $1`,
-      [revisionId],
-    );
-    const matches = await this.db.query<{
-      id: string;
-      pool_id: string;
-      round: number;
-      position: number;
-      status: string;
-      display_no: number | null;
-    }>(
-      `select m.id, b.pool_id, m.round, m.position, m.status, m.display_no
-       from match m join bracket b on b.id = m.bracket_id join pool p on p.id = b.pool_id
-       where p.revision_id = $1`,
-      [revisionId],
-    );
-    return resolveRevisionNumbers(
-      categories.map((c) => c.category_id),
-      pools.map((p) => ({
-        id: p.id,
-        categoryId: p.category_id,
-        ordinal: p.ordinal,
-        memberCount: Number(p.n),
-      })),
-      matches.map((m) => ({
-        id: m.id,
-        poolId: m.pool_id,
-        round: m.round,
-        position: m.position,
-        status: m.status,
-        displayNo: m.display_no,
-      })),
-    );
+  /** Printed numbers for the WHOLE revision: the very function the exports use. */
+  private revisionNumbering(revisionId: string, drawRunId: string): Promise<RevisionNumbering> {
+    return loadRevisionNumbering(this.db, revisionId, drawRunId);
   }
 
   /**
@@ -251,9 +202,10 @@ export class RevisionReadController {
       pool_uid: string;
       ordinal: number;
       is_walkover: boolean;
+      display_no: number | null;
       explanation: unknown;
     }>(
-      `select category_id, id, pool_uid, ordinal, is_walkover, explanation
+      `select category_id, id, pool_uid, ordinal, is_walkover, display_no, explanation
        from pool where revision_id = $1 and category_id = any($2::uuid[]) order by ordinal`,
       [id, categoryIds],
     );
@@ -365,6 +317,7 @@ export class RevisionReadController {
             poolUid: p.pool_uid,
             ordinal: p.ordinal,
             isWalkover: p.is_walkover,
+            displayNo: p.display_no,
             explanation: p.explanation,
             soloDisplayNo: numbering.byPoolId.get(p.id) ?? null,
             members: members
@@ -417,10 +370,11 @@ export class RevisionReadController {
       pool_uid: string;
       ordinal: number;
       is_walkover: boolean;
+      display_no: number | null;
       metrics: unknown;
       explanation: unknown;
     }>(
-      `select id, pool_uid, ordinal, is_walkover, metrics, explanation from pool where revision_id = $1 and category_id = $2 order by ordinal`,
+      `select id, pool_uid, ordinal, is_walkover, display_no, metrics, explanation from pool where revision_id = $1 and category_id = $2 order by ordinal`,
       [id, categoryId],
     );
     if (pools.length === 0)
@@ -534,6 +488,7 @@ export class RevisionReadController {
         poolUid: p.pool_uid,
         ordinal: p.ordinal,
         isWalkover: p.is_walkover,
+        displayNo: p.display_no,
         metrics: p.metrics,
         explanation: p.explanation,
         soloDisplayNo: numbering.byPoolId.get(p.id) ?? null,

@@ -117,6 +117,7 @@ function CategoryTable({
   savingMatchId,
   onMove,
   onSetDisplayNo,
+  onSetPoolDisplayNo,
   onSwapEntries,
 }: {
   cat: SessionCategory;
@@ -124,6 +125,7 @@ function CategoryTable({
   savingMatchId: string | null;
   onMove: (entryId: string, toPoolUid: string) => void;
   onSetDisplayNo: (matchId: string, displayNo: number | null) => void;
+  onSetPoolDisplayNo: (poolUid: string, displayNo: number | null) => void;
   onSwapEntries: (entryIdA: string, entryIdB: string) => void;
 }) {
   const multiPool = cat.pools.length > 1;
@@ -234,6 +236,10 @@ function CategoryTable({
                 key={p.id}
                 entry={p.members[0]}
                 number={p.soloDisplayNo}
+                pinnedNumber={p.displayNo ?? null}
+                editable
+                saving={savingMatchId === p.poolUid}
+                onSaveNumber={(value) => onSetPoolDisplayNo(p.poolUid, value)}
                 categoryLabels={categoryLabels}
               />
             ) : p.bracket ? (
@@ -371,6 +377,30 @@ export default function SesiPage() {
       }),
     );
 
+  const handleSetPoolDisplayNo = async (poolUid: string, displayNo: number | null) => {
+    setSavingMatchId(poolUid);
+    try {
+      const result = await runCommand(() =>
+        api.setPoolDisplayNo(actorId, revisionId, {
+          poolUid,
+          displayNo,
+          expectedLockVersion: revision.lock_version,
+          idempotencyKey: crypto.randomUUID(),
+        }),
+      );
+      if (result.ok) {
+        setBanner(null);
+        reload();
+      } else if (result.code === 'REVISION_CONFLICT') {
+        setConflict(true);
+      } else {
+        setBanner(friendlyCommandRefusal(result) ?? friendlyMessage(result.code, result.message));
+      }
+    } finally {
+      setSavingMatchId(null);
+    }
+  };
+
   const handleSetDisplayNo = async (matchId: string, displayNo: number | null) => {
     setSavingMatchId(matchId);
     try {
@@ -429,6 +459,7 @@ export default function SesiPage() {
           savingMatchId={savingMatchId}
           onMove={handleMove}
           onSetDisplayNo={handleSetDisplayNo}
+          onSetPoolDisplayNo={handleSetPoolDisplayNo}
           onSwapEntries={handleSwapEntries}
         />
       ))}

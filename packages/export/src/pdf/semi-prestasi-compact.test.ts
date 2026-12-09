@@ -460,7 +460,7 @@ describe('FINAL/OFFICIAL full-width bracket presentation', () => {
       // shows), not a fresh 1..N count local to this card -- a WALKOVER match still consumes a number
       // in that shared resolution even though it's never drawn, so the printed numbers for an isolated
       // single-pool fixture like this one can still have gaps.
-      const drawnMatches = bracket.matches;
+      const drawnMatches = bracket.matches.filter((mm) => mm.status !== 'WALKOVER');
       const expectedNumbers = drawnMatches
         .map((mm) => String(mm.resolvedDisplayNo))
         .sort((a, b) => Number(a) - Number(b));
@@ -577,39 +577,39 @@ describe('FINAL/OFFICIAL document-sequential match numbering', () => {
 
   // Each drawn match's printed number is its own `resolvedDisplayNo` (the same number the web
   // session view resolves, over the whole revision's weight-ascending category order) -- not a fresh
-  // count local to this document. A bye (a participant with no opponent) carries a number too, printed
-  // on its own row, so every match of a pool shows one.
+  // count local to this document. A WALKOVER match still consumes a number in that shared resolution
+  // even though it's never drawn, so the sequence can have gaps; it is never required to be
+  // contiguous, only increasing and duplicate-free.
   const expectedPoolNumbers = (): number[][] =>
     multi.categories.flatMap((c) =>
       c.pools.map((p) =>
-        (p.bracket?.matches ?? []).map((m) => m.resolvedDisplayNo as number).sort((a, b) => a - b),
+        (p.bracket?.matches ?? [])
+          .filter((m) => m.status !== 'WALKOVER')
+          .map((m) => m.resolvedDisplayNo as number),
       ),
     );
 
   it('matches each drawn match to its own resolvedDisplayNo, with no duplicates, never restarting between pools', () => {
-    const pools = perPool(officialHtml()).map((p) => [...p].sort((a, b) => a - b));
+    const pools = perPool(officialHtml());
     expect(pools).toHaveLength(5);
     expect(pools).toEqual(expectedPoolNumbers());
     const all = pools.flat();
     expect(new Set(all).size).toBe(all.length);
-    // 4-person: 3 matches, 3-person: 2 + the bye, 2-person: 1, 3-person: 2 + the bye, 4-person: 3
-    expect(pools.map((p) => p.length)).toEqual([3, 3, 1, 3, 3]);
+    // 4-person: 3 drawn matches, 3-person: 2, 2-person: 1, 3-person: 2, 4-person: 3
+    expect(pools.map((p) => p.length)).toEqual([3, 2, 1, 2, 3]);
   });
 
   it('within a pool, earlier-round matches are numbered before later-round ones (the final is last)', () => {
     const pools = perPool(officialHtml());
-    for (const [i, p] of pools.entries()) {
-      // the final is the last number of its pool
-      expect(Math.max(...p)).toBe(expectedPoolNumbers()[i]!.at(-1));
-    }
+    for (const p of pools) expect([...p].sort((a, b) => a - b)).toEqual(p);
+    expect(pools[0]).toEqual(expectedPoolNumbers()[0]);
   });
 
-  it('a bye carries its own number, and internal codes/uids stay untouched', () => {
+  it('a collapsed WALKOVER match receives no number, and internal codes/uids stay untouched', () => {
     const bracket = multi.categories[0]!.pools[1]!.bracket!;
     const before = JSON.stringify(bracket.matches);
     const walkover = bracket.matches.find((m) => m.status === 'WALKOVER')!;
-    expect(walkover.resolvedDisplayNo).not.toBeNull();
-    expect(officialHtml()).toContain(`>${walkover.resolvedDisplayNo}</text>`);
+    expect(walkover.resolvedDisplayNo).toBeNull();
     expect(JSON.stringify(bracket.matches)).toBe(before);
     for (const m of bracket.matches) {
       if (m.publicCode) expect(officialHtml()).not.toContain(m.publicCode);
@@ -764,10 +764,12 @@ describe('FINAL/OFFICIAL arena/day SESSION document (buildSemiPrestasiSessionShe
     // hold is that every printed number is exactly the matching match's own `resolvedDisplayNo`.
     const expected = ['S-K1', 'S-K2'].flatMap((key) =>
       categoryOf(kyorugi, key).pools.flatMap((p) =>
-        (p.bracket?.matches ?? []).map((m) => m.resolvedDisplayNo as number),
+        (p.bracket?.matches ?? [])
+          .filter((m) => m.status !== 'WALKOVER')
+          .map((m) => m.resolvedDisplayNo as number),
       ),
     );
-    expect([...numbers].sort((a, b) => a - b)).toEqual([...expected].sort((a, b) => a - b));
+    expect(numbers).toEqual(expected);
     expect(new Set(numbers).size).toBe(numbers.length);
   });
 
