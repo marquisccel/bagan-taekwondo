@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 
+import { WeightClassController } from '../rule-set/weight-class.controller';
 import { DrawPreflightController } from './draw-preflight.controller';
 import { EntryInspectionController } from './entry-inspection.controller';
 import { ScheduleController } from './schedule.controller';
@@ -13,6 +14,7 @@ import { TournamentListController } from './tournament-list.controller';
     EntryInspectionController,
     DrawPreflightController,
     ScheduleController,
+    WeightClassController,
   ],
 })
 export class TournamentModule {}

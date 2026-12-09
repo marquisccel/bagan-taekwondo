@@ -1,6 +1,4 @@
 import { randomBytes } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 
 import { nikKeysFromEnv, persistSpsUpload, type Db, type SpsUploadResult } from '@bagantkd/db';
 import {
@@ -29,6 +27,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { ActorGuard } from '../auth/actor.guard';
 import { ActorScope } from '../auth/tournament-scope.decorator';
 import { DB } from '../db/db.module';
+import { loadRuleSet } from '../rule-set/rule-set-source';
 import { ApiError } from '../errors/api-error';
 
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
@@ -53,14 +52,6 @@ export function slugify(name: string): string {
 function isUniqueViolation(e: unknown): boolean {
   return typeof e === 'object' && e !== null && 'code' in e && e.code === '23505';
 }
-
-/** The one rule set this upload flow bootstraps every tournament with -- calibrated on, and this
- * session verified against, the committee's own real 2026 registration data. Building a rule-set
- * editor is a separate, larger task; this keeps the upload flow usable today. */
-const RULE_SET_FIXTURE = join(
-  __dirname,
-  '../../../../fixtures/rulesets/piala-gubernur-2026.provisional.json',
-);
 
 export interface SpsUploadResponse extends SpsUploadResult {
   readonly scheduleIssues: readonly { readonly sheetRow: number; readonly message: string }[];
@@ -108,7 +99,7 @@ function parseSpsWorkbook(bytes: Uint8Array): {
   readonly participantCsv: string | null;
   readonly blockers: string[];
 } {
-  const ruleSet = JSON.parse(readFileSync(RULE_SET_FIXTURE, 'utf-8')) as RuleSet;
+  const ruleSet = loadRuleSet();
   const blockers: string[] = [];
 
   let sheetNames: readonly string[];

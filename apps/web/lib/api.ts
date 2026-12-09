@@ -41,6 +41,8 @@ async function request<T>(path: string, actorId: string, init?: RequestInit): Pr
 const get = <T>(path: string, actorId: string) => request<T>(path, actorId);
 const post = <T>(path: string, actorId: string, body: unknown) =>
   request<T>(path, actorId, { method: 'POST', body: JSON.stringify(body) });
+const put = <T>(path: string, actorId: string, body: unknown) =>
+  request<T>(path, actorId, { method: 'PUT', body: JSON.stringify(body) });
 const patch = <T>(path: string, actorId: string, body: unknown) =>
   request<T>(path, actorId, { method: 'PATCH', body: JSON.stringify(body) });
 
@@ -392,6 +394,20 @@ export const api = {
     const s = qs.toString();
     return get<EntryList>(`/tournaments/${tournamentId}/entries${s ? `?${s}` : ''}`, actorId);
   },
+  weightClasses: (actorId: string) =>
+    get<{
+      tables: readonly {
+        key: string;
+        stream: string;
+        ageDivisionCode: string;
+        gender: 'MALE' | 'FEMALE';
+        limits: readonly number[];
+        defaultLimits: readonly number[];
+        edited: boolean;
+      }[];
+    }>('/weight-classes', actorId),
+  saveWeightClasses: (actorId: string, overrides: Record<string, readonly number[]>) =>
+    put<{ ok: true }>('/weight-classes', actorId, { overrides }),
   correctEntry: (
     actorId: string,
     tournamentId: string,

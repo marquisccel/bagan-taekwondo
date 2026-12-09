@@ -6,4 +6,5 @@ export const TOURNAMENT_TABS = [
   { href: '', label: 'Dashboard' },
   { href: '/jadwal', label: 'Jadwal' },
   { href: '/peserta', label: 'Peserta' },
+  { href: '/kelas-berat', label: 'Kelas Berat' },
 ] as const;
