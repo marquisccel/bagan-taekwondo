@@ -13,14 +13,14 @@
       "generator": "tools/draw-simulator synthetic",
       "entries": 5000,
       "seed": "5000",
-      "sha256": "a29d205545500ebffa9de0cd87302aa10ec3b3c20eccc44a2cdecc7af3b90d86"
+      "sha256": "509613a0f89c314d70ed64e4b5cc269c9144dd8ca4c5af2a42f516be142bb46e"
     },
     "SYNTHETIC_10K": {
       "kind": "GENERATED",
       "generator": "tools/draw-simulator synthetic",
       "entries": 10000,
       "seed": "10000",
-      "sha256": "016c83711850262ff6ed980b415496f5ac997254a605e67fd33684a17c7b36e5"
+      "sha256": "6f133fac60d3077a50f6167489d1a6f2131387c9555f59894657de4b1c4a3fa5"
     }
   },
   "goldenSeed": "20260827",
@@ -57,7 +57,7 @@
       "REAL_2026": "sha256:f72a99e7eba4bd2d5cf49c688baa0a9ca72da168abbe7fd9d9a8b710803e6213"
     },
     "0.5.0": {
-      "REAL_2026": "sha256:e26d561dab6cce3fe862ed2b09b224203069ae953d112b7e4e36171c480309fe"
+      "REAL_2026": "sha256:c9f4320070bd3955b830002b7dfccf3921e9d0875c43bf73e47edf4c867ce8f1"
     }
   }
 }

@@ -250,68 +250,6 @@
     {
       "stream": "PRESTASI",
       "ageDivisionCode": "CADET",
-      "gender": "MALE",
-      "completeness": "OBSERVED_SUBSET",
-      "classes": [
-        {
-          "code": "-33",
-          "lowerExclusiveG": null,
-          "upperInclusiveG": 33000
-        },
-        {
-          "code": "-37",
-          "lowerExclusiveG": 33000,
-          "upperInclusiveG": 37000
-        },
-        {
-          "code": "-41",
-          "lowerExclusiveG": 37000,
-          "upperInclusiveG": 41000
-        },
-        {
-          "code": "-45",
-          "lowerExclusiveG": 41000,
-          "upperInclusiveG": 45000
-        },
-        {
-          "code": "-49",
-          "lowerExclusiveG": 45000,
-          "upperInclusiveG": 49000
-        },
-        {
-          "code": "-53",
-          "lowerExclusiveG": 49000,
-          "upperInclusiveG": 53000
-        },
-        {
-          "code": "-57",
-          "lowerExclusiveG": 53000,
-          "upperInclusiveG": 57000
-        },
-        {
-          "code": "-61",
-          "lowerExclusiveG": 57000,
-          "upperInclusiveG": 61000
-        },
-        {
-          "code": "-65",
-          "lowerExclusiveG": 61000,
-          "upperInclusiveG": 65000
-        },
-        {
-          "code": "+65",
-          "lowerExclusiveG": 65000,
-          "upperInclusiveG": null
-        }
-      ],
-      "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
-      }
-    },
-    {
-      "stream": "PRESTASI",
-      "ageDivisionCode": "CADET",
       "gender": "FEMALE",
       "completeness": "OBSERVED_SUBSET",
       "classes": [
@@ -373,58 +311,58 @@
     },
     {
       "stream": "PRESTASI",
-      "ageDivisionCode": "JUNIOR",
+      "ageDivisionCode": "CADET",
       "gender": "MALE",
       "completeness": "OBSERVED_SUBSET",
       "classes": [
         {
-          "code": "-45",
+          "code": "-33",
           "lowerExclusiveG": null,
+          "upperInclusiveG": 33000
+        },
+        {
+          "code": "-37",
+          "lowerExclusiveG": 33000,
+          "upperInclusiveG": 37000
+        },
+        {
+          "code": "-41",
+          "lowerExclusiveG": 37000,
+          "upperInclusiveG": 41000
+        },
+        {
+          "code": "-45",
+          "lowerExclusiveG": 41000,
           "upperInclusiveG": 45000
         },
         {
-          "code": "-48",
+          "code": "-49",
           "lowerExclusiveG": 45000,
-          "upperInclusiveG": 48000
+          "upperInclusiveG": 49000
         },
         {
-          "code": "-51",
-          "lowerExclusiveG": 48000,
-          "upperInclusiveG": 51000
+          "code": "-53",
+          "lowerExclusiveG": 49000,
+          "upperInclusiveG": 53000
         },
         {
-          "code": "-55",
-          "lowerExclusiveG": 51000,
-          "upperInclusiveG": 55000
+          "code": "-57",
+          "lowerExclusiveG": 53000,
+          "upperInclusiveG": 57000
         },
         {
-          "code": "-59",
-          "lowerExclusiveG": 55000,
-          "upperInclusiveG": 59000
+          "code": "-61",
+          "lowerExclusiveG": 57000,
+          "upperInclusiveG": 61000
         },
         {
-          "code": "-63",
-          "lowerExclusiveG": 59000,
-          "upperInclusiveG": 63000
+          "code": "-65",
+          "lowerExclusiveG": 61000,
+          "upperInclusiveG": 65000
         },
         {
-          "code": "-68",
-          "lowerExclusiveG": 63000,
-          "upperInclusiveG": 68000
-        },
-        {
-          "code": "-73",
-          "lowerExclusiveG": 68000,
-          "upperInclusiveG": 73000
-        },
-        {
-          "code": "-78",
-          "lowerExclusiveG": 73000,
-          "upperInclusiveG": 78000
-        },
-        {
-          "code": "+78",
-          "lowerExclusiveG": 78000,
+          "code": "+65",
+          "lowerExclusiveG": 65000,
           "upperInclusiveG": null
         }
       ],
@@ -497,6 +435,120 @@
     },
     {
       "stream": "PRESTASI",
+      "ageDivisionCode": "JUNIOR",
+      "gender": "MALE",
+      "completeness": "OBSERVED_SUBSET",
+      "classes": [
+        {
+          "code": "-45",
+          "lowerExclusiveG": null,
+          "upperInclusiveG": 45000
+        },
+        {
+          "code": "-48",
+          "lowerExclusiveG": 45000,
+          "upperInclusiveG": 48000
+        },
+        {
+          "code": "-51",
+          "lowerExclusiveG": 48000,
+          "upperInclusiveG": 51000
+        },
+        {
+          "code": "-55",
+          "lowerExclusiveG": 51000,
+          "upperInclusiveG": 55000
+        },
+        {
+          "code": "-59",
+          "lowerExclusiveG": 55000,
+          "upperInclusiveG": 59000
+        },
+        {
+          "code": "-63",
+          "lowerExclusiveG": 59000,
+          "upperInclusiveG": 63000
+        },
+        {
+          "code": "-68",
+          "lowerExclusiveG": 63000,
+          "upperInclusiveG": 68000
+        },
+        {
+          "code": "-73",
+          "lowerExclusiveG": 68000,
+          "upperInclusiveG": 73000
+        },
+        {
+          "code": "-78",
+          "lowerExclusiveG": 73000,
+          "upperInclusiveG": 78000
+        },
+        {
+          "code": "+78",
+          "lowerExclusiveG": 78000,
+          "upperInclusiveG": null
+        }
+      ],
+      "provenance": {
+        "source": "EVIDENCE_2026",
+        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+      }
+    },
+    {
+      "stream": "PRESTASI",
+      "ageDivisionCode": "PRA_CADET",
+      "gender": "FEMALE",
+      "completeness": "OBSERVED_SUBSET",
+      "classes": [
+        {
+          "code": "-23",
+          "lowerExclusiveG": null,
+          "upperInclusiveG": 23000
+        },
+        {
+          "code": "-26",
+          "lowerExclusiveG": 23000,
+          "upperInclusiveG": 26000
+        },
+        {
+          "code": "-30",
+          "lowerExclusiveG": 26000,
+          "upperInclusiveG": 30000
+        },
+        {
+          "code": "-34",
+          "lowerExclusiveG": 30000,
+          "upperInclusiveG": 34000
+        },
+        {
+          "code": "-38",
+          "lowerExclusiveG": 34000,
+          "upperInclusiveG": 38000
+        },
+        {
+          "code": "-43",
+          "lowerExclusiveG": 38000,
+          "upperInclusiveG": 43000
+        },
+        {
+          "code": "-53",
+          "lowerExclusiveG": 43000,
+          "upperInclusiveG": 53000
+        },
+        {
+          "code": "+53",
+          "lowerExclusiveG": 53000,
+          "upperInclusiveG": null
+        }
+      ],
+      "provenance": {
+        "source": "EVIDENCE_2026",
+        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+      }
+    },
+    {
+      "stream": "PRESTASI",
       "ageDivisionCode": "PRA_CADET",
       "gender": "MALE",
       "completeness": "OBSERVED_SUBSET",
@@ -554,48 +606,38 @@
     },
     {
       "stream": "PRESTASI",
-      "ageDivisionCode": "PRA_CADET",
+      "ageDivisionCode": "SENIOR",
       "gender": "FEMALE",
       "completeness": "OBSERVED_SUBSET",
       "classes": [
         {
-          "code": "-23",
+          "code": "-46",
           "lowerExclusiveG": null,
-          "upperInclusiveG": 23000
+          "upperInclusiveG": 46000
         },
         {
-          "code": "-26",
-          "lowerExclusiveG": 23000,
-          "upperInclusiveG": 26000
-        },
-        {
-          "code": "-30",
-          "lowerExclusiveG": 26000,
-          "upperInclusiveG": 30000
-        },
-        {
-          "code": "-34",
-          "lowerExclusiveG": 30000,
-          "upperInclusiveG": 34000
-        },
-        {
-          "code": "-38",
-          "lowerExclusiveG": 34000,
-          "upperInclusiveG": 38000
-        },
-        {
-          "code": "-43",
-          "lowerExclusiveG": 38000,
-          "upperInclusiveG": 43000
+          "code": "-49",
+          "lowerExclusiveG": 46000,
+          "upperInclusiveG": 49000
         },
         {
           "code": "-53",
-          "lowerExclusiveG": 43000,
+          "lowerExclusiveG": 49000,
           "upperInclusiveG": 53000
         },
         {
-          "code": "+53",
+          "code": "-62",
           "lowerExclusiveG": 53000,
+          "upperInclusiveG": 62000
+        },
+        {
+          "code": "-73",
+          "lowerExclusiveG": 62000,
+          "upperInclusiveG": 73000
+        },
+        {
+          "code": "+73",
+          "lowerExclusiveG": 73000,
           "upperInclusiveG": null
         }
       ],
@@ -657,114 +699,10 @@
       }
     },
     {
-      "stream": "PRESTASI",
-      "ageDivisionCode": "SENIOR",
-      "gender": "FEMALE",
-      "completeness": "OBSERVED_SUBSET",
-      "classes": [
-        {
-          "code": "-46",
-          "lowerExclusiveG": null,
-          "upperInclusiveG": 46000
-        },
-        {
-          "code": "-49",
-          "lowerExclusiveG": 46000,
-          "upperInclusiveG": 49000
-        },
-        {
-          "code": "-53",
-          "lowerExclusiveG": 49000,
-          "upperInclusiveG": 53000
-        },
-        {
-          "code": "-62",
-          "lowerExclusiveG": 53000,
-          "upperInclusiveG": 62000
-        },
-        {
-          "code": "-73",
-          "lowerExclusiveG": 62000,
-          "upperInclusiveG": 73000
-        },
-        {
-          "code": "+73",
-          "lowerExclusiveG": 73000,
-          "upperInclusiveG": null
-        }
-      ],
-      "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
-      }
-    },
-    {
-      "stream": "SEMI_PRESTASI",
-      "ageDivisionCode": "CADET",
-      "gender": "MALE",
-      "completeness": "OBSERVED_SUBSET",
-      "classes": [
-        {
-          "code": "-33",
-          "lowerExclusiveG": null,
-          "upperInclusiveG": 33000
-        },
-        {
-          "code": "-37",
-          "lowerExclusiveG": 33000,
-          "upperInclusiveG": 37000
-        },
-        {
-          "code": "-41",
-          "lowerExclusiveG": 37000,
-          "upperInclusiveG": 41000
-        },
-        {
-          "code": "-45",
-          "lowerExclusiveG": 41000,
-          "upperInclusiveG": 45000
-        },
-        {
-          "code": "-49",
-          "lowerExclusiveG": 45000,
-          "upperInclusiveG": 49000
-        },
-        {
-          "code": "-53",
-          "lowerExclusiveG": 49000,
-          "upperInclusiveG": 53000
-        },
-        {
-          "code": "-57",
-          "lowerExclusiveG": 53000,
-          "upperInclusiveG": 57000
-        },
-        {
-          "code": "-61",
-          "lowerExclusiveG": 57000,
-          "upperInclusiveG": 61000
-        },
-        {
-          "code": "-65",
-          "lowerExclusiveG": 61000,
-          "upperInclusiveG": 65000
-        },
-        {
-          "code": "+65",
-          "lowerExclusiveG": 65000,
-          "upperInclusiveG": null
-        }
-      ],
-      "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
-      }
-    },
-    {
       "stream": "SEMI_PRESTASI",
       "ageDivisionCode": "CADET",
       "gender": "FEMALE",
-      "completeness": "OBSERVED_SUBSET",
+      "completeness": "OFFICIAL",
       "classes": [
         {
           "code": "-29",
@@ -818,77 +756,77 @@
         }
       ],
       "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
       }
     },
     {
       "stream": "SEMI_PRESTASI",
-      "ageDivisionCode": "JUNIOR",
+      "ageDivisionCode": "CADET",
       "gender": "MALE",
-      "completeness": "OBSERVED_SUBSET",
+      "completeness": "OFFICIAL",
       "classes": [
         {
-          "code": "-45",
+          "code": "-33",
           "lowerExclusiveG": null,
+          "upperInclusiveG": 33000
+        },
+        {
+          "code": "-37",
+          "lowerExclusiveG": 33000,
+          "upperInclusiveG": 37000
+        },
+        {
+          "code": "-41",
+          "lowerExclusiveG": 37000,
+          "upperInclusiveG": 41000
+        },
+        {
+          "code": "-45",
+          "lowerExclusiveG": 41000,
           "upperInclusiveG": 45000
         },
         {
-          "code": "-48",
+          "code": "-49",
           "lowerExclusiveG": 45000,
-          "upperInclusiveG": 48000
+          "upperInclusiveG": 49000
         },
         {
-          "code": "-51",
-          "lowerExclusiveG": 48000,
-          "upperInclusiveG": 51000
+          "code": "-53",
+          "lowerExclusiveG": 49000,
+          "upperInclusiveG": 53000
         },
         {
-          "code": "-55",
-          "lowerExclusiveG": 51000,
-          "upperInclusiveG": 55000
+          "code": "-57",
+          "lowerExclusiveG": 53000,
+          "upperInclusiveG": 57000
         },
         {
-          "code": "-59",
-          "lowerExclusiveG": 55000,
-          "upperInclusiveG": 59000
+          "code": "-61",
+          "lowerExclusiveG": 57000,
+          "upperInclusiveG": 61000
         },
         {
-          "code": "-63",
-          "lowerExclusiveG": 59000,
-          "upperInclusiveG": 63000
+          "code": "-65",
+          "lowerExclusiveG": 61000,
+          "upperInclusiveG": 65000
         },
         {
-          "code": "-68",
-          "lowerExclusiveG": 63000,
-          "upperInclusiveG": 68000
-        },
-        {
-          "code": "-73",
-          "lowerExclusiveG": 68000,
-          "upperInclusiveG": 73000
-        },
-        {
-          "code": "-78",
-          "lowerExclusiveG": 73000,
-          "upperInclusiveG": 78000
-        },
-        {
-          "code": "+78",
-          "lowerExclusiveG": 78000,
+          "code": "+65",
+          "lowerExclusiveG": 65000,
           "upperInclusiveG": null
         }
       ],
       "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
       }
     },
     {
       "stream": "SEMI_PRESTASI",
       "ageDivisionCode": "JUNIOR",
       "gender": "FEMALE",
-      "completeness": "OBSERVED_SUBSET",
+      "completeness": "OFFICIAL",
       "classes": [
         {
           "code": "-42",
@@ -942,15 +880,77 @@
         }
       ],
       "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
+      }
+    },
+    {
+      "stream": "SEMI_PRESTASI",
+      "ageDivisionCode": "JUNIOR",
+      "gender": "MALE",
+      "completeness": "OFFICIAL",
+      "classes": [
+        {
+          "code": "-45",
+          "lowerExclusiveG": null,
+          "upperInclusiveG": 45000
+        },
+        {
+          "code": "-48",
+          "lowerExclusiveG": 45000,
+          "upperInclusiveG": 48000
+        },
+        {
+          "code": "-51",
+          "lowerExclusiveG": 48000,
+          "upperInclusiveG": 51000
+        },
+        {
+          "code": "-55",
+          "lowerExclusiveG": 51000,
+          "upperInclusiveG": 55000
+        },
+        {
+          "code": "-59",
+          "lowerExclusiveG": 55000,
+          "upperInclusiveG": 59000
+        },
+        {
+          "code": "-63",
+          "lowerExclusiveG": 59000,
+          "upperInclusiveG": 63000
+        },
+        {
+          "code": "-68",
+          "lowerExclusiveG": 63000,
+          "upperInclusiveG": 68000
+        },
+        {
+          "code": "-73",
+          "lowerExclusiveG": 68000,
+          "upperInclusiveG": 73000
+        },
+        {
+          "code": "-78",
+          "lowerExclusiveG": 73000,
+          "upperInclusiveG": 78000
+        },
+        {
+          "code": "+78",
+          "lowerExclusiveG": 78000,
+          "upperInclusiveG": null
+        }
+      ],
+      "provenance": {
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
       }
     },
     {
       "stream": "SEMI_PRESTASI",
       "ageDivisionCode": "PRA_CADET_A",
-      "gender": "MALE",
-      "completeness": "OBSERVED_SUBSET",
+      "gender": "FEMALE",
+      "completeness": "OFFICIAL",
       "classes": [
         {
           "code": "-18",
@@ -978,26 +978,56 @@
           "upperInclusiveG": 26000
         },
         {
-          "code": "-30",
+          "code": "-28",
           "lowerExclusiveG": 26000,
+          "upperInclusiveG": 28000
+        },
+        {
+          "code": "-30",
+          "lowerExclusiveG": 28000,
           "upperInclusiveG": 30000
         },
         {
           "code": "-33",
           "lowerExclusiveG": 30000,
           "upperInclusiveG": 33000
+        },
+        {
+          "code": "-36",
+          "lowerExclusiveG": 33000,
+          "upperInclusiveG": 36000
+        },
+        {
+          "code": "-39",
+          "lowerExclusiveG": 36000,
+          "upperInclusiveG": 39000
+        },
+        {
+          "code": "-42",
+          "lowerExclusiveG": 39000,
+          "upperInclusiveG": 42000
+        },
+        {
+          "code": "-45",
+          "lowerExclusiveG": 42000,
+          "upperInclusiveG": 45000
+        },
+        {
+          "code": "+45",
+          "lowerExclusiveG": 45000,
+          "upperInclusiveG": null
         }
       ],
       "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
       }
     },
     {
       "stream": "SEMI_PRESTASI",
       "ageDivisionCode": "PRA_CADET_A",
-      "gender": "FEMALE",
-      "completeness": "OBSERVED_SUBSET",
+      "gender": "MALE",
+      "completeness": "OFFICIAL",
       "classes": [
         {
           "code": "-18",
@@ -1020,21 +1050,61 @@
           "upperInclusiveG": 24000
         },
         {
-          "code": "-28",
+          "code": "-26",
           "lowerExclusiveG": 24000,
+          "upperInclusiveG": 26000
+        },
+        {
+          "code": "-28",
+          "lowerExclusiveG": 26000,
           "upperInclusiveG": 28000
+        },
+        {
+          "code": "-30",
+          "lowerExclusiveG": 28000,
+          "upperInclusiveG": 30000
+        },
+        {
+          "code": "-33",
+          "lowerExclusiveG": 30000,
+          "upperInclusiveG": 33000
+        },
+        {
+          "code": "-36",
+          "lowerExclusiveG": 33000,
+          "upperInclusiveG": 36000
+        },
+        {
+          "code": "-39",
+          "lowerExclusiveG": 36000,
+          "upperInclusiveG": 39000
+        },
+        {
+          "code": "-42",
+          "lowerExclusiveG": 39000,
+          "upperInclusiveG": 42000
+        },
+        {
+          "code": "-45",
+          "lowerExclusiveG": 42000,
+          "upperInclusiveG": 45000
+        },
+        {
+          "code": "+45",
+          "lowerExclusiveG": 45000,
+          "upperInclusiveG": null
         }
       ],
       "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
       }
     },
     {
       "stream": "SEMI_PRESTASI",
       "ageDivisionCode": "PRA_CADET_B",
-      "gender": "MALE",
-      "completeness": "OBSERVED_SUBSET",
+      "gender": "FEMALE",
+      "completeness": "OFFICIAL",
       "classes": [
         {
           "code": "-20",
@@ -1098,15 +1168,15 @@
         }
       ],
       "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
       }
     },
     {
       "stream": "SEMI_PRESTASI",
       "ageDivisionCode": "PRA_CADET_B",
-      "gender": "FEMALE",
-      "completeness": "OBSERVED_SUBSET",
+      "gender": "MALE",
+      "completeness": "OFFICIAL",
       "classes": [
         {
           "code": "-20",
@@ -1152,80 +1222,33 @@
           "code": "-39",
           "lowerExclusiveG": 36000,
           "upperInclusiveG": 39000
-        }
-      ],
-      "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
-      }
-    },
-    {
-      "stream": "SEMI_PRESTASI",
-      "ageDivisionCode": "PRA_CADET_C",
-      "gender": "MALE",
-      "completeness": "OBSERVED_SUBSET",
-      "classes": [
-        {
-          "code": "-20",
-          "lowerExclusiveG": null,
-          "upperInclusiveG": 20000
         },
         {
-          "code": "-23",
-          "lowerExclusiveG": 20000,
-          "upperInclusiveG": 23000
+          "code": "-42",
+          "lowerExclusiveG": 39000,
+          "upperInclusiveG": 42000
         },
         {
-          "code": "-26",
-          "lowerExclusiveG": 23000,
-          "upperInclusiveG": 26000
+          "code": "-45",
+          "lowerExclusiveG": 42000,
+          "upperInclusiveG": 45000
         },
         {
-          "code": "-30",
-          "lowerExclusiveG": 26000,
-          "upperInclusiveG": 30000
-        },
-        {
-          "code": "-34",
-          "lowerExclusiveG": 30000,
-          "upperInclusiveG": 34000
-        },
-        {
-          "code": "-38",
-          "lowerExclusiveG": 34000,
-          "upperInclusiveG": 38000
-        },
-        {
-          "code": "-43",
-          "lowerExclusiveG": 38000,
-          "upperInclusiveG": 43000
-        },
-        {
-          "code": "-48",
-          "lowerExclusiveG": 43000,
-          "upperInclusiveG": 48000
-        },
-        {
-          "code": "-53",
-          "lowerExclusiveG": 48000,
-          "upperInclusiveG": 53000
-        },
-        {
-          "code": "+53",
-          "lowerExclusiveG": 53000,
+          "code": "+45",
+          "lowerExclusiveG": 45000,
           "upperInclusiveG": null
         }
       ],
       "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
       }
     },
     {
       "stream": "SEMI_PRESTASI",
       "ageDivisionCode": "PRA_CADET_C",
       "gender": "FEMALE",
-      "completeness": "OBSERVED_SUBSET",
+      "completeness": "OFFICIAL",
       "classes": [
         {
           "code": "-20",
@@ -1279,15 +1302,129 @@
         }
       ],
       "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
+      }
+    },
+    {
+      "stream": "SEMI_PRESTASI",
+      "ageDivisionCode": "PRA_CADET_C",
+      "gender": "MALE",
+      "completeness": "OFFICIAL",
+      "classes": [
+        {
+          "code": "-20",
+          "lowerExclusiveG": null,
+          "upperInclusiveG": 20000
+        },
+        {
+          "code": "-23",
+          "lowerExclusiveG": 20000,
+          "upperInclusiveG": 23000
+        },
+        {
+          "code": "-26",
+          "lowerExclusiveG": 23000,
+          "upperInclusiveG": 26000
+        },
+        {
+          "code": "-30",
+          "lowerExclusiveG": 26000,
+          "upperInclusiveG": 30000
+        },
+        {
+          "code": "-34",
+          "lowerExclusiveG": 30000,
+          "upperInclusiveG": 34000
+        },
+        {
+          "code": "-38",
+          "lowerExclusiveG": 34000,
+          "upperInclusiveG": 38000
+        },
+        {
+          "code": "-43",
+          "lowerExclusiveG": 38000,
+          "upperInclusiveG": 43000
+        },
+        {
+          "code": "-48",
+          "lowerExclusiveG": 43000,
+          "upperInclusiveG": 48000
+        },
+        {
+          "code": "-53",
+          "lowerExclusiveG": 48000,
+          "upperInclusiveG": 53000
+        },
+        {
+          "code": "+53",
+          "lowerExclusiveG": 53000,
+          "upperInclusiveG": null
+        }
+      ],
+      "provenance": {
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
+      }
+    },
+    {
+      "stream": "SEMI_PRESTASI",
+      "ageDivisionCode": "SENIOR",
+      "gender": "FEMALE",
+      "completeness": "OFFICIAL",
+      "classes": [
+        {
+          "code": "-46",
+          "lowerExclusiveG": null,
+          "upperInclusiveG": 46000
+        },
+        {
+          "code": "-49",
+          "lowerExclusiveG": 46000,
+          "upperInclusiveG": 49000
+        },
+        {
+          "code": "-53",
+          "lowerExclusiveG": 49000,
+          "upperInclusiveG": 53000
+        },
+        {
+          "code": "-57",
+          "lowerExclusiveG": 53000,
+          "upperInclusiveG": 57000
+        },
+        {
+          "code": "-62",
+          "lowerExclusiveG": 57000,
+          "upperInclusiveG": 62000
+        },
+        {
+          "code": "-67",
+          "lowerExclusiveG": 62000,
+          "upperInclusiveG": 67000
+        },
+        {
+          "code": "-73",
+          "lowerExclusiveG": 67000,
+          "upperInclusiveG": 73000
+        },
+        {
+          "code": "+73",
+          "lowerExclusiveG": 73000,
+          "upperInclusiveG": null
+        }
+      ],
+      "provenance": {
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
       }
     },
     {
       "stream": "SEMI_PRESTASI",
       "ageDivisionCode": "SENIOR",
       "gender": "MALE",
-      "completeness": "OBSERVED_SUBSET",
+      "completeness": "OFFICIAL",
       "classes": [
         {
           "code": "-54",
@@ -1323,48 +1460,16 @@
           "code": "-87",
           "lowerExclusiveG": 80000,
           "upperInclusiveG": 87000
+        },
+        {
+          "code": "+87",
+          "lowerExclusiveG": 87000,
+          "upperInclusiveG": null
         }
       ],
       "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
-      }
-    },
-    {
-      "stream": "SEMI_PRESTASI",
-      "ageDivisionCode": "SENIOR",
-      "gender": "FEMALE",
-      "completeness": "OBSERVED_SUBSET",
-      "classes": [
-        {
-          "code": "-46",
-          "lowerExclusiveG": null,
-          "upperInclusiveG": 46000
-        },
-        {
-          "code": "-49",
-          "lowerExclusiveG": 46000,
-          "upperInclusiveG": 49000
-        },
-        {
-          "code": "-53",
-          "lowerExclusiveG": 49000,
-          "upperInclusiveG": 53000
-        },
-        {
-          "code": "-57",
-          "lowerExclusiveG": 53000,
-          "upperInclusiveG": 57000
-        },
-        {
-          "code": "-73",
-          "lowerExclusiveG": 57000,
-          "upperInclusiveG": 73000
-        }
-      ],
-      "provenance": {
-        "source": "EVIDENCE_2026",
-        "note": "Only classes that received registrations in 2026; a lower bound may be wrong where an intermediate class had no registrants. Replace with the official table."
+        "source": "STAKEHOLDER",
+        "note": "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under class of the division plus the Over class."
       }
     }
   ],

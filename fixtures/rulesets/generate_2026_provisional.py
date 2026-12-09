@@ -42,6 +42,47 @@ def eng(note: str) -> dict:
     return {"source": "ENGINEERING_DEFAULT", "note": note}
 
 
+# Official SEMI_PRESTASI weight-class tables as supplied by the committee QA audit (2026-12). They
+# replace the "classes that received registrations" observation for the semi-prestasi stream, so a
+# class nobody registered in 2026 (e.g. Putri Senior -62/-67) still exists and can be corrected to.
+# Each entry is (division, gender) -> (under limits in kg, over limit in kg or None).
+COMMITTEE_SEMI_TABLES: dict[tuple[str, str], tuple[list[int], int | None]] = {
+    ("PRA_CADET_A", "MALE"): ([18, 20, 22, 24, 26, 28, 30, 33, 36, 39, 42, 45], 45),
+    ("PRA_CADET_A", "FEMALE"): ([18, 20, 22, 24, 26, 28, 30, 33, 36, 39, 42, 45], 45),
+    ("PRA_CADET_B", "MALE"): ([20, 22, 24, 26, 28, 30, 33, 36, 39, 42, 45], 45),
+    ("PRA_CADET_B", "FEMALE"): ([20, 22, 24, 26, 28, 30, 33, 36, 39, 42, 45], 45),
+    ("PRA_CADET_C", "MALE"): ([20, 23, 26, 30, 34, 38, 43, 48, 53], 53),
+    ("PRA_CADET_C", "FEMALE"): ([20, 23, 26, 30, 34, 38, 43, 48, 53], 53),
+    ("CADET", "MALE"): ([33, 37, 41, 45, 49, 53, 57, 61, 65], 65),
+    ("CADET", "FEMALE"): ([29, 33, 37, 41, 44, 47, 51, 55, 59], 59),
+    ("JUNIOR", "MALE"): ([45, 48, 51, 55, 59, 63, 68, 73, 78], 78),
+    ("JUNIOR", "FEMALE"): ([42, 44, 46, 49, 52, 55, 59, 63, 68], 68),
+    ("SENIOR", "MALE"): ([54, 58, 63, 68, 74, 80, 87], 87),
+    ("SENIOR", "FEMALE"): ([46, 49, 53, 57, 62, 67, 73], 73),
+}
+
+
+def committee_semi_table(division: str, gender: str) -> dict:
+    unders, over = COMMITTEE_SEMI_TABLES[(division, gender)]
+    rows, prev = [], None
+    for kg in unders:
+        rows.append({"code": f"-{kg}", "lowerExclusiveG": prev, "upperInclusiveG": kg * 1000})
+        prev = kg * 1000
+    if over is not None:
+        rows.append({"code": f"+{over}", "lowerExclusiveG": over * 1000, "upperInclusiveG": None})
+    return {
+        "stream": "SEMI_PRESTASI",
+        "ageDivisionCode": division,
+        "gender": gender,
+        "completeness": "OFFICIAL",
+        "classes": rows,
+        "provenance": stk(
+            "Official semi-prestasi weight-class table from the committee QA audit (2026-12): every Under "
+            "class of the division plus the Over class."
+        ),
+    }
+
+
 def weight_tables(facts: dict) -> list[dict]:
     out = []
     for key, classes in sorted(facts["csv"]["weight_class_tables_observed"].items()):
@@ -65,7 +106,18 @@ def weight_tables(facts: dict) -> list[dict]:
                 "intermediate class had no registrants. Replace with the official table."
             ),
         })
-    return out
+    replaced = []
+    for t in out:
+        key = (t["ageDivisionCode"], t["gender"])
+        if t["stream"] == "SEMI_PRESTASI" and key in COMMITTEE_SEMI_TABLES:
+            replaced.append(committee_semi_table(*key))
+        else:
+            replaced.append(t)
+    present = {(t["stream"], t["ageDivisionCode"], t["gender"]) for t in replaced}
+    for key in COMMITTEE_SEMI_TABLES:
+        if ("SEMI_PRESTASI", *key) not in present:
+            replaced.append(committee_semi_table(*key))
+    return sorted(replaced, key=lambda t: (t["stream"], t["ageDivisionCode"], t["gender"]))
 
 
 def tolerance(dim: str, active: bool, ideal: int, prov: dict) -> dict:
