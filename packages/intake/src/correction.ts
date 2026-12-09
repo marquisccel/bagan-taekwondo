@@ -17,8 +17,7 @@ export interface EntryCorrection {
   readonly weightClassCode?: string | null;
 }
 
-const has = <K extends keyof EntryCorrection>(c: EntryCorrection, k: K): boolean =>
-  c[k] !== undefined && c[k] !== null;
+const has = (c: EntryCorrection, k: keyof EntryCorrection): boolean => c[k] !== undefined && c[k] !== null;
 
 /**
  * Applies a committee correction to ONE individual entry of an intake snapshot and returns a new
