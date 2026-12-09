@@ -1,0 +1,1 @@
+ALTER TABLE "intake_snapshot" DROP CONSTRAINT "intake_snapshot_batch_rules_uq";

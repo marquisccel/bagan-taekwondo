@@ -1,10 +1,13 @@
 import type { Db } from '@bagantkd/db';
 import { DISCIPLINES, ELIGIBILITY_STATUSES, ENTRY_FORMATS, GENDERS } from '@bagantkd/domain';
 import { formatOperatorCategoryTitle } from '@bagantkd/export';
+import { applyEntryCorrection, type IntakeSnapshot } from '@bagantkd/intake';
 import type { RuleSet } from '@bagantkd/rules';
 import { Body, Controller, Get, Inject, Param, Patch, Query, UseGuards } from '@nestjs/common';
 
 import { ActorGuard } from '../auth/actor.guard';
+import { CurrentActor } from '../auth/current-actor.decorator';
+import type { Actor } from '../auth/actor';
 import { TournamentScope } from '../auth/tournament-scope.decorator';
 import { DB } from '../db/db.module';
 import { ApiError } from '../errors/api-error';
@@ -380,6 +383,7 @@ export class EntryInspectionController {
     @Param('id') tournamentId: string,
     @Param('entryId') entryId: string,
     @Body() raw: unknown,
+    @CurrentActor() actor: Actor,
   ): Promise<{ readonly ok: true }> {
     if (!UUID.test(entryId)) throw new ApiError('VALIDATION_ERROR', 'entryId must be a UUID');
     const b = body(raw);
@@ -443,6 +447,53 @@ export class EntryInspectionController {
           [tournamentId, contingentName],
         );
         await tx.query(`update entry set contingent_id = $1 where id = $2`, [c?.id, entryId]);
+      }
+
+      // The draw reads the immutable intake snapshot, not these tables. Without a corrected
+      // snapshot the fix would be saved but silently ignored by the next draw. Append a new
+      // snapshot (the old one stays, so earlier draws remain reproducible).
+      const [latest] = await tx.query<{
+        batch_id: string;
+        rule_set_id: string;
+        content: IntakeSnapshot;
+      }>(
+        `select batch_id, rule_set_id, content from intake_snapshot
+         where tournament_id = $1 order by created_at desc, id desc limit 1`,
+        [tournamentId],
+      );
+      const [rs] = latest
+        ? await tx.query<{ snapshot: RuleSet | null }>(`select snapshot from rule_set where id = $1`, [
+            latest.rule_set_id,
+          ])
+        : [];
+      if (latest && rs?.snapshot) {
+        const corrected = applyEntryCorrection(latest.content, rs.snapshot, entryId, {
+          ...(gender !== null ? { gender } : {}),
+          ...(birthDate !== null ? { birthYear: Number(birthDate.slice(0, 4)) } : {}),
+          ...(heightMm !== null ? { heightMm } : {}),
+          ...(weightG !== null ? { weightG } : {}),
+          ...(beltCode !== null ? { beltCode } : {}),
+          ...(declaredAgeDivision !== null ? { ageDivisionCode: declaredAgeDivision } : {}),
+          ...(declaredClass !== null ? { weightClassCode: declaredClass } : {}),
+        });
+        if (corrected) {
+          await tx.query(
+            `insert into intake_snapshot (tournament_id, batch_id, rule_set_id, adapter, schema_version, rule_set_fingerprint, fingerprint, entry_count, content, created_by)
+             values ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10)`,
+            [
+              tournamentId,
+              latest.batch_id,
+              latest.rule_set_id,
+              corrected.snapshot.adapter,
+              corrected.snapshot.schemaVersion,
+              corrected.snapshot.ruleSetFingerprint,
+              corrected.fingerprint,
+              corrected.snapshot.entries.length,
+              JSON.stringify(corrected.snapshot),
+              actor.userId,
+            ],
+          );
+        }
       }
     });
 

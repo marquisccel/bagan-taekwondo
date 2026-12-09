@@ -102,7 +102,6 @@ export const intakeSnapshot = pgTable(
   },
   (t) => [
     unique('intake_snapshot_id_tournament_uq').on(t.id, t.tournamentId),
-    unique('intake_snapshot_batch_rules_uq').on(t.batchId, t.ruleSetFingerprint),
     foreignKey({
       columns: [t.batchId, t.tournamentId],
       foreignColumns: [importBatch.id, importBatch.tournamentId],

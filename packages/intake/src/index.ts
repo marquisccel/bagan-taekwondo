@@ -1,4 +1,5 @@
 export * from './categories.js';
+export * from './correction.js';
 export * from './csv.js';
 export * from './diff.js';
 export * from './entries.js';
