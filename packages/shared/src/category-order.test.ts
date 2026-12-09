@@ -15,14 +15,25 @@ const sorted = (list: ReturnType<typeof cat>[]) =>
   });
 
 describe('compareCategoriesByWeightClass', () => {
-  it('puts every Putra category before every Putri category', () => {
-    expect(sorted([cat('FEMALE', 'JUNIOR', '-42'), cat('MALE', 'SENIOR', '-87')])).toEqual([
-      'MALE:SENIOR:-87',
-      'FEMALE:JUNIOR:-42',
+  it('orders by division first, then Putra before Putri inside each division, then weight', () => {
+    expect(
+      sorted([
+        cat('FEMALE', 'CADET', '-29'),
+        cat('MALE', 'CADET', '-65'),
+        cat('FEMALE', 'PRA_CADET_C', '-34'),
+        cat('MALE', 'PRA_CADET_C', '-53'),
+        cat('MALE', 'PRA_CADET_C', '-34'),
+      ]),
+    ).toEqual([
+      'MALE:PRA_CADET_C:-34',
+      'MALE:PRA_CADET_C:-53',
+      'FEMALE:PRA_CADET_C:-34',
+      'MALE:CADET:-65',
+      'FEMALE:CADET:-29',
     ]);
   });
 
-  it('orders age divisions Pra Cadet A, B, C, Cadet, Junior, Senior inside one gender', () => {
+  it('orders age divisions Pra Cadet A, B, C, Cadet, Junior, Senior inside one gender and discipline', () => {
     const shuffled = ['SENIOR', 'CADET', 'PRA_CADET_C', 'JUNIOR', 'PRA_CADET_A', 'PRA_CADET_B'].map((d) =>
       cat('MALE', d, '-40'),
     );

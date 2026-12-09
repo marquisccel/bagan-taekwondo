@@ -1,7 +1,7 @@
 /**
- * The committee's expected reading (and playing) order for a list of categories: Putra first, then
- * Putri; within each gender the age divisions in competition order (Pra Cadet A, B, C, Cadet,
- * Junior, Senior); within each division the weight classes ascending, Under before Over at the same
+ * The committee's expected reading (and playing) order for a list of categories: Kyorugi before
+ * Poomsae; the age divisions in competition order (Pra Cadet A, B, C, Cadet, Junior, Senior); within
+ * each division Putra first, then Putri; within each gender the weight classes ascending, Under before Over at the same
  * boundary (e.g. -29, -33, ..., -78, +78) -- plain `category_key` string sort put "+" before "-"
  * (ASCII), which showed every Over class above every Under class instead. Shared between the web session view (apps/api's
  * RevisionReadController.session) and the PDF/XLSX export pipeline (packages/db's
@@ -50,9 +50,6 @@ export function compareCategoriesByWeightClass(
   a: { readonly categoryKey: string; readonly gender: string },
   b: { readonly categoryKey: string; readonly gender: string },
 ): number {
-  const genderDiff = rank(GENDER_ORDER, a.gender) - rank(GENDER_ORDER, b.gender);
-  if (genderDiff !== 0) return genderDiff;
-  if (a.gender !== b.gender) return a.gender < b.gender ? -1 : 1;
   const da = categoryKeyDims(a.categoryKey);
   const db = categoryKeyDims(b.categoryKey);
   const disciplineDiff =
@@ -61,6 +58,9 @@ export function compareCategoriesByWeightClass(
   const divisionDiff =
     rank(AGE_DIVISION_ORDER, da.get('AGE_DIVISION')) - rank(AGE_DIVISION_ORDER, db.get('AGE_DIVISION'));
   if (divisionDiff !== 0) return divisionDiff;
+  const genderDiff = rank(GENDER_ORDER, a.gender) - rank(GENDER_ORDER, b.gender);
+  if (genderDiff !== 0) return genderDiff;
+  if (a.gender !== b.gender) return a.gender < b.gender ? -1 : 1;
   const wa = weightSortKey(da);
   const wb = weightSortKey(db);
   if (wa !== wb) return wa < wb ? -1 : 1;
