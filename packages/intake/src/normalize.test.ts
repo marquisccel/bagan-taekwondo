@@ -15,6 +15,7 @@ import {
   normalizeNik,
   normalizeWeightG,
   parseWeightClass,
+  normalizeScheduleWeightClass,
 } from './normalize.js';
 import { diffAgainstDetail } from './report.js';
 import type { IntakeResult } from './pipeline.js';
@@ -202,5 +203,15 @@ describe('differential comparator self-test', () => {
       }),
     ).toHaveLength(1);
     expect(diffAgainstDetail(fake, { rows: {}, entries: {} })).toHaveLength(2);
+  });
+});
+
+describe('normalizeScheduleWeightClass', () => {
+  it('reads a bare number in the schedule as the Over class, and keeps Under and Unicode-minus cells', () => {
+    expect(normalizeScheduleWeightClass('53')).toBe('+53');
+    expect(normalizeScheduleWeightClass('-53')).toBe('-53');
+    expect(normalizeScheduleWeightClass(`${String.fromCharCode(0x2212)}53`)).toBe('-53');
+    expect(normalizeScheduleWeightClass('=+53')).toBe('+53');
+    expect(normalizeScheduleWeightClass(' INDIVIDUAL ')).toBe('INDIVIDUAL');
   });
 });

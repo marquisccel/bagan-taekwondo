@@ -10,7 +10,7 @@ import {
   type RawPoolRow,
   type ScheduleSlot,
 } from '@bagantkd/export';
-import { parseWeightClass, vocabularyKey } from '@bagantkd/intake';
+import { normalizeScheduleWeightClass, vocabularyKey } from '@bagantkd/intake';
 import type { RuleSet } from '@bagantkd/rules';
 import { categoryKeyDims, DomainError } from '@bagantkd/shared';
 
@@ -363,8 +363,7 @@ function normalizeScheduleWeightOrFormat(
   formatVocabulary: Readonly<Record<string, string>>,
 ): string {
   if (discipline === 'KYORUGI') {
-    const parsed = parseWeightClass(raw);
-    return parsed.kind === 'CANONICAL' ? parsed.code : raw;
+    return normalizeScheduleWeightClass(raw);
   }
   const entry = Object.entries(formatVocabulary).find(([k]) => vocabularyKey(k) === vocabularyKey(raw));
   return entry ? entry[1] : raw;

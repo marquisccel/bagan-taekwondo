@@ -166,6 +166,19 @@ export function parseWeightClass(raw: string): WeightClassParse {
   return { kind: 'UNKNOWN' };
 }
 
+/**
+ * A weight-class cell of the committee's "Jadwal FIX" schedule as the canonical class code. The sheet
+ * writes every Under class with its minus ("-53") but the Over class as a bare number ("53": the "+"
+ * is eaten by the spreadsheet), so in the SCHEDULE a bare number means Over. (A participant's own
+ * class cell stays ambiguous: see parseWeightClass.) Anything else is returned trimmed, unchanged.
+ */
+export function normalizeScheduleWeightClass(raw: string): string {
+  const parsed = parseWeightClass(raw);
+  if (parsed.kind === 'CANONICAL') return parsed.code;
+  if (parsed.kind === 'AMBIGUOUS') return `+${parsed.digits}`;
+  return raw.trim();
+}
+
 export interface NikNormalization {
   readonly trace: Trace<string>;
   readonly valid16: boolean;

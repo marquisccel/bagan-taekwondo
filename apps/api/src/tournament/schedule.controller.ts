@@ -1,5 +1,5 @@
 import { createDrawRun, type Db } from '@bagantkd/db';
-import type { SnapshotEntry } from '@bagantkd/intake';
+import { normalizeScheduleWeightClass, type SnapshotEntry } from '@bagantkd/intake';
 import { ENGINE_VERSION, runDraw } from '@bagantkd/draw-engine';
 import type { RuleSet } from '@bagantkd/rules';
 import { parseDrawSeed } from '@bagantkd/shared';
@@ -152,7 +152,7 @@ export class ScheduleController {
             dims.get('STREAM') === row.stream &&
             dims.get('GENDER') === row.gender &&
             dims.get('AGE_DIVISION') === row.age_division_code &&
-            (dims.get('WEIGHT_CLASS') === row.weight_class_or_format ||
+            (dims.get('WEIGHT_CLASS') === normalizeScheduleWeightClass(row.weight_class_or_format) ||
               dims.get('FORMAT') === row.weight_class_or_format),
         );
       })

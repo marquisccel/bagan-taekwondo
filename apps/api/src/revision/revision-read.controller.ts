@@ -4,6 +4,7 @@ import {
   resolveRevisionNumbers,
   type RevisionNumbering,
 } from '@bagantkd/shared';
+import { normalizeScheduleWeightClass } from '@bagantkd/intake';
 import { Controller, Get, Inject, Param, Query, UseGuards } from '@nestjs/common';
 
 import { ActorGuard } from '../auth/actor.guard';
@@ -234,7 +235,7 @@ export class RevisionReadController {
             dims.get('STREAM') === row.stream &&
             dims.get('GENDER') === row.gender &&
             dims.get('AGE_DIVISION') === row.age_division_code &&
-            (dims.get('WEIGHT_CLASS') === row.weight_class_or_format ||
+            (dims.get('WEIGHT_CLASS') === normalizeScheduleWeightClass(row.weight_class_or_format) ||
               dims.get('FORMAT') === row.weight_class_or_format),
         );
       });
