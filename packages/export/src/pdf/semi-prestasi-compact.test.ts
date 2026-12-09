@@ -3,11 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { formatOperatorCategoryTitle, SEMI_PRESTASI_COMPACT_LABEL } from '../presentation.js';
 import type { ScheduleSlot } from '../schedule.js';
 import { makeSemiPrestasiFixtureModel, type SemiFixtureCategory } from '../testing/semi-prestasi-fixtures.js';
-import {
-  documentMatchNumbers,
-  presentationMatchNumbers,
-  renderCompactBracketSvg,
-} from './compact-bracket-svg.js';
+import { presentationMatchNumbers, renderCompactBracketSvg } from './compact-bracket-svg.js';
 import type { RenderOptions } from './layout.js';
 import {
   buildSemiPrestasiCompactSheetHtml,
@@ -602,20 +598,16 @@ describe('FINAL/OFFICIAL document-sequential match numbering', () => {
     const bracket = multi.categories[0]!.pools[1]!.bracket!;
     const before = JSON.stringify(bracket.matches);
     const walkover = bracket.matches.find((m) => m.status === 'WALKOVER')!;
-    const numbers = documentMatchNumbers(multi.categories.flatMap((c) => c.pools));
-    expect(numbers.has(walkover.matchUid)).toBe(false);
+    expect(walkover.resolvedDisplayNo).toBeNull();
     expect(JSON.stringify(bracket.matches)).toBe(before);
     for (const m of bracket.matches) {
       if (m.publicCode) expect(officialHtml()).not.toContain(m.publicCode);
     }
     expect(officialHtml()).not.toMatch(/[A-Z]\d+-R\d+-\d+/);
-    expect(new Set(numbers.values()).size).toBe(numbers.size);
   });
 
   it('is deterministic: the same source yields the same numbering every time', () => {
     expect(officialHtml()).toBe(officialHtml());
-    const pools = multi.categories.flatMap((c) => c.pools);
-    expect([...documentMatchNumbers(pools)]).toEqual([...documentMatchNumbers(pools)]);
   });
 
   it('PREVIEW keeps the internal stable match codes (no display renumbering)', () => {
@@ -791,5 +783,26 @@ describe('FINAL/OFFICIAL arena/day SESSION document (buildSemiPrestasiSessionShe
     const slot = slotFor(kyorugi, ['S-K1']);
     const html = buildSemiPrestasiSessionSheetHtml(kyorugi, { ...opts, mode: 'PREVIEW' }, slot).html;
     expect(html).toContain('Kode verifikasi');
+  });
+});
+
+describe('a lone participant (a pool of one, nobody to play)', () => {
+  const lone = makeSemiPrestasiFixtureModel([{ key: 'LONE', discipline: 'KYORUGI', poolSizes: [4, 1] }]);
+  const [fourPool, solo] = lone.categories[0]!.pools;
+
+  it('gets its own printed number after the real matches of the pools before it', () => {
+    expect(fourPool!.bracket!.matches.map((m) => m.resolvedDisplayNo)).toEqual([1, 2, 3]);
+    expect(solo!.soloDisplayNo).toBe(4);
+  });
+
+  it('prints that number at the end of the lone line in the PDF, identical to the model', () => {
+    const { html } = buildSemiPrestasiCompactSheetHtml(lone, { ...opts, mode: 'OFFICIAL' }, null);
+    const numbers = [...html.matchAll(/font-weight="700">(\d+)<\/text>/g)].map((m) => Number(m[1]));
+    expect(numbers).toContain(4);
+    expect(numbers.filter((n) => n === 4)).toHaveLength(1);
+  });
+
+  it('never gives a pool that really plays a number of its own as a lone participant', () => {
+    expect(fourPool!.soloDisplayNo).toBeNull();
   });
 });

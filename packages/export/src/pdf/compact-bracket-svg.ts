@@ -1,5 +1,3 @@
-import { resolveMatchNumbers, type MatchNumberInput } from '@bagantkd/shared';
-
 import type { ExportBracket } from '../model.js';
 import { matchStatusLabel, SEMI_PRESTASI_COMPACT_LABEL } from '../presentation.js';
 import { computeBracketGeometry, ROW_HEIGHT as FULL_ROW_HEIGHT } from './bracket-geometry.js';
@@ -38,8 +36,6 @@ export interface CompactBracketOptions {
    * only -- nothing persisted changes.
    */
   readonly integrated?: boolean;
-  /** Document-level display numbers (see `documentMatchNumbers`); absent = numbered from 1 within this bracket. */
-  readonly matchNumbers?: ReadonlyMap<string, number>;
   /**
    * FINAL/OFFICIAL only: the id/gender/division/weight-class columns shown beside the name on every
    * leaf row (structural reference: the legacy manually-produced bracket sheet). Gender, division and
@@ -54,9 +50,9 @@ export interface CompactBracketOptions {
     readonly weightClassLabel: string;
     readonly idByEntryId: ReadonlyMap<string, string>;
   };
-  /** FINAL/OFFICIAL only: the pool's own id, used to look up its document-wide number (`documentMatchNumbers`)
-   * for a lone entry -- a bye pairing that collapses to a single leaf with no real match to key a number by. */
-  readonly poolId?: string;
+  /** FINAL/OFFICIAL only: the printed number of a pool whose lone participant plays nobody (see
+   * `ExportPool.soloDisplayNo`); drawn at the end of that participant's line. */
+  readonly poolNumber?: number | null;
 }
 
 const INTEGRATED_STROKE = '#222';
@@ -106,56 +102,6 @@ export function presentationMatchNumbers(
     (a, b) => a.match.round - b.match.round || a.match.position - b.match.position,
   );
   return new Map(ordered.map((n, i) => [n.match.matchUid, start + i]));
-}
-
-/**
- * A number for the one case that has no `ExportMatch` row to carry one: a pool with no drawable
- * bracket at all (a single-participant "walkover" pool with nobody to pair it against), keyed by the
- * pool's own id -- matching the committee's own SPS sheet, which numbers every pool's line in
- * sequence whether or not it has a real match (e.g. a lone entry still gets written down as "... 3"
- * in the sheet). A bracket too large for this compact card (deferred to the separate full-size
- * bracket sheet) takes no number here instead, since its real match count can't be enumerated from
- * this card alone -- semi-prestasi pools never actually reach that size in practice (max pool size 4,
- * well under COMPACT_BRACKET_MAX_SIZE), so this is a defensive fallback, not an expected case.
- *
- * Every REAL match prints its own `ExportMatch.resolvedDisplayNo` instead (see the `code` assignment
- * in `renderCompactBracketSvg`) -- the exact same number already resolved for the web bracket view,
- * over the whole revision's own weight-ascending category order. This function used to also supply
- * real matches' numbers, walked in this document's own (arena/day schedule) pool order instead --
- * which only ever agreed with the web's number for a match the team had manually pinned, so every
- * other, still-auto-numbered match printed a different number than the screen showed for it. Kept
- * only for the pool-id fallback now, where there genuinely is no other number to use.
- */
-export function documentMatchNumbers(
-  pools: readonly { readonly id: string; readonly bracket: ExportBracket | null }[],
-): Map<string, number> {
-  const inputs: MatchNumberInput[] = [];
-  pools.forEach((pool, poolIndex) => {
-    const bracket = pool.bracket;
-    if (!bracket || bracket.matches.length === 0) {
-      inputs.push({ id: pool.id, displayNo: null, order: [poolIndex, 0, 0] });
-      return;
-    }
-    if (!compactBracketFits(bracket)) return;
-    const displayNoByUid = new Map(bracket.matches.map((m) => [m.matchUid, m.displayNo]));
-    const drawn = computeBracketGeometry(bracket.matches, bracket.slots).matches;
-    if (drawn.length === 0) {
-      // A single entry with a bye is still persisted as a real bracket (size 2, one WALKOVER
-      // match) rather than `bracket: null` -- but a WALKOVER pairing is never a drawn node (see
-      // computeBracketGeometry), so this pool has nothing real to draw either. Same one-line-item
-      // numbering as a pool with no bracket at all, keyed by the pool itself.
-      inputs.push({ id: pool.id, displayNo: null, order: [poolIndex, 0, 0] });
-      return;
-    }
-    for (const { match } of drawn) {
-      inputs.push({
-        id: match.matchUid,
-        displayNo: displayNoByUid.get(match.matchUid) ?? null,
-        order: [poolIndex, match.round, match.position],
-      });
-    }
-  });
-  return new Map(resolveMatchNumbers(inputs));
 }
 
 /** Greedy word wrap into at most two lines; the second is clipped, a single over-long word is clipped. */
@@ -266,7 +212,6 @@ export function renderCompactBracketSvg(bracket: ExportBracket, opts: CompactBra
   const leafColumns = integrated ? opts.columns : undefined;
   const ROW = integrated ? (leafColumns ? INTEGRATED_ROW_COLUMNS : INTEGRATED_ROW) : COMPACT_ROW;
   const SCALE = ROW / FULL_ROW_HEIGHT;
-  const matchNumber = opts.matchNumbers ?? presentationMatchNumbers(geometry.matches);
   const finalRound = bracket.rounds;
   const numColumns = geometry.matches.reduce((max, n) => Math.max(max, n.column), 1);
   const leafWidth = Math.max(MIN_LEAF_WIDTH, opts.leafWidth);
@@ -355,9 +300,10 @@ export function renderCompactBracketSvg(bracket: ExportBracket, opts: CompactBra
     parts.push(
       `<line x1="${num(leafWidth)}" y1="${num(y)}" x2="${num(endX)}" y2="${num(y)}" stroke="${INTEGRATED_STROKE}" stroke-width="${INTEGRATED_STROKE_WIDTH}"/>`,
     );
-    const poolNo = opts.poolId != null ? matchNumber.get(opts.poolId) : undefined;
-    if (poolNo != null)
-      parts.push(textEl(xOf(1) + 3, y - 2.5, String(poolNo), { size: 13, bold: true, fill: '#222' }));
+    if (opts.poolNumber != null)
+      parts.push(
+        textEl(xOf(1) + 3, y - 2.5, String(opts.poolNumber), { size: 13, bold: true, fill: '#222' }),
+      );
   }
 
   for (const node of geometry.matches) {
@@ -395,7 +341,7 @@ export function renderCompactBracketSvg(bracket: ExportBracket, opts: CompactBra
     // FINAL/OFFICIAL prints each match's own `resolvedDisplayNo` -- the exact number the web bracket
     // view already shows for this match (see model.ts: resolved over the whole revision's
     // weight-ascending category order, the same order the web session view numbers from). It must
-    // NOT come from `matchNumber`/`documentMatchNumbers` (this document's own, DIFFERENT arena/day
+    // NOT be a count local to this document (a DIFFERENT arena/day
     // pool order): the two schemes only ever agree for a match the team manually pinned a number on,
     // so using the document-local one here printed a different number than the screen for every
     // still-auto-numbered match -- exactly the kind of screen/paper mismatch that defeats the whole

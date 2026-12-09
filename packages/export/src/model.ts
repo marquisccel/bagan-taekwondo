@@ -1,4 +1,4 @@
-import { compareCategoriesByWeightClass, resolveMatchNumbers } from '@bagantkd/shared';
+import { compareCategoriesByWeightClass, resolveRevisionNumbers } from '@bagantkd/shared';
 
 /**
  * The canonical export view model (Phase 6 ACCEPTANCE §3). Every renderer (PDF, XLSX) consumes
@@ -81,6 +81,8 @@ export interface ExportPool {
   readonly poolUid: string;
   readonly ordinal: number;
   readonly isWalkover: boolean;
+  /** Printed number of a pool whose only participant plays nobody (no real match to carry one). */
+  readonly soloDisplayNo: number | null;
   /** Human-safe warning labels already decided upstream (Phase 4 quality reasons) — never invented here. */
   readonly warnings: readonly string[];
   /** Ordered by bracket seed position when a bracket exists, otherwise by entry display name. */
@@ -294,31 +296,32 @@ export function buildExportModel(args: BuildExportModelArgs): ExportModel {
   // exact same as the web session view (`RevisionReadController.session`) -- required for
   // `resolvedDisplayNo` below to print the identical number the team sees on screen.
   const sortedCategories = [...args.categories].sort(compareCategoriesByWeightClass);
-  const categoryIndexById = new Map(sortedCategories.map((c, i) => [c.id, i]));
-  const poolById = new Map(args.pools.map((p) => [p.id, p]));
   const bracketById = new Map(args.brackets.map((b) => [b.id, b]));
-  // A WALKOVER match (a bye pairing) was never actually played and is never shown a number at all
-  // (see the web bracket's isWalkoverLeaf and this file's own bracket-geometry.ts walkover
-  // handling), so it must never consume a number slot in this resolution either -- counting it
-  // anyway silently skipped a number (e.g. "7") nobody ever sees used, right before the next real
-  // match's number.
-  const resolvedNumberByMatchId = resolveMatchNumbers(
-    args.matches
-      .filter((m) => m.status !== 'WALKOVER')
-      .map((m) => {
-        const bracket = bracketById.get(m.bracketId);
-        const pool = bracket ? poolById.get(bracket.poolId) : undefined;
-        return {
-          id: m.id,
-          displayNo: m.displayNo ?? null,
-          order: [
-            pool ? (categoryIndexById.get(pool.categoryId) ?? 0) : 0,
-            pool?.ordinal ?? 0,
-            m.round,
-            m.position,
-          ],
-        };
-      }),
+  // One shared resolution over the whole revision (a WALKOVER never consumes a number, a lone
+  // participant gets one of their own) -- identical to what the web session view shows.
+  const numbering = resolveRevisionNumbers(
+    sortedCategories.map((c) => c.id),
+    args.pools.map((p) => ({
+      id: p.id,
+      categoryId: p.categoryId,
+      ordinal: p.ordinal,
+      memberCount: (membersByPool.get(p.id) ?? []).length,
+    })),
+    args.matches.flatMap((m) => {
+      const bracket = bracketById.get(m.bracketId);
+      return bracket
+        ? [
+            {
+              id: m.id,
+              poolId: bracket.poolId,
+              round: m.round,
+              position: m.position,
+              status: m.status,
+              displayNo: m.displayNo ?? null,
+            },
+          ]
+        : [];
+    }),
   );
 
   const categories: ExportCategory[] = sortedCategories.map((c) => {
@@ -358,7 +361,7 @@ export function buildExportModel(args: BuildExportModelArgs): ExportModel {
             position: m.position,
             status: m.status,
             displayNo: m.displayNo ?? null,
-            resolvedDisplayNo: resolvedNumberByMatchId.get(m.id) ?? null,
+            resolvedDisplayNo: numbering.byMatchId.get(m.id) ?? null,
             feederA: feederFor(m.feederASlot, m.feederAMatchId, publicCodeByMatchId, matchUidByMatchId),
             feederB: feederFor(m.feederBSlot, m.feederBMatchId, publicCodeByMatchId, matchUidByMatchId),
           })),
@@ -379,6 +382,7 @@ export function buildExportModel(args: BuildExportModelArgs): ExportModel {
         ordinal: p.ordinal,
         isWalkover: p.isWalkover,
         warnings: p.warnings,
+        soloDisplayNo: numbering.byPoolId.get(p.id) ?? null,
         members,
         bracket: exportBracket,
       };

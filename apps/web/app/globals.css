@@ -1373,6 +1373,26 @@ textarea:focus {
   color: var(--text-dim);
 }
 
+.bracket-solo {
+  display: inline-flex;
+  align-items: flex-end;
+  padding: 12px 4px;
+}
+
+.bracket-solo-names {
+  border-bottom: 1px solid var(--bracket-line);
+}
+
+.bracket-solo-link {
+  flex: 0 0 120px;
+  border-bottom: 1px solid var(--bracket-line);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text);
+}
+
 .match-display-no {
   font-size: 12px;
   font-weight: 700;

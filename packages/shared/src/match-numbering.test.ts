@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveMatchNumbers } from './match-numbering.js';
+import { resolveMatchNumbers, resolveRevisionNumbers } from './match-numbering.js';
 
 describe('resolveMatchNumbers', () => {
   it('numbers a fresh draw sequentially in canonical order when nothing is manually set', () => {
@@ -36,5 +36,65 @@ describe('resolveMatchNumbers', () => {
     expect(result.get('a')).toBe(2);
     expect(result.get('b')).toBe(3);
     expect(result.get('c')).toBe(1);
+  });
+});
+
+describe('resolveRevisionNumbers', () => {
+  const pools = [
+    { id: 'p1', categoryId: 'c1', ordinal: 1, memberCount: 3 },
+    { id: 'p2', categoryId: 'c1', ordinal: 2, memberCount: 1 },
+    { id: 'p3', categoryId: 'c2', ordinal: 1, memberCount: 4 },
+  ];
+  const m = (
+    id: string,
+    poolId: string,
+    round: number,
+    position: number,
+    status = 'PENDING',
+    displayNo: number | null = null,
+  ) => ({
+    id,
+    poolId,
+    round,
+    position,
+    status,
+    displayNo,
+  });
+  const matches = [
+    m('a', 'p1', 1, 1, 'WALKOVER'),
+    m('b', 'p1', 1, 2),
+    m('c', 'p1', 2, 1),
+    m('d', 'p3', 1, 1),
+    m('e', 'p3', 1, 2),
+    m('f', 'p3', 2, 1),
+  ];
+
+  it('numbers played matches in category order, skips walkovers, and gives a solo pool its own number', () => {
+    const r = resolveRevisionNumbers(['c1', 'c2'], pools, matches);
+    expect(r.byMatchId.has('a')).toBe(false);
+    expect([r.byMatchId.get('b'), r.byMatchId.get('c'), r.byPoolId.get('p2'), r.byMatchId.get('d')]).toEqual([
+      1, 2, 3, 4,
+    ]);
+  });
+
+  it('follows the given category order, not the order the pools arrive in', () => {
+    const r = resolveRevisionNumbers(['c2', 'c1'], pools, matches);
+    expect(r.byMatchId.get('d')).toBe(1);
+    expect(r.byMatchId.get('b')).toBe(4);
+  });
+
+  it('never changes a number just because the caller only displays a subset of categories', () => {
+    const all = resolveRevisionNumbers(['c1', 'c2'], pools, matches);
+    expect(all.byMatchId.get('e')).toBe(5);
+  });
+
+  it('keeps a number the team pinned and skips it for everyone else', () => {
+    const r = resolveRevisionNumbers(['c1', 'c2'], pools, [
+      ...matches.slice(0, 4),
+      m('e', 'p3', 1, 2, 'PENDING', 1),
+      matches[5]!,
+    ]);
+    expect(r.byMatchId.get('e')).toBe(1);
+    expect(r.byMatchId.get('b')).toBe(2);
   });
 });

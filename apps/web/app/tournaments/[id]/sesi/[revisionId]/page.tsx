@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 
-import { BracketView } from '../../../../../components/BracketView';
+import { BracketView, SoloEntryView } from '../../../../../components/BracketView';
 import { ReasonPrompt } from '../../../../../components/CommandFeedback';
 import { ExportPanel } from '../../../../../components/ExportPanel';
 import { RevisionConflictBanner } from '../../../../../components/RevisionConflictBanner';
@@ -127,7 +127,9 @@ function CategoryTable({
   onSwapEntries: (entryIdA: string, entryIdB: string) => void;
 }) {
   const multiPool = cat.pools.length > 1;
-  const hasBracket = cat.pools.some((p) => p.bracket && p.bracket.matches.length > 0);
+  const hasBracket = cat.pools.some(
+    (p) => p.soloDisplayNo !== null || (p.bracket && p.bracket.matches.length > 0),
+  );
   const [view, setView] = useState<'tabel' | 'bracket'>('tabel');
   // Every swap and "No." edit already saves itself immediately (runCommand fires on the action
   // itself, no separate draft state) -- this button doesn't send anything of its own. It exists
@@ -227,7 +229,14 @@ function CategoryTable({
               : ''}
           </div>
           {cat.pools.map((p) =>
-            p.bracket ? (
+            p.soloDisplayNo !== null && p.members[0] ? (
+              <SoloEntryView
+                key={p.id}
+                entry={p.members[0]}
+                number={p.soloDisplayNo}
+                categoryLabels={categoryLabels}
+              />
+            ) : p.bracket ? (
               <BracketView
                 key={p.id}
                 bracket={p.bracket}

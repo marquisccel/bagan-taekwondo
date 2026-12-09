@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { Bracket, BracketMatch } from '../lib/api';
-import { BracketView } from './BracketView';
+import { BracketView, SoloEntryView } from './BracketView';
 
 /** Builds a full power-of-two bracket of `size` slots with round-1 real entries and later rounds
  * feeding from the previous round's matches — the same shape draw-run-repository.ts persists. */
@@ -118,5 +118,32 @@ describe('BracketView', () => {
 
     const rowA = screen.getByText(/Athlete 1/).closest('.bracket-name-row')!;
     expect(rowA).toHaveAttribute('draggable', 'false');
+  });
+});
+
+describe('SoloEntryView', () => {
+  const entry = {
+    entryId: 'e1',
+    externalRef: 'R1',
+    contingent: 'Kota Satu',
+    displayName: 'Peserta Sendiri',
+    athletes: [
+      {
+        fullName: 'Peserta Sendiri',
+        gender: 'FEMALE',
+        weightG: null,
+        heightMm: null,
+        beltCode: null,
+        beltLabel: null,
+      },
+    ],
+  };
+
+  it('shows the lone participant and the printed number their line runs out to', () => {
+    render(<SoloEntryView entry={entry} number={12} categoryLabels={{ divisi: 'Junior', kelas: '-42' }} />);
+    expect(screen.getByText('Peserta Sendiri')).toBeInTheDocument();
+    expect(screen.getByText('Kota Satu')).toBeInTheDocument();
+    expect(screen.getByText('Putri')).toBeInTheDocument();
+    expect(screen.getByTestId('solo-entry').textContent).toContain('12');
   });
 });

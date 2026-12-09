@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
-import type { Bracket, BracketMatch, MatchFeeder } from '../lib/api';
+import type { Bracket, BracketMatch, EntryDisplay, MatchFeeder } from '../lib/api';
 
 const genderWord = (g: string | null | undefined): string =>
   g === 'MALE' ? 'Putra' : g === 'FEMALE' ? 'Putri' : '·';
@@ -566,6 +566,43 @@ export function BracketView({
           onSetDisplayNo={onSetDisplayNo}
           onSwapEntries={onSwapEntries}
         />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A pool of one participant (nobody to play): no bracket to draw, but the committee's own sheet still
+ * gives that participant a printed number, so it is shown here the same way -- the participant's line
+ * running out to its number. The number is resolved server-side over the whole revision, the same one
+ * the exported PDF prints.
+ */
+export function SoloEntryView({
+  entry,
+  number,
+  categoryLabels,
+}: {
+  entry: EntryDisplay;
+  number: number;
+  categoryLabels?: CategoryLabels;
+}) {
+  const athlete = entry.athletes[0];
+  return (
+    <div className="bracket-scroll">
+      <div className="bracket-solo" data-testid="solo-entry">
+        <div className="bracket-names bracket-solo-names">
+          <div className="bracket-name-row">
+            <code className="bracket-name-id">{entry.externalRef ?? '·'}</code>
+            <span className="bracket-name-nama">{entry.displayName}</span>
+            <span className="bracket-name-kelamin">{genderWord(athlete?.gender)}</span>
+            <span className="bracket-name-divisi">{categoryLabels?.divisi ?? '·'}</span>
+            <span className="bracket-name-kelas">{categoryLabels?.kelas ?? '·'}</span>
+            <span className="bracket-name-kontingen">{entry.contingent}</span>
+          </div>
+        </div>
+        <div className="bracket-solo-link" title="Nomor partai (peserta tanpa lawan)">
+          {number}
+        </div>
       </div>
     </div>
   );

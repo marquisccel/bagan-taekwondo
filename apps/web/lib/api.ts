@@ -246,6 +246,8 @@ export interface SessionCategory {
     readonly ordinal: number;
     readonly isWalkover: boolean;
     readonly explanation: readonly unknown[];
+    /** Printed number of a pool whose only participant plays nobody (there is no match to carry one). */
+    readonly soloDisplayNo: number | null;
     readonly members: readonly EntryDisplay[];
     readonly bracket: Bracket | null;
   }[];

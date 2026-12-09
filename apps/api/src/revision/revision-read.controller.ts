@@ -1,5 +1,9 @@
 import type { Db } from '@bagantkd/db';
-import { compareCategoriesByWeightClass, resolveMatchNumbers } from '@bagantkd/shared';
+import {
+  compareCategoriesByWeightClass,
+  resolveRevisionNumbers,
+  type RevisionNumbering,
+} from '@bagantkd/shared';
 import { Controller, Get, Inject, Param, Query, UseGuards } from '@nestjs/common';
 
 import { ActorGuard } from '../auth/actor.guard';
@@ -115,6 +119,56 @@ export class RevisionReadController {
         c.readiness === 'BLOCKED' ? 'RED' : hasWarning ? 'YELLOW' : 'GREEN';
       return { ...c, poolCount: catPools.length, entryCount, quality };
     });
+  }
+
+  /**
+   * Printed numbers for the WHOLE revision (see resolveRevisionNumbers): the same numbers the exports
+   * print, whatever subset of categories a given call ends up returning.
+   */
+  private async revisionNumbering(revisionId: string, drawRunId: string): Promise<RevisionNumbering> {
+    const categories = await this.db.query<{ category_id: string; category_key: string; gender: string }>(
+      `select rc.category_id, c.category_key, c.gender
+       from draw_run_category rc join category c on c.id = rc.category_id
+       where rc.draw_run_id = $1`,
+      [drawRunId],
+    );
+    categories.sort(sessionCategorySort);
+    const pools = await this.db.query<{ id: string; category_id: string; ordinal: number; n: string }>(
+      `select p.id, p.category_id, p.ordinal,
+              (select count(*) from pool_member pm where pm.pool_id = p.id)::text as n
+       from pool p where p.revision_id = $1`,
+      [revisionId],
+    );
+    const matches = await this.db.query<{
+      id: string;
+      pool_id: string;
+      round: number;
+      position: number;
+      status: string;
+      display_no: number | null;
+    }>(
+      `select m.id, b.pool_id, m.round, m.position, m.status, m.display_no
+       from match m join bracket b on b.id = m.bracket_id join pool p on p.id = b.pool_id
+       where p.revision_id = $1`,
+      [revisionId],
+    );
+    return resolveRevisionNumbers(
+      categories.map((c) => c.category_id),
+      pools.map((p) => ({
+        id: p.id,
+        categoryId: p.category_id,
+        ordinal: p.ordinal,
+        memberCount: Number(p.n),
+      })),
+      matches.map((m) => ({
+        id: m.id,
+        poolId: m.pool_id,
+        round: m.round,
+        position: m.position,
+        status: m.status,
+        displayNo: m.display_no,
+      })),
+    );
   }
 
   /**
@@ -262,31 +316,9 @@ export class RevisionReadController {
       : [];
     const publicCodeByMatchId = new Map(matches.map((m) => [m.id, m.public_code]));
 
-    const poolById = new Map(pools.map((p) => [p.id, p]));
-    const bracketById = new Map(brackets.map((b) => [b.id, b]));
-    const categoryIndexById = new Map(categories.map((c, i) => [c.category_id, i]));
-    // A WALKOVER match (a bye pairing) was never actually played and is never shown a number at all
-    // -- see MatchVertex's isWalkoverLeaf in BracketView.tsx -- so it must never consume a number
-    // slot here either; counting it anyway is exactly what silently skipped a number (e.g. "7") the
-    // team never sees used, right before the next real match.
-    const resolvedNumbers = resolveMatchNumbers(
-      matches
-        .filter((m) => m.status !== 'WALKOVER')
-        .map((m) => {
-          const bracket = bracketById.get(m.bracket_id);
-          const pool = bracket ? poolById.get(bracket.pool_id) : undefined;
-          return {
-            id: m.id,
-            displayNo: m.display_no,
-            order: [
-              pool ? (categoryIndexById.get(pool.category_id) ?? 0) : 0,
-              pool?.ordinal ?? 0,
-              m.round,
-              m.position,
-            ],
-          };
-        }),
-    );
+    // Numbers are always resolved over the WHOLE revision (see resolveRevisionNumbers), never over the
+    // arena/day subset this call may be filtered to, so they match the exports and the other views.
+    const numbering = await this.revisionNumbering(id, rev.draw_run_id);
 
     return categories.map((c) => ({
       category: c,
@@ -309,7 +341,7 @@ export class RevisionReadController {
                   position: m.position,
                   publicCode: m.public_code,
                   displayNo: m.display_no,
-                  resolvedDisplayNo: resolvedNumbers.get(m.id) ?? null,
+                  resolvedDisplayNo: numbering.byMatchId.get(m.id) ?? null,
                   status: m.status,
                   feederA:
                     m.feeder_a_slot !== null
@@ -333,6 +365,7 @@ export class RevisionReadController {
             ordinal: p.ordinal,
             isWalkover: p.is_walkover,
             explanation: p.explanation,
+            soloDisplayNo: numbering.byPoolId.get(p.id) ?? null,
             members: members
               .filter((m) => m.pool_id === p.id)
               .map((m) => entryById.get(m.entry_id))
@@ -454,19 +487,7 @@ export class RevisionReadController {
       : [];
     const publicCodeByMatchId = new Map(matches.map((m) => [m.id, m.public_code]));
 
-    const poolById = new Map(pools.map((p) => [p.id, p]));
-    const bracketById = new Map(brackets.map((b) => [b.id, b]));
-    // See the identical filter/comment in session() above: a WALKOVER match never gets shown a
-    // number at all, so it must never consume a number slot in this resolution either.
-    const resolvedNumbers = resolveMatchNumbers(
-      matches
-        .filter((m) => m.status !== 'WALKOVER')
-        .map((m) => {
-          const bracket = bracketById.get(m.bracket_id);
-          const pool = bracket ? poolById.get(bracket.pool_id) : undefined;
-          return { id: m.id, displayNo: m.display_no, order: [0, pool?.ordinal ?? 0, m.round, m.position] };
-        }),
-    );
+    const numbering = await this.revisionNumbering(id, rev.draw_run_id);
 
     const result = pools.map((p) => {
       const poolMembers = members
@@ -489,7 +510,7 @@ export class RevisionReadController {
               position: m.position,
               publicCode: m.public_code,
               displayNo: m.display_no,
-              resolvedDisplayNo: resolvedNumbers.get(m.id) ?? null,
+              resolvedDisplayNo: numbering.byMatchId.get(m.id) ?? null,
               status: m.status,
               feederA:
                 m.feeder_a_slot !== null
@@ -514,6 +535,7 @@ export class RevisionReadController {
         isWalkover: p.is_walkover,
         metrics: p.metrics,
         explanation: p.explanation,
+        soloDisplayNo: numbering.byPoolId.get(p.id) ?? null,
         members: poolMembers,
         bracket: bracket ? { ...bracket, slots: bracketSlots, matches: bracketMatches } : null,
       };

@@ -20,12 +20,7 @@ import {
 } from '../presentation.js';
 import { categoriesForSlot, type ScheduleSlot } from '../schedule.js';
 import { selectSemiPrestasiCategories } from '../semi-prestasi.js';
-import {
-  compactBracketFits,
-  documentMatchNumbers,
-  renderCompactBracketSvg,
-  renderLoneEntrySvg,
-} from './compact-bracket-svg.js';
+import { compactBracketFits, renderCompactBracketSvg, renderLoneEntrySvg } from './compact-bracket-svg.js';
 import {
   esc,
   footerTemplate,
@@ -283,11 +278,10 @@ function bracketHtml(
   pool: ExportPool,
   area: BracketArea,
   official: boolean,
-  matchNumbers: ReadonlyMap<string, number>,
 ): string {
   const bracket = pool.bracket;
-  // A genuine walkover (no bracket at all) still gets the pool's own assigned number here (see
-  // `documentMatchNumbers`, keyed by pool.id for exactly this case) -- matching the committee's own
+  // A lone participant (no bracket at all) still gets the pool's own number here (`soloDisplayNo`,
+  // resolved once for the whole revision, the same number the web shows) -- matching the committee's own
   // SPS sheet, which writes a sequence number next to a lone entry too. A bracket merely too large
   // for this card takes no number (deferred to the full-size bracket sheet instead).
   const fallback = (note: string, poolNumber?: number): string => {
@@ -307,16 +301,16 @@ function bracketHtml(
         : '';
     return `${participantList(pool)}${stub}`;
   };
-  if (!bracket || bracket.matches.length === 0) return fallback(L.noBracket, matchNumbers.get(pool.id));
+  if (!bracket || bracket.matches.length === 0) return fallback(L.noBracket, pool.soloDisplayNo ?? undefined);
   if (!compactBracketFits(bracket)) return fallback(L.bracketTooLarge);
   const svg = renderCompactBracketSvg(
     bracket,
-    official ? { ...area, matchNumbers, columns: officialColumns(category, pool), poolId: pool.id } : area,
+    official ? { ...area, columns: officialColumns(category, pool), poolNumber: pool.soloDisplayNo } : area,
   );
   // A bracket that exists but draws nothing (a single entry persisted as a size-2 bracket with one
   // WALKOVER match, e.g. a lone entry with a bye) still gets its own line-and-number here, same as
-  // the no-bracket-at-all case above and the same pool.id key `documentMatchNumbers` assigned it.
-  return svg ? `<div class="bk">${svg}</div>` : fallback(L.noBracket, matchNumbers.get(pool.id));
+  // the no-bracket-at-all case above and the same `soloDisplayNo`.
+  return svg ? `<div class="bk">${svg}</div>` : fallback(L.noBracket, pool.soloDisplayNo ?? undefined);
 }
 
 /** Which of the printed values are absent for at least one participant — a plain "what is not on file"
@@ -355,18 +349,13 @@ function cardFooter(pool: ExportPool, mode: ExportMode): string {
  * (`categoryInfoLine`) instead of being repeated per pool. PREVIEW is unaffected: it keeps the full
  * "Pool N · N peserta · Bagan N slot · ..." header row and the walkover flag.
  */
-function poolCard(
-  category: ExportCategory,
-  pool: ExportPool,
-  mode: ExportMode,
-  matchNumbers: ReadonlyMap<string, number>,
-): string {
+function poolCard(category: ExportCategory, pool: ExportPool, mode: ExportMode): string {
   const isPoomsae = category.discipline === 'POOMSAE';
   const tableLines = pool.members.reduce((n, e) => n + Math.max(2, e.athletes.length), 0);
   const tall = tableLines > TALL_CARD_MIN_LINES;
   const official = mode === 'OFFICIAL';
   if (official) {
-    const body = `<div class="card-body official"><div class="col-bracket">${bracketHtml(category, pool, OFFICIAL_BRACKET_AREA, true, matchNumbers)}</div></div>`;
+    const body = `<div class="card-body official"><div class="col-bracket">${bracketHtml(category, pool, OFFICIAL_BRACKET_AREA, true)}</div></div>`;
     return `<div class="card official">${body}${cardFooter(pool, mode)}</div>`;
   }
   // The bye count is deliberately never mentioned here (PDF Presentation Remediation, official
@@ -381,7 +370,7 @@ function poolCard(
     : '';
   // One pool per row, full page width (layout correction): table on the left, bracket on the right.
   // A pool's row is only as tall as its own content -- never stretched to fill the page.
-  const body = `<div class="card-body"><div class="col-table">${participantTable(pool, mode)}</div><div class="col-bracket">${bracketHtml(category, pool, POOL_BRACKET_AREA, false, matchNumbers)}</div></div>`;
+  const body = `<div class="card-body"><div class="col-table">${participantTable(pool, mode)}</div><div class="col-bracket">${bracketHtml(category, pool, POOL_BRACKET_AREA, false)}</div></div>`;
   return `<div class="card${tall ? ' tall' : ''}">
     <div class="card-head">
       <div class="row"><span><span class="pool-no">${esc(poolLabel(pool.ordinal))}</span>${pool.isWalkover ? `<span class="pool-flag">${esc(L.walkover.toUpperCase())}</span>` : ''}</span><span class="card-count">${esc(participantCountLabel(pool.members.length))}${bracketBits}${poomsaeBits}</span></div>
@@ -425,13 +414,8 @@ function categoryInfoLine(c: ExportCategory, mode: ExportMode): string {
  * here. A REVISION-scoped document has several categories, so each still needs a plain heading (no
  * boxed/backgrounded banner) to mark where one category's pools end and the next begin.
  */
-function categorySection(
-  c: ExportCategory,
-  showHeading: boolean,
-  mode: ExportMode,
-  matchNumbers: ReadonlyMap<string, number>,
-): string {
-  const cards = c.pools.map((p) => poolCard(c, p, mode, matchNumbers)).join('');
+function categorySection(c: ExportCategory, showHeading: boolean, mode: ExportMode): string {
+  const cards = c.pools.map((p) => poolCard(c, p, mode)).join('');
   const heading = showHeading
     ? `<div class="cat-heading">${esc(formatOperatorCategoryTitle(c))}</div><div class="cat-info">${categoryInfoLine(c, mode)}</div>`
     : '';
@@ -531,12 +515,7 @@ export function buildSemiPrestasiCompactSheetHtml(
   const title = single
     ? `${L.documentTitle} · ${singleCategoryTitle}`
     : `${L.documentTitle} · ${model.tournament.name}`;
-  // Each real match prints its own `resolvedDisplayNo` (see compact-bracket-svg.ts), the same number
-  // already shown on the web bracket view -- `documentMatchNumbers` here only still supplies a number
-  // for the one case that has no match row to carry one: a pool with no drawable bracket at all (a
-  // lone walkover participant).
-  const matchNumbers = documentMatchNumbers(categories.flatMap((c) => c.pools));
-  const body = `${docHeader(model, opts, singleCategoryTitle)}${qualityLine}${categories.map((c) => categorySection(c, !single, opts.mode, matchNumbers)).join('')}`;
+  const body = `${docHeader(model, opts, singleCategoryTitle)}${qualityLine}${categories.map((c) => categorySection(c, !single, opts.mode)).join('')}`;
   const html = `<!doctype html>
 <html lang="id">
 <head>
@@ -599,17 +578,12 @@ export function buildSemiPrestasiSessionSheetHtml(
     throw new Error(`no semi-prestasi categories scheduled for DAY ${slot.dayNumber} ${slot.arena}`);
   }
   const title = `${L.documentTitle} · DAY ${slot.dayNumber} · ${slot.arena}`;
-  // Each real match prints its own `resolvedDisplayNo` (see compact-bracket-svg.ts), the same number
-  // already shown on the web bracket view -- `documentMatchNumbers` here only still supplies a number
-  // for the one case that has no match row to carry one: a pool with no drawable bracket at all (a
-  // lone walkover participant).
-  const matchNumbers = documentMatchNumbers(categories.flatMap((c) => c.pools));
   // FINAL/OFFICIAL (structural reference: the legacy sheet): no per-category heading between weight
   // classes either -- the row's own division/weight-class columns already say which category a leaf
   // belongs to, and the arena/day heading already names the shared classification. PREVIEW keeps the
   // heading: it is a detailed working document, not a print-ready public sheet.
   const showCategoryHeading = opts.mode !== 'OFFICIAL';
-  const body = `${sessionHeader(model, opts, slot, categories)}${categories.map((c) => categorySection(c, showCategoryHeading, opts.mode, matchNumbers)).join('')}`;
+  const body = `${sessionHeader(model, opts, slot, categories)}${categories.map((c) => categorySection(c, showCategoryHeading, opts.mode)).join('')}`;
   const html = `<!doctype html>
 <html lang="id">
 <head>

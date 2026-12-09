@@ -51,3 +51,77 @@ export function resolveMatchNumbers(matches: readonly MatchNumberInput[]): Reado
   }
   return result;
 }
+
+export interface RevisionNumberingPool {
+  readonly id: string;
+  readonly categoryId: string;
+  readonly ordinal: number;
+  readonly memberCount: number;
+}
+
+export interface RevisionNumberingMatch {
+  readonly id: string;
+  readonly poolId: string;
+  readonly round: number;
+  readonly position: number;
+  readonly status: string;
+  readonly displayNo: number | null;
+}
+
+export interface RevisionNumbering {
+  /** Printed number of every played match (a WALKOVER match is never in here). */
+  readonly byMatchId: ReadonlyMap<string, number>;
+  /** Printed number of every pool whose only participant plays nobody (no real match at all). */
+  readonly byPoolId: ReadonlyMap<string, number>;
+}
+
+/**
+ * The ONE place a revision's printed numbers are decided, shared by the web session view, the
+ * category detail view and every export, so a number can never disagree between screen and paper.
+ *
+ * Always resolved over the WHOLE revision (every category, in `categoryOrder`), never over a filtered
+ * subset such as one arena/day: a number must not change just because a page shows fewer categories.
+ *
+ * - A match the team pinned a number on keeps it (see resolveMatchNumbers).
+ * - A WALKOVER match (a bye inside a bracket) is never played and never gets a number.
+ * - A pool whose single participant has nobody to play (no bracket, or only walkover matches) still
+ *   gets one number of its own, in reading order, like the committee's own SPS sheet.
+ */
+export function resolveRevisionNumbers(
+  categoryOrder: readonly string[],
+  pools: readonly RevisionNumberingPool[],
+  matches: readonly RevisionNumberingMatch[],
+): RevisionNumbering {
+  const categoryIndex = new Map(categoryOrder.map((id, i) => [id, i]));
+  const poolById = new Map(pools.map((p) => [p.id, p]));
+  const playedPools = new Set<string>();
+  const inputs: MatchNumberInput[] = [];
+  for (const m of matches) {
+    if (m.status === 'WALKOVER') continue;
+    const pool = poolById.get(m.poolId);
+    playedPools.add(m.poolId);
+    inputs.push({
+      id: m.id,
+      displayNo: m.displayNo,
+      order: [pool ? (categoryIndex.get(pool.categoryId) ?? 0) : 0, pool?.ordinal ?? 0, m.round, m.position],
+    });
+  }
+  const soloPrefix = 'solo:';
+  for (const p of pools) {
+    if (p.memberCount === 1 && !playedPools.has(p.id)) {
+      inputs.push({
+        id: soloPrefix + p.id,
+        displayNo: null,
+        order: [categoryIndex.get(p.categoryId) ?? 0, p.ordinal, 0, 0],
+      });
+    }
+  }
+  const resolved = resolveMatchNumbers(inputs);
+  const byMatchId = new Map<string, number>();
+  const byPoolId = new Map<string, number>();
+  for (const [id, n] of resolved) {
+    if (id.startsWith(soloPrefix)) byPoolId.set(id.slice(soloPrefix.length), n);
+    else byMatchId.set(id, n);
+  }
+  return { byMatchId, byPoolId };
+}
