@@ -53,6 +53,9 @@ const isBlankRow = (row: readonly (string | number | null)[]): boolean => row.ev
 export interface ResolvedSpsSheets {
   readonly jadwalSheet: string;
   readonly participantSheet: string;
+  /** True when the roster is the committee's master "query_kolektif_edit" tab (every stream), so only
+   * its semi-prestasi rows are read; false for the dedicated "semi-prestasi" tab. */
+  readonly participantIsMaster: boolean;
 }
 
 /** Case/spacing/punctuation-insensitive form of a sheet's own tab name, used only to MATCH which
@@ -104,12 +107,21 @@ export function resolveSpsSheetNames(sheetNames: readonly string[]): ResolvedSps
     'jadwal (schedule) sheet',
     (key) => key.includes('jadwal') && key.includes('fix'),
   );
+  // The committee edits participant data in "query_kolektif_edit" (all streams); the "semi-prestasi"
+  // tab is only a copy of its semi-prestasi rows. Prefer the master so a correction made there is
+  // what gets drawn, and fall back to the copy when the master tab is not in the workbook.
+  const master = candidateSheets(sheetNames, (key) => key === 'querykolektifedit');
+  if (master.length > 1)
+    throw new Error(
+      `the workbook has more than one sheet that looks like the master roster: ${master.join(', ')} -- rename the correct one so only it matches`,
+    );
+  if (master[0] !== undefined) return { jadwalSheet, participantSheet: master[0], participantIsMaster: true };
   const participantSheet = findOneSheet(
     sheetNames,
     'semi-prestasi (participant roster) sheet',
     (key) => key === 'semiprestasi',
   );
-  return { jadwalSheet, participantSheet };
+  return { jadwalSheet, participantSheet, participantIsMaster: false };
 }
 
 const DAY_HEADER_RE = /^DAY\s+(\d+)$/i;
@@ -305,7 +317,10 @@ const OPTIONAL_COLUMNS: ReadonlySet<(typeof KOLEKTIF_2026_COLUMNS)[number]> = ne
  * sheet doesn't matter: each `KOLEKTIF_2026_COLUMNS` name is looked up by its own header text.
  * Extra columns the sheet carries (e.g. "asalsekolah", "No. HP", "Email") are simply not selected.
  */
-export function extractParticipantCsv(matrix: readonly (readonly (string | number | null)[])[]): string {
+export function extractParticipantCsv(
+  matrix: readonly (readonly (string | number | null)[])[],
+  opts: { readonly semiPrestasiOnly?: boolean } = {},
+): string {
   const header = (matrix[0] ?? []).map((h) => cell(h));
   const indexOf = new Map(header.map((h, i) => [vocabularyKey(h), i] as const));
   const missing = KOLEKTIF_2026_COLUMNS.filter(
@@ -330,6 +345,10 @@ export function extractParticipantCsv(matrix: readonly (readonly (string | numbe
     if (isBlankRow(row)) continue;
     const idCell = row[indexOf.get(vocabularyKey('id_athlete')) ?? 0];
     if (cell(idCell) === '') continue;
+    if (opts.semiPrestasiOnly === true) {
+      const klas = valueFor(row, 'klasifikasi').toUpperCase();
+      if (!/SEMI[\s_-]*PRESTASI/.test(klas)) continue;
+    }
     lines.push(KOLEKTIF_2026_COLUMNS.map((col) => escape(valueFor(row, col))).join(','));
   }
   return `${lines.join('\n')}\n`;

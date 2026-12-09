@@ -225,7 +225,47 @@ describe('resolveSpsSheetNames', () => {
     expect(resolveSpsSheetNames(REAL_SHEET_NAMES)).toEqual({
       jadwalSheet: 'Jadwal FIX',
       participantSheet: 'semi-prestasi',
+      participantIsMaster: false,
     });
+  });
+
+  it('prefers the master roster query_kolektif_edit over the semi-prestasi copy', () => {
+    expect(resolveSpsSheetNames([...REAL_SHEET_NAMES, 'query_kolektif_edit'])).toEqual({
+      jadwalSheet: 'Jadwal FIX',
+      participantSheet: 'query_kolektif_edit',
+      participantIsMaster: true,
+    });
+  });
+
+  it('reads only semi-prestasi rows from the master roster when asked', () => {
+    const hdr =
+      'id_athlete,nama_tim,nik,namalengkap,jeniskelamin,tanggallahir,tinggibadan,beratbadan,sabuk,klasifikasi,divisi,class,tim_kontingen'.split(
+        ',',
+      );
+    const row = (id: string, klas: string) => [
+      id,
+      'T',
+      '',
+      'N',
+      'Laki-laki',
+      '2010-01-01',
+      '150',
+      '40',
+      'GEUP 9 - KUNING',
+      klas,
+      'JUNIOR',
+      '-45',
+      'T',
+    ];
+    const matrix = [
+      hdr,
+      row('1', 'KYORUGI SEMI PRESTASI'),
+      row('2', 'KYORUGI PRESTASI'),
+      row('3', 'POOMSAE SEMI PRESTASI'),
+    ];
+    const count = (csv: string): number => csv.trim().split(String.fromCharCode(10)).length;
+    expect(count(extractParticipantCsv(matrix, { semiPrestasiOnly: true }))).toBe(3);
+    expect(count(extractParticipantCsv(matrix))).toBe(4);
   });
 
   it('is tolerant of case, spacing and an inserted qualifier word in the jadwal tab name', () => {

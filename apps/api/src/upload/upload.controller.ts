@@ -130,8 +130,9 @@ function parseSpsWorkbook(bytes: Uint8Array): {
 
   let jadwalSheet: string | null = null;
   let participantSheet: string | null = null;
+  let participantIsMaster = false;
   try {
-    ({ jadwalSheet, participantSheet } = resolveSpsSheetNames(sheetNames));
+    ({ jadwalSheet, participantSheet, participantIsMaster } = resolveSpsSheetNames(sheetNames));
   } catch (e) {
     blockers.push(
       e instanceof Error ? e.message : 'Tidak bisa menemukan tab jadwal/peserta yang dibutuhkan.',
@@ -157,7 +158,9 @@ function parseSpsWorkbook(bytes: Uint8Array): {
 
   let participantCsv: string | null = null;
   try {
-    participantCsv = extractParticipantCsv(readWorkbookSheet(bytes, participantSheet));
+    participantCsv = extractParticipantCsv(readWorkbookSheet(bytes, participantSheet), {
+      semiPrestasiOnly: participantIsMaster,
+    });
   } catch (e) {
     blockers.push(e instanceof Error ? e.message : `Tidak bisa membaca tab "${participantSheet}".`);
   }
