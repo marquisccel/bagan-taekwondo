@@ -85,7 +85,7 @@ describe('export fingerprints', () => {
 
   it('computeSemanticExportFingerprint depends only on the ExportModel content, not on wall clock', () => {
     // Two "renders" of the same model at different simulated times must agree, because the
-    // fingerprint function never reads generatedAt/verificationCode — those live outside the model.
+    // fingerprint function never reads generatedAt/verificationCode - those live outside the model.
     const fp1 = computeSemanticExportFingerprint(model);
     const fp2 = computeSemanticExportFingerprint(model);
     expect(fp1).toBe(fp2);

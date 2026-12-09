@@ -213,7 +213,7 @@ export default function CategoryDetailPage() {
 
         {!editable && revision ? (
           <div className="banner banner-info">
-            Revisi berstatus {revisionLifecycleLabel(revision.lifecycle)} — perpindahan dan pertukaran peserta
+            Revisi berstatus {revisionLifecycleLabel(revision.lifecycle)} - perpindahan dan pertukaran peserta
             dinonaktifkan. Hanya revisi berstatus Draf yang menerimanya.
             <span className="badge badge-neutral" style={{ marginLeft: 8 }}>
               Hanya Baca
@@ -374,7 +374,7 @@ export default function CategoryDetailPage() {
 
         {role === null ? (
           <div className="banner banner-info">
-            Aktor tidak dikenal pada turnamen ini — hubungkan sebagai anggota yang sah untuk dapat bertindak.
+            Aktor tidak dikenal pada turnamen ini - hubungkan sebagai anggota yang sah untuk dapat bertindak.
           </div>
         ) : null}
       </main>

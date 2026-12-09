@@ -25,7 +25,7 @@ const LONG_CONTINGENT = 'Kontingen Persatuan Taekwondo Kabupaten Bogor Raya Sela
 
 /**
  * Builds a synthetic single-category, single-pool ExportModel of a given size, entirely
- * independent of the database and the draw engine — used only to exercise the render/pagination
+ * independent of the database and the draw engine - used only to exercise the render/pagination
  * layer against the size matrix and edge cases the spec requires (ACCEPTANCE §PDF rendering), not
  * to test drawing logic (which is Phase 3's frozen concern).
  */

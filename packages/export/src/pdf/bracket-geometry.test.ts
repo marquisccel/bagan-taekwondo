@@ -10,7 +10,7 @@ function bracketFor(n: number) {
   return bracket;
 }
 
-describe('computeBracketGeometry (visual bracket — ACCEPTANCE §4)', () => {
+describe('computeBracketGeometry (visual bracket - ACCEPTANCE §4)', () => {
   it('contains every persisted REAL match, not a recomputed subset (official bracket structure) -- a WALKOVER pairing is never drawn as a match box', () => {
     for (const n of [1, 2, 3, 4, 8, 16, 32, 64, 128]) {
       const bracket = bracketFor(n);
@@ -27,7 +27,7 @@ describe('computeBracketGeometry (visual bracket — ACCEPTANCE §4)', () => {
     }
   });
 
-  it("a match's y is exactly the midpoint of its two real feeders — the feeder graph is read, never re-derived", () => {
+  it("a match's y is exactly the midpoint of its two real feeders - the feeder graph is read, never re-derived", () => {
     const bracket = bracketFor(8);
     const geometry = computeBracketGeometry(bracket.matches, bracket.slots);
     const round1 = geometry.matches.filter((m) => m.match.round === 1);
@@ -61,7 +61,7 @@ describe('computeBracketGeometry (visual bracket — ACCEPTANCE §4)', () => {
     }
   });
 
-  it('a WALKOVER match resolves to exactly the advancing (non-bye) feeder — it is never re-derived from position or seed order', () => {
+  it('a WALKOVER match resolves to exactly the advancing (non-bye) feeder - it is never re-derived from position or seed order', () => {
     const bracket = bracketFor(3); // size 4, 1 BYE, 1 WALKOVER match in round 1
     const walkover = bracket.matches.find((m) => m.status === 'WALKOVER');
     expect(walkover).toBeDefined();

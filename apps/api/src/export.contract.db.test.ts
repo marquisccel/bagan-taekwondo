@@ -36,7 +36,7 @@ import { DomainErrorFilter } from './errors/domain-error.filter';
 /**
  * Phase 6 export API contract tests: real HTTP layer (ActorGuard's new 'export' scope, the export
  * policy gate, the error filter's new codes) against real PostgreSQL, in a throwaway database. The
- * worker is never started here (matches api.contract.db.test.ts's convention) — generation itself
+ * worker is never started here (matches api.contract.db.test.ts's convention) - generation itself
  * is proved end to end by apps/worker/src/export-worker.db.test.ts.
  */
 const adminUrl = process.env['DATABASE_URL'];
@@ -66,7 +66,7 @@ function lockableRuleSet(rs: RuleSet): RuleSet {
   };
 }
 
-describe.skipIf(!adminUrl)('export API contract — postgres', () => {
+describe.skipIf(!adminUrl)('export API contract - postgres', () => {
   let app: INestApplication;
   let db: Db;
   let dropDb: () => Promise<void>;

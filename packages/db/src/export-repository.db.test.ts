@@ -16,13 +16,13 @@ import { newSnapshot, newTournament } from './testing/seed.js';
 import { dbError, testBackends, type TestDb } from './testing/test-db.js';
 
 /**
- * Phase 6 — export-repository: the state machine (REQUESTED -> GENERATING -> {READY, FAILED}),
+ * Phase 6 - export-repository: the state machine (REQUESTED -> GENERATING -> {READY, FAILED}),
  * atomic claim, idempotent retry, and traceability guarantees required by ACCEPTANCE §1. The
  * database invariants themselves are proven independently by export-artifact-guard.db.test.ts; this
  * file proves the repository functions built on top of them.
  */
 for (const backend of testBackends()) {
-  describe(`export-repository — ${backend.name}`, () => {
+  describe(`export-repository - ${backend.name}`, () => {
     let db: TestDb;
     let tournament: string;
     let officer: string;
@@ -90,7 +90,7 @@ for (const backend of testBackends()) {
       });
     });
 
-    it('retrying an identical request (same fingerprints) is idempotent — no duplicate row', async () => {
+    it('retrying an identical request (same fingerprints) is idempotent - no duplicate row', async () => {
       const first = await db.transaction((tx) =>
         createExportRequest(tx, {
           ...baseArgs,

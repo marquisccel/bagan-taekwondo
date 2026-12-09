@@ -66,7 +66,7 @@ export const normalizeDivision = (raw: string, rs: RuleSet): Trace<string> =>
     provenance: rs.sourceVocabulary.provenance.source,
   });
 
-/** Classification → "STREAM:DISCIPLINE". */
+/** Classification -> "STREAM:DISCIPLINE". */
 export function normalizeClassification(raw: string, rs: RuleSet): Trace<string> {
   const t = vocabulary(raw, rs.sourceVocabulary.klasifikasi, {
     code: 'VOCAB_CLASSIFICATION',
@@ -100,8 +100,8 @@ export function normalizeDate(raw: string): Trace<string> {
 }
 
 /**
- * Decimal string (dot or comma) → integer in 10^-scale units, rounding half up when the input is
- * more precise than the unit. 0 or empty → value null (missing). Pure string/BigInt arithmetic.
+ * Decimal string (dot or comma) -> integer in 10^-scale units, rounding half up when the input is
+ * more precise than the unit. 0 or empty -> value null (missing). Pure string/BigInt arithmetic.
  */
 export function normalizeDecimal(
   raw: string,
@@ -188,7 +188,7 @@ export interface NikDecoded {
   readonly day: number;
 }
 
-/** Indonesian NIK digits 7–12 encode DDMMYY; women have DD + 40. */
+/** Indonesian NIK digits 7-12 encode DDMMYY; women have DD + 40. */
 export function decodeNik(nik16: string): NikDecoded {
   const dd = Number(nik16.slice(6, 8));
   return {

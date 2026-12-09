@@ -1,6 +1,6 @@
 import { ApiError } from './errors/api-error';
 
-/** Minimal request-body validation (Phase 4 is deliberately zod-free at the HTTP boundary — see
+/** Minimal request-body validation (Phase 4 is deliberately zod-free at the HTTP boundary - see
  * `packages/domain/src/commands.ts`, which has no runtime schema either). Every accessor throws
  * `VALIDATION_ERROR` (400) with a field name, never a stack trace. */
 export function body(value: unknown): Record<string, unknown> {

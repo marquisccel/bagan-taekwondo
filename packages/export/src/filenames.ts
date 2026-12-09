@@ -1,5 +1,5 @@
 /**
- * Stable, safe, sanitized filenames (ACCEPTANCE §Filenames) — never a participant NIK or other
+ * Stable, safe, sanitized filenames (ACCEPTANCE §Filenames) - never a participant NIK or other
  * sensitive identifier, never raw user-controlled text. `tournamentSlug`/`categorySlug` must
  * already be caller-provided plain identifiers (e.g. tournament.code, category.categoryKey); this
  * function only sanitizes and assembles, it does not decide what identifies a document.

@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { api, type SearchResult } from '../lib/api';
 import { useDevAuth } from '../lib/dev-auth';
 
-/** Search participant/contingent (ACCEPTANCE §B) — jumps straight to the category they're in. */
+/** Search participant/contingent (ACCEPTANCE §B) - jumps straight to the category they're in. */
 export function ParticipantSearch({ tournamentId }: { tournamentId: string }) {
   const { actorId } = useDevAuth();
   const [q, setQ] = useState('');

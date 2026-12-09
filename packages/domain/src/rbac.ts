@@ -65,7 +65,7 @@ export const canRead = (role: Role | null): boolean => role !== null;
 
 /**
  * Phase 6: requesting a PREVIEW export (watermarked, any exportable lifecycle) needs
- * DRAWING_OFFICER+; requesting an OFFICIAL export (LOCKED/PUBLISHED/AMENDED only — see
+ * DRAWING_OFFICER+; requesting an OFFICIAL export (LOCKED/PUBLISHED/AMENDED only - see
  * packages/domain/src/export-policy.ts for the lifecycle gate) needs TECHNICAL_DELEGATE+, the
  * same rank that can LOCK/PUBLISH the revision in the first place.
  */

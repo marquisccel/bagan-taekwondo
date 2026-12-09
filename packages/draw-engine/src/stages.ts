@@ -6,7 +6,7 @@ import { compareStrings, sortedBy } from '@bagantkd/shared';
 import type { EngineEntry, Reason } from './contract.js';
 
 /**
- * Stages 1–4 of the draw (PHASE2_PLAN §9): normalizeEntries → validateEntries → gateEligibility →
+ * Stages 1-4 of the draw (PHASE2_PLAN §9): normalizeEntries -> validateEntries -> gateEligibility ->
  * buildCategories. Pure functions of (entries, rule set). The engine re-checks everything the
  * intake snapshot claims and trusts nothing: a disagreement is a finding, never silently resolved.
  */
@@ -122,7 +122,7 @@ export function validateEntries(entries: readonly EngineEntry[], rs: RuleSet): E
 /**
  * Stage 3. An entry is placeable only if the intake says so (READY / OVERRIDDEN / DRAWN) AND the
  * engine found nothing wrong with it. Intake-READY but engine-invalid is an INTAKE_DISAGREEMENT:
- * the entry is withheld and the run is unsafe — the engine never places what it cannot verify.
+ * the entry is withheld and the run is unsafe - the engine never places what it cannot verify.
  */
 export function gateEligibility(
   entries: readonly EngineEntry[],

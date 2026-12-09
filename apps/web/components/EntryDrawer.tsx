@@ -4,9 +4,9 @@ import type { EntryDisplay } from '../lib/api';
 import { disciplineLabel, genderLabel, humanizeCode, streamLabel } from '../lib/id-labels';
 
 /**
- * Contextual participant inspector (UX slice 0, §19) — closed unless a participant is selected;
+ * Contextual participant inspector (UX slice 0, §19) - closed unless a participant is selected;
  * shows only fields the domain actually provides on `EntryDisplay`/`CategoryDetail`. No corner
- * assignment, match number, weigh-in or tolerance result is invented here — those are not part of
+ * assignment, match number, weigh-in or tolerance result is invented here - those are not part of
  * the current data model, so they are simply absent, not faked.
  */
 export function EntryDrawer({

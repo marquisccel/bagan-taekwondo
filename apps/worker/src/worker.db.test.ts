@@ -26,7 +26,7 @@ import { DRAW_RUN_QUEUE, startWorker, type WorkerHandle } from './main.js';
 /**
  * Worker integration (Phase 4, ADR-0002): pg-boss needs real LISTEN/NOTIFY and advisory-lock
  * behavior a wasm PGlite instance doesn't provide, so these tests run only against real
- * PostgreSQL (DATABASE_URL set — same as the "db" project's postgres backend), in a throwaway
+ * PostgreSQL (DATABASE_URL set - same as the "db" project's postgres backend), in a throwaway
  * database created and migrated for this run (mirrors testing/test-db.ts's postgres backend).
  */
 const adminUrl = process.env['DATABASE_URL'];
@@ -69,7 +69,7 @@ async function waitFor(check: () => Promise<boolean>, timeoutMs: number, interva
   }
 }
 
-describe.skipIf(!adminUrl)('worker (pg-boss + reconciliation) — postgres', () => {
+describe.skipIf(!adminUrl)('worker (pg-boss + reconciliation) - postgres', () => {
   let db: Db;
   let pool: pg.Pool;
   let url: string;

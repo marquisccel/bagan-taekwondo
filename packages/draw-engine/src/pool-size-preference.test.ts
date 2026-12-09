@@ -64,7 +64,7 @@ function selectedSizes(n: number): number[] {
 }
 
 /**
- * The exact decomposition matrix confirmed by the tournament team (1–20). 17–20 are the
+ * The exact decomposition matrix confirmed by the tournament team (1-20). 17-20 are the
  * deterministic continuation of the same rule, derived (not given) as follows: among all
  * decompositions of n into parts of 3 and 4 with zero singletons and zero 2-person pools, prefer the
  * one using the MOST 4s (each 4 costs 0 in `sizePenaltyFp`, each 3 costs more) -- i.e. the largest
@@ -97,7 +97,7 @@ const EXPECTED: Readonly<Record<number, readonly number[]>> = {
   20: [4, 4, 4, 4, 4],
 };
 
-describe('pool-size preference (2026-09): explicit 1–20 decomposition matrix', () => {
+describe('pool-size preference (2026-09): explicit 1-20 decomposition matrix', () => {
   for (const [nStr, expected] of Object.entries(EXPECTED)) {
     const n = Number(nStr);
     it(`${n} -> ${expected.join('+')}`, () => {

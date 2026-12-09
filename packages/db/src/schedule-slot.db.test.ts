@@ -27,7 +27,7 @@ const ruleSet = JSON.parse(
 const csv = readFileSync(root('fixtures/intake/dirty-cases.csv'));
 
 for (const backend of testBackends()) {
-  describe(`loadScheduleSlotForDrawRun — ${backend.name}`, () => {
+  describe(`loadScheduleSlotForDrawRun - ${backend.name}`, () => {
     let db: TestDb;
     let tournamentId: string;
     let officerId: string;

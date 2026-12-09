@@ -6,7 +6,7 @@ import { api, type TournamentMember } from './api';
 
 /**
  * DEV AUTH ONLY. There is no login system in this repository (Phase 4 accepted `x-actor-id` as a
- * stand-in for whatever real auth eventually sits in front of it — see apps/api/src/auth/actor.ts).
+ * stand-in for whatever real auth eventually sits in front of it - see apps/api/src/auth/actor.ts).
  * The team doesn't type any id by hand: uploading an SPS spreadsheet (`/`) bootstraps a brand-new
  * tournament and a shared "Tim" actor with full access (no role distinction -- ADR "no role
  * gating"), and the app remembers both ids in localStorage from then on (`connect`, below). This is

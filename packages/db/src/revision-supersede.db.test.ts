@@ -9,10 +9,10 @@ import { testBackends, type TestDb } from './testing/test-db.js';
 
 /**
  * AUD-006: publishing the replacement of an amended revision retires its parent through the
- * existing SUPERSEDE transition — lineage, audit history, artifact references and match codes stay.
+ * existing SUPERSEDE transition - lineage, audit history, artifact references and match codes stay.
  */
 for (const backend of testBackends()) {
-  describe(`amend → publish replacement → parent SUPERSEDED (AUD-006) — ${backend.name}`, () => {
+  describe(`amend -> publish replacement -> parent SUPERSEDED (AUD-006) - ${backend.name}`, () => {
     let db: TestDb;
     beforeAll(async () => {
       db = await backend.open();

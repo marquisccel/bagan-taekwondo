@@ -8,7 +8,7 @@ export const DB = Symbol('DB');
 /**
  * A pg Pool emits 'error' when an idle connection is terminated by the server (database restart,
  * failover, admin kill). Without a listener Node treats it as an unhandled 'error' event and exits
- * the process — found by the Phase 1 smoke test. The pool discards the broken client and
+ * the process - found by the Phase 1 smoke test. The pool discards the broken client and
  * reconnects on the next query, so logging is the correct response.
  */
 export function createPool(connectionString: string | undefined, logger: Pick<Logger, 'warn'>): Pool {

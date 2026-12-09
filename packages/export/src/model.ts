@@ -2,7 +2,7 @@ import { compareCategoriesByWeightClass, resolveRevisionNumbers } from '@bagantk
 
 /**
  * The canonical export view model (Phase 6 ACCEPTANCE §3). Every renderer (PDF, XLSX) consumes
- * ONLY this shape — never the database directly — so pools/brackets/BYEs/seeds/quality/contingent
+ * ONLY this shape - never the database directly - so pools/brackets/BYEs/seeds/quality/contingent
  * separation are read exactly as Phase 3/4 computed and persisted them, never recomputed here.
  *
  * `buildExportModel` is a pure function: given the same raw rows, it always produces the same
@@ -17,7 +17,7 @@ export interface ExportAthleteDisplay {
   readonly heightMm: number | null;
   readonly beltCode: string | null;
   /**
-   * The rule set's own curated human label for this belt (e.g. "Geup 9 (kuning)") — already curated
+   * The rule set's own curated human label for this belt (e.g. "Geup 9 (kuning)") - already curated
    * domain data (`rule_belt.label`), not invented here. Optional: absent for synthetic fixtures and
    * any snapshot taken before this field existed; renderers fall back to humanizing `beltCode`.
    */
@@ -44,7 +44,7 @@ export interface ExportMatch {
   readonly round: number;
   readonly position: number;
   readonly status: string;
-  /** Manually set by the team ("No." on the web bracket) — null when never edited. */
+  /** Manually set by the team ("No." on the web bracket) - null when never edited. */
   readonly displayNo: number | null;
   /**
    * The same "No." the team sees on screen, resolved identically here (see
@@ -72,7 +72,7 @@ export interface ExportBracket {
   readonly byes: number;
   /** Ordered by slot position. */
   readonly slots: readonly ExportBracketSlot[];
-  /** Ordered by round, then position — the same order a printed bracket reads in. */
+  /** Ordered by round, then position - the same order a printed bracket reads in. */
   readonly matches: readonly ExportMatch[];
 }
 
@@ -83,7 +83,7 @@ export interface ExportPool {
   readonly isWalkover: boolean;
   /** Printed number of a pool whose only participant plays nobody (no real match to carry one). */
   readonly soloDisplayNo: number | null;
-  /** Human-safe warning labels already decided upstream (Phase 4 quality reasons) — never invented here. */
+  /** Human-safe warning labels already decided upstream (Phase 4 quality reasons) - never invented here. */
   readonly warnings: readonly string[];
   /** Ordered by bracket seed position when a bracket exists, otherwise by entry display name. */
   readonly members: readonly ExportEntry[];
@@ -99,7 +99,7 @@ export interface ExportCategory {
   readonly gender: string;
   readonly movement: string | null;
   readonly ageDivisionCode: string | null;
-  /** The rule set's own human label for this age division (e.g. "Pra Cadet A") — already curated domain data, not derived here. */
+  /** The rule set's own human label for this age division (e.g. "Pra Cadet A") - already curated domain data, not derived here. */
   readonly ageDivisionLabel: string | null;
   readonly weightClassCode: string | null;
   readonly readiness: string;
@@ -109,7 +109,7 @@ export interface ExportCategory {
 }
 
 /**
- * Mirrors the frozen engine's `QualityFinding` (packages/draw-engine/src/contract.ts) exactly —
+ * Mirrors the frozen engine's `QualityFinding` (packages/draw-engine/src/contract.ts) exactly -
  * `code` is the only stable machine identifier; there has never been a free-text `message` field
  * upstream. The human-facing explanation is derived at render time from `code` via
  * `presentation.ts`'s `warningLabel`, never invented or stored here.
@@ -151,12 +151,12 @@ export interface ExportModel {
   readonly tournament: ExportTournamentMeta;
   readonly revision: ExportRevisionMeta;
   readonly quality: ExportQuality;
-  /** Ordered by categoryKey — stable regardless of DB insertion order. */
+  /** Ordered by categoryKey - stable regardless of DB insertion order. */
   readonly categories: readonly ExportCategory[];
 }
 
 // ---------------------------------------------------------------------------------------
-// Raw input rows (as fetched by packages/db/src/export-source.ts) → pure assembly.
+// Raw input rows (as fetched by packages/db/src/export-source.ts) -> pure assembly.
 // ---------------------------------------------------------------------------------------
 
 export interface RawCategoryRow {
@@ -258,7 +258,7 @@ const feederFor = (
       };
 
 /**
- * Pure assembly: raw rows in, canonical ExportModel out. No I/O, no wall clock, no randomness — the
+ * Pure assembly: raw rows in, canonical ExportModel out. No I/O, no wall clock, no randomness - the
  * only "computation" here is sorting into an explicit deterministic order, never recomputing what
  * pools/brackets/BYEs/seeds a category should have.
  */

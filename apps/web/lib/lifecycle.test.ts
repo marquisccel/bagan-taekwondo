@@ -39,7 +39,7 @@ describe('canAttempt', () => {
 });
 
 describe('isDraft', () => {
-  it('is true only for DRAFT — content commands only apply there', () => {
+  it('is true only for DRAFT - content commands only apply there', () => {
     expect(isDraft('DRAFT')).toBe(true);
     expect(isDraft('REVIEW')).toBe(false);
     expect(isDraft('LOCKED')).toBe(false);

@@ -1,5 +1,5 @@
 /*
- * BaganTKD visual foundation — "Premium Taekwondo Tournament Control Desk".
+ * BaganTKD visual foundation - "Premium Taekwondo Tournament Control Desk".
  * Minimalist and information-dense, in the register of a well-made Apple tool: generous but
  * purposeful whitespace, one confident accent, soft layered depth instead of hard borders, smooth
  * considered motion. Never decorative for its own sake -- every gradient/shadow here signals real
@@ -727,7 +727,7 @@ textarea:focus {
   color: var(--red);
 }
 
-/* Low-emphasis inline action (e.g. Pindahkan / Tukar Peserta on a participant row) — text-like
+/* Low-emphasis inline action (e.g. Pindahkan / Tukar Peserta on a participant row) - text-like
    until hovered, so a pool doesn't read as a wall of buttons. */
 .btn-quiet {
   background: transparent;

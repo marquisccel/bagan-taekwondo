@@ -12,7 +12,7 @@ import type { IntakeEntry, Person } from './types.js';
 
 /**
  * The immutable input of a draw (instruction 5): exactly what the engine sees, nothing more.
- * No names, no NIK, no full birth dates — birth year only. Person and entry ids are derived from
+ * No names, no NIK, no full birth dates - birth year only. Person and entry ids are derived from
  * registration row ids, never from personal data.
  */
 export interface SnapshotMember {

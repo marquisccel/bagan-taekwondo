@@ -47,7 +47,7 @@ interface CategoryLabels {
 
 /**
  * The "nomor tampilan" (display number) is presentation-only (see match.display_no in
- * packages/db/src/schema/draw.ts) and never touches matchUid/publicCode — those internal codes
+ * packages/db/src/schema/draw.ts) and never touches matchUid/publicCode - those internal codes
  * stay fixed for traceability regardless of what the team types here. Editable only while the
  * revision is DRAFT (`editable`); saved via SET_MATCH_DISPLAY_NO on blur/Enter.
  */
@@ -119,7 +119,7 @@ function DisplayNoField({
 /**
  * A single vertex in the bracket-line tree: round-1 leaves show the two real names it pairs up
  * (from bracket_slot); every other round shows only the print number, since its two "sides" are
- * already the nested subtree drawn to its left — matching a printed bracket sheet, which never
+ * already the nested subtree drawn to its left - matching a printed bracket sheet, which never
  * repeats a name once it has advanced past round 1, and never shows an internal id/hash.
  */
 function MatchVertex({

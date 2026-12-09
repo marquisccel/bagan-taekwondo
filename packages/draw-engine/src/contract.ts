@@ -39,7 +39,7 @@ export type EnginePurpose = 'SIMULATION' | 'CANDIDATE';
 
 /**
  * One competition entry exactly as frozen in an intake snapshot (Phase 2). The engine takes the
- * snapshot's shape but not its word: stages 1–4 re-verify every entry and every category key.
+ * snapshot's shape but not its word: stages 1-4 re-verify every entry and every category key.
  */
 export type EngineEntryMember = SnapshotMember;
 export type EngineEntry = SnapshotEntry;

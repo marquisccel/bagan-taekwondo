@@ -5,13 +5,13 @@
 ## Context
 
 When a contingent disputes a draw, the committee must be able to show that the same input,
-rules, engine version and seed produce exactly the same result — and that nothing else
+rules, engine version and seed produce exactly the same result - and that nothing else
 influenced it. Hidden nondeterminism (clock, `Math.random`, locale-dependent sorting, floating-point
 drift, random UUIDs, insertion order) would make that impossible.
 
 ## Decision
 
-The engine is a pure function `(input, rules, seed) → output`:
+The engine is a pure function `(input, rules, seed) -> output`:
 
 | Source of nondeterminism | Rule                                                                                                                                                                                            |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -21,7 +21,7 @@ The engine is a pure function `(input, rules, seed) → output`:
 | Numbers                  | Integer units: millimetres, grams, belt ranks. Costs are fixed-point integers (`FP_SCALE = 10_000`), weights per mille; overflow throws instead of wrapping.                                    |
 | Ordering                 | Explicit total-order comparators ending in a unique id; `compareStrings` orders by UTF-16 code units; never `localeCompare`.                                                                    |
 | Identifiers              | `deterministicUuid(namespace, name)` (UUIDv8 from SHA-256) for pool/match identities.                                                                                                           |
-| Serialization            | Canonical JSON (sorted keys, strict types) → SHA-256 fingerprint for input, rules, output and quality report.                                                                                   |
+| Serialization            | Canonical JSON (sorted keys, strict types) -> SHA-256 fingerprint for input, rules, output and quality report.                                                                                  |
 | Replay check             | Candidate runs execute the engine twice; a run is `SAFE` only if both output fingerprints match (DB check `draw_run_candidate_dual_run_ck`).                                                    |
 
 ## Consequences
@@ -33,8 +33,8 @@ The engine is a pure function `(input, rules, seed) → output`:
 
 ## Alternatives rejected
 
-- `Math.random` with a recorded seed — not seedable in JavaScript.
-- Floating-point costs — results could differ across engines and optimizations.
+- `Math.random` with a recorded seed - not seedable in JavaScript.
+- Floating-point costs - results could differ across engines and optimizations.
 
 ## Enforced by
 

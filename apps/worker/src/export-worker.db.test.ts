@@ -77,7 +77,7 @@ async function waitFor(check: () => Promise<boolean>, timeoutMs: number, interva
   }
 }
 
-describe.skipIf(!adminUrl)('export worker (pg-boss + reconciliation) — postgres', () => {
+describe.skipIf(!adminUrl)('export worker (pg-boss + reconciliation) - postgres', () => {
   let db: Db;
   let pool: pg.Pool;
   let url: string;
@@ -289,7 +289,7 @@ describe.skipIf(!adminUrl)('export worker (pg-boss + reconciliation) — postgre
        where rc.draw_run_id = $1 and c.stream <> 'SEMI_PRESTASI' limit 1`,
       [drawRunId],
     );
-    if (!prestasi) return; // this dataset's revision has only semi-prestasi categories — nothing to refuse
+    if (!prestasi) return; // this dataset's revision has only semi-prestasi categories - nothing to refuse
     const exportId = await requestCompact({ categoryId: prestasi.id }, 'prestasi');
     await runWorkerUntilFinished([exportId]);
     const row = await getExport(db, exportId);

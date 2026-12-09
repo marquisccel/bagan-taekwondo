@@ -4,13 +4,13 @@ import { newSnapshot, newTournament } from './testing/seed.js';
 import { dbError, testBackends, type TestDb } from './testing/test-db.js';
 
 /**
- * Phase 6 — export_artifact_guard (0006): forbids DELETE, freezes the request-identity fields for
+ * Phase 6 - export_artifact_guard (0006): forbids DELETE, freezes the request-identity fields for
  * the row's lifetime, and enforces REQUESTED -> GENERATING -> {READY, FAILED} only. Exercised
  * directly against the database, independent of the (not-yet-written) export-repository layer, the
  * same way draw-run.db.test.ts proves draw_run_guard.
  */
 for (const backend of testBackends()) {
-  describe(`export_artifact_guard — ${backend.name}`, () => {
+  describe(`export_artifact_guard - ${backend.name}`, () => {
     let db: TestDb;
     let tournament: string;
     let officer: string;

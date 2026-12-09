@@ -3,7 +3,7 @@ import type { ExportMode, ExportScopeType, ExportStatus, ExportType, RevisionLif
 /**
  * Phase 6 lock/publish policy: an OFFICIAL export may only be generated from a revision that is
  * already LOCKED, PUBLISHED, or AMENDED (AMENDED is still the official result until its child
- * publishes — see revision-lifecycle.ts's `isOfficial`). PREVIEW is allowed from any state that
+ * publishes - see revision-lifecycle.ts's `isOfficial`). PREVIEW is allowed from any state that
  * still has content to render; a SUPERSEDED revision is a dead branch, never exportable.
  */
 const OFFICIAL_LIFECYCLES: ReadonlySet<RevisionLifecycle> = new Set(['LOCKED', 'PUBLISHED', 'AMENDED']);
@@ -34,7 +34,7 @@ export function exportTransitionAllowed(from: ExportStatus, to: ExportStatus): b
 }
 
 /**
- * Which scope an export request covers (the API controller's single source of truth — it never
+ * Which scope an export request covers (the API controller's single source of truth - it never
  * decides this itself). Fixed per type, with one deliberate exception: the compact semi-prestasi
  * draw sheet is category-scoped when a category is named and revision-scoped (every semi-prestasi
  * category of the revision in one document) when it is not.

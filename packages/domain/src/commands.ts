@@ -80,7 +80,7 @@ export interface VerdictImpact {
 /**
  * Command verdict, authoritative on the server (the client never computes one).
  * GREEN: no meaningful degradation. YELLOW: valid, but a soft-constraint quality degradation; the
- * operator must give a reason. RED: hard rule violation — the command is refused, nothing changes.
+ * operator must give a reason. RED: hard rule violation - the command is refused, nothing changes.
  * `impact` is present for pool-changing commands on pooled categories.
  */
 export type ConstraintVerdict =

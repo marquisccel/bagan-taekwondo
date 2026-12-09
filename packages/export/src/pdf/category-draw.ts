@@ -68,7 +68,7 @@ function poolSummaryHtml(p: ExportPool): string {
  * CATEGORY_DRAW is the AUDIT/ANALYSIS document for one category (PDF Presentation Remediation §10):
  * "Laporan Analisis Drawing". Unlike the operational documents (the compact semi-prestasi sheet,
  * POOL_SHEET, BRACKET_SHEET), this is where engine reason codes, pool-quality warnings and technical
- * identifiers (the raw category key) genuinely belong and remain fully visible — nothing here was
+ * identifiers (the raw category key) genuinely belong and remain fully visible - nothing here was
  * deleted, only the operational documents had it moved out.
  */
 export async function renderCategoryDrawPdf(
@@ -91,7 +91,7 @@ export async function renderCategoryDrawPdf(
     <div class="tech-meta">Kunci kategori (teknis): ${esc(category.categoryKey)}</div>
   `;
   return renderHtmlToPdf(pageShell(displayName, body, opts), {
-    headerTemplate: headerTemplate(`${model.tournament.name} — ${displayName}`),
+    headerTemplate: headerTemplate(`${model.tournament.name} - ${displayName}`),
     footerTemplate: footerTemplate(),
   });
 }

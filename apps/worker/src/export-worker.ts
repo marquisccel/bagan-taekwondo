@@ -35,7 +35,7 @@ export const EXPORT_QUEUE = 'export';
 interface ScopedTarget {
   readonly category: ExportCategory | null;
   readonly pool: ExportPool | null;
-  /** The exact sub-content this artifact's semantic fingerprint is computed from — never the whole model for a scoped document. */
+  /** The exact sub-content this artifact's semantic fingerprint is computed from - never the whole model for a scoped document. */
   readonly fingerprintSubject: unknown;
 }
 
@@ -113,7 +113,7 @@ function renderBytes(
 /**
  * Claims one REQUESTED export and runs it through to READY or FAILED (Phase 6 ACCEPTANCE §11).
  * Mirrors `executeDrawRun`'s shape exactly: `claimExport`'s atomic CAS is the single source of
- * truth for "who generates it, exactly once" — this function is safe to call from both the
+ * truth for "who generates it, exactly once" - this function is safe to call from both the
  * pg-boss job handler and the reconciliation sweep, and a call that loses the claim race is a
  * silent no-op (`claimed: false`).
  */

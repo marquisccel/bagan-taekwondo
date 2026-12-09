@@ -9,7 +9,7 @@ import { useApiSWR } from '../../../../lib/use-api-swr';
 
 /**
  * A draw seed must be a decimal, unsigned-64-bit-integer string (see parseDrawSeed in
- * packages/shared/src/prng.ts) — never an arbitrary label like a tournament id. This derives one
+ * packages/shared/src/prng.ts) - never an arbitrary label like a tournament id. This derives one
  * deterministically from the slot's identity via FNV-1a 64-bit: re-clicking "Lihat Bagan" for the
  * same tournament/day/arena always reproduces the same seed, so the server can recognize it already
  * ran this slot and hand back the existing draw run instead of queuing a new one.
@@ -27,7 +27,7 @@ function seedForSlot(tournamentId: string, dayNumber: number, arenaCode: string)
   return hash.toString();
 }
 
-/** "2026-09-18" -> "Jumat, 18 September 2026" — the weekday is always computed from the stored
+/** "2026-09-18" -> "Jumat, 18 September 2026" - the weekday is always computed from the stored
  * calendar date, never stored itself (see packages/intake/src/sps-workbook.ts). */
 function formatDate(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);

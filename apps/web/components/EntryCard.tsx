@@ -11,9 +11,9 @@ function fmtHeight(mm: number | null): string | null {
 }
 
 /**
- * A pool's participant row (UX slice 0, §18) — compact, mostly borderless; hover/selected/drag
+ * A pool's participant row (UX slice 0, §18) - compact, mostly borderless; hover/selected/drag
  * states come entirely from CSS classes, never inline color logic. "Tukar Peserta" is the operator
- * label for what the backend calls SwapEntries — the raw word "Swap" never appears in the UI.
+ * label for what the backend calls SwapEntries - the raw word "Swap" never appears in the UI.
  */
 export function EntryCard({
   entry,

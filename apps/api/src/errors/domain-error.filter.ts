@@ -10,7 +10,7 @@ interface JsonResponse {
 /**
  * Catches everything so no response ever carries a stack trace or an internal message (Phase 4
  * §15/§19). `HttpException`s (including `ApiError`) pass their own body and status through
- * unchanged; a `DomainError` from a repository (an integration bug, not a business rejection —
+ * unchanged; a `DomainError` from a repository (an integration bug, not a business rejection -
  * those are returned as data and mapped by the controller) maps by its `code`; anything else is an
  * opaque 500.
  */

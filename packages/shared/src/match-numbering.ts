@@ -1,9 +1,9 @@
 /**
  * The printed match number the team sees ("No." on the web bracket, and the number printed on the
- * exported PDF) — always the SAME resolution in both places, since a number that doesn't match
+ * exported PDF) - always the SAME resolution in both places, since a number that doesn't match
  * between screen and paper is worse than no number at all.
  *
- * A number the team typed manually (`match.display_no`, presentation-only — see
+ * A number the team typed manually (`match.display_no`, presentation-only - see
  * packages/db/src/schema/draw.ts) is authoritative and never displaced. Every other match gets the
  * next unused positive integer, walked in the caller's own canonical reading order (category, then
  * pool, then round, then position) so a fresh draw with no manual numbers yet reads top-to-bottom as
@@ -16,7 +16,7 @@
 export interface MatchNumberInput {
   readonly id: string;
   readonly displayNo: number | null;
-  /** Canonical reading order key (e.g. [categoryIndex, poolOrdinal, round, position]) — smaller sorts first. */
+  /** Canonical reading order key (e.g. [categoryIndex, poolOrdinal, round, position]) - smaller sorts first. */
   readonly order: readonly number[];
 }
 

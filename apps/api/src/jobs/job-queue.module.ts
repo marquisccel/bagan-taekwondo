@@ -6,11 +6,11 @@ export const DRAW_RUN_QUEUE = 'draw-run';
 export const EXPORT_QUEUE = 'export';
 
 /**
- * Thin wrapper the API uses only to `send()` — execution lives in apps/worker. Per ADR-0002 the
+ * Thin wrapper the API uses only to `send()` - execution lives in apps/worker. Per ADR-0002 the
  * enqueue is NOT wrapped in the same transaction as `createDrawRun` (a true transactional pg-boss
  * enqueue is significant added complexity for a low-throughput queue); if this call is lost
  * (crash between the DB commit and here, or pg-boss itself unreachable), the worker's
- * reconciliation sweep picks the row up from `findStaleQueuedRuns` — so a failed `send()` here is
+ * reconciliation sweep picks the row up from `findStaleQueuedRuns` - so a failed `send()` here is
  * logged, never thrown, and never blocks the HTTP response.
  */
 export class JobQueue implements OnModuleInit, OnApplicationShutdown {

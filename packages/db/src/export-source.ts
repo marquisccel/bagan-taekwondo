@@ -19,7 +19,7 @@ import type { Db } from './db.js';
 /**
  * DB read -> canonical ExportModel (Phase 6 ACCEPTANCE §3). This is the ONLY place export code
  * queries the database; PDF and XLSX renderers never see a `Db` handle. Field selection here
- * mirrors `apps/api/src/revision/revision-read.controller.ts`'s `loadEntryDisplays` exactly — never
+ * mirrors `apps/api/src/revision/revision-read.controller.ts`'s `loadEntryDisplays` exactly - never
  * `athlete.nik_ciphertext` / `nik_blind_index`.
  */
 export async function loadExportModel(db: Db, revisionId: string): Promise<ExportModel> {

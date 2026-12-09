@@ -41,7 +41,7 @@ interface RevisionRow {
   readonly content_fingerprint: string | null;
 }
 
-/** Never exposes the internal storage key or draw_run_id — those are implementation metadata, not client-facing identity. */
+/** Never exposes the internal storage key or draw_run_id - those are implementation metadata, not client-facing identity. */
 function toDto(row: ExportArtifactRow): Record<string, unknown> {
   return {
     id: row.id,
@@ -70,7 +70,7 @@ function toDto(row: ExportArtifactRow): Record<string, unknown> {
 /**
  * The smallest export API surface (Phase 6 ACCEPTANCE §13): request, inspect, list, download.
  * Lifecycle permission (`canExportInMode`) and role permission (`canRequestExport`) are both
- * domain-policy calls — this controller never decides for itself whether a mode/lifecycle
+ * domain-policy calls - this controller never decides for itself whether a mode/lifecycle
  * combination is allowed, exactly like `RevisionController` defers to `applyDrawCommand`.
  */
 @Controller()

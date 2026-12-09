@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 
 /**
  * The only artifact-storage abstraction Phase 6 introduces (ACCEPTANCE §12). `storageKey` is
- * opaque metadata chosen by the writer (apps/worker) — never an identity field, never interpreted
+ * opaque metadata chosen by the writer (apps/worker) - never an identity field, never interpreted
  * by domain/export logic. A future object-storage implementation only needs to satisfy this same
  * three-method interface; nothing outside this file may assume a filesystem.
  */

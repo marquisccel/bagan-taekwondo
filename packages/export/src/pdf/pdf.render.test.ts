@@ -26,7 +26,7 @@ function approxPageCount(bytes: Uint8Array): number {
   return matches?.length ?? 0;
 }
 
-describe('PDF rendering — size matrix and edge cases (headless Chromium)', () => {
+describe('PDF rendering - size matrix and edge cases (headless Chromium)', () => {
   const sizes = [1, 2, 3, 4, 8, 16, 32, 64, 128];
 
   for (const n of sizes) {
@@ -82,7 +82,7 @@ describe('PDF rendering — size matrix and edge cases (headless Chromium)', () 
     const preview = await renderCategoryDrawPdf(model, 'c1', { ...opts, mode: 'PREVIEW' });
     const official = await renderCategoryDrawPdf(model, 'c1', { ...opts, mode: 'OFFICIAL' });
     // Chromium compresses PDF content streams by default, so we can't grep the rendered text
-    // directly from the bytes — instead this proves the two modes produce different HTML/pipelines
+    // directly from the bytes - instead this proves the two modes produce different HTML/pipelines
     // by asserting they are not byte-identical (the metadata block and watermark differ by mode).
     expect(Buffer.from(preview).equals(Buffer.from(official))).toBe(false);
   });

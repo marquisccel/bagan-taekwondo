@@ -105,7 +105,7 @@ export interface SyntheticAthlete {
 
 /**
  * A registration export of KYORUGI SEMI PRESTASI / CADET / male / class -49 individuals with exactly
- * the given physical values (valid NIK format, unique ids) — for scenarios that need to control what
+ * the given physical values (valid NIK format, unique ids) - for scenarios that need to control what
  * the pools look like. Every value is invented.
  */
 export function kyorugiSemiCsv(athletes: readonly SyntheticAthlete[]): Uint8Array {

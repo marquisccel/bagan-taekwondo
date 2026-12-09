@@ -1,12 +1,12 @@
 # ADR-0009: Singletons are walkovers with merge suggestions, never merged automatically
 
-- Status: Accepted (2026-09-11) — committee answer Q4, provisional
+- Status: Accepted (2026-09-11) - committee answer Q4, provisional
 
 ## Context
 
 The 2026 draw had 25 singleton semi-prestasi pools, each printed as a walkover with its own match
 number (F-31). In a few cases the committee merged an athlete into an adjacent weight class or
-gender (F-35, F-38). Merging changes an athlete's category — an eligibility decision.
+gender (F-35, F-38). Merging changes an athlete's category - an eligibility decision.
 
 ## Decision
 

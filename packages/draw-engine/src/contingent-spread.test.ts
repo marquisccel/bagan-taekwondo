@@ -19,8 +19,8 @@ import {
 
 /**
  * AUD-004: contingent separation stays SOFT (never Tier 0). When several distributions are equal on
- * Tier 0/1/2 the engine prefers the one that spreads outside contingents across pools — see
- * `docs/PHASE3_CALIBRATION.md` "Tier 3 — contingent spread".
+ * Tier 0/1/2 the engine prefers the one that spreads outside contingents across pools - see
+ * `docs/PHASE3_CALIBRATION.md` "Tier 3 - contingent spread".
  */
 const ruleSet = JSON.parse(
   readFileSync(
@@ -49,7 +49,7 @@ const best = (es: readonly PoolEntry[], p: ResolvedPolicy, seed = '777'): Poolin
   if (!top) throw new Error('no candidate');
   return top;
 };
-/** Sorted contingent multiset of each pool, pools sorted — an order-independent shape. */
+/** Sorted contingent multiset of each pool, pools sorted - an order-independent shape. */
 const shape = (c: PoolingCandidate): string[] =>
   c.pools
     .map((pool) =>
@@ -60,7 +60,7 @@ const shape = (c: PoolingCandidate): string[] =>
     )
     .sort();
 
-describe('AUD-004 — contingent spread tie-break (soft, deterministic)', () => {
+describe('AUD-004 - contingent spread tie-break (soft, deterministic)', () => {
   it('poolCost exposes the spread of a pool: sum of squared contingent group sizes', () => {
     const pool = (cs: string[]) => poolCost(entries(cs), KYORUGI).spread;
     expect(pool(['A', 'A', 'A', 'B'])).toBe(10);
@@ -126,7 +126,7 @@ describe('AUD-004 — contingent spread tie-break (soft, deterministic)', () => 
   it('never widens a weight/height/belt range, even for a dimension the rule set switched off (Poomsae weight)', () => {
     // pool 1 = AAAA (light), pool 2 = AABC (heavy B/C). Swapping an A for B would spread the
     // contingents but stretch the pool's weight range from 3 kg to 20 kg. Poomsae weight is
-    // inactive (Q5) so Tier 1 would not object — the Tier-3 phase itself must.
+    // inactive (Q5) so Tier 1 would not object - the Tier-3 phase itself must.
     const es = entries(['A', 'A', 'A', 'A', 'A', 'A', 'B', 'C'], [40, 41, 42, 43, 44, 45, 60, 61]);
     const start = [es.slice(0, 4), es.slice(4)];
     for (const p of [POOMSAE, KYORUGI]) {

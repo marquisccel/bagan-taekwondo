@@ -409,7 +409,7 @@ export default function PesertaPage() {
             </div>
             <div className="entry-pagination">
               <span data-testid="entry-range">
-                Menampilkan {from}–{to} dari {total} peserta
+                Menampilkan {from}-{to} dari {total} peserta
               </span>
               <button
                 type="button"

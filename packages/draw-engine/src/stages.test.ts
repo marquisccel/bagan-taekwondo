@@ -27,8 +27,8 @@ const input = (entries: readonly EngineEntry[], overrides: Partial<EngineInput> 
 });
 const codes = (out: EngineOutput) => out.unsafeReasons.map((r) => r.code);
 
-/** Stages 1–4 on the regression fixture: the engine re-verifies what the intake snapshot says. */
-describe('engine stages 1–4 on the dirty-case snapshot', () => {
+/** Stages 1-4 on the regression fixture: the engine re-verifies what the intake snapshot says. */
+describe('engine stages 1-4 on the dirty-case snapshot', () => {
   let snapshot: IntakeSnapshot;
   let out: EngineOutput;
   beforeAll(() => {

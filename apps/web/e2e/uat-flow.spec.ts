@@ -48,9 +48,9 @@ async function actAs(page: Page, userId: string): Promise<void> {
 
 /**
  * Pre-UAT end-to-end path on real PostgreSQL + a real worker process, driven only through the UI:
- * tournament list → participants → validation → create draw → category → pool/bracket → MoveEntry
- * (quality feedback, reason) → SwapEntries (quality feedback) → review → approve → lock → publish →
- * amend → publish the replacement → parent SUPERSEDED → audit history → compact semi-prestasi PDF.
+ * tournament list -> participants -> validation -> create draw -> category -> pool/bracket -> MoveEntry
+ * (quality feedback, reason) -> SwapEntries (quality feedback) -> review -> approve -> lock -> publish ->
+ * amend -> publish the replacement -> parent SUPERSEDED -> audit history -> compact semi-prestasi PDF.
  */
 test.describe('UAT flow: semi-prestasi', () => {
   let seed: SeededIntake;
@@ -161,7 +161,7 @@ test.describe('UAT flow: semi-prestasi', () => {
     }
     await expect(swapFeedback).toBeVisible();
 
-    // 7. review → approve → lock → publish → amend
+    // 7. review -> approve -> lock -> publish -> amend
     await page.goto(`/tournaments/${seed.tournament}/categories`);
     await page.getByRole('button', { name: 'Ajukan untuk Ditinjau' }).click();
     await expect(page.getByRole('button', { name: 'Setujui' })).toBeVisible();

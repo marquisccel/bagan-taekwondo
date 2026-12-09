@@ -12,8 +12,8 @@ import { ApiError } from '../errors/api-error';
 
 /**
  * `GET /tournaments/:id/draw-preflight` (AUD-010): everything the operator needs to see BEFORE
- * pressing "Buat Drawing", read-only. It only reads what is already persisted — the active rule
- * set, the latest intake snapshot, entry eligibility, open validation issues — and asks the
+ * pressing "Buat Drawing", read-only. It only reads what is already persisted - the active rule
+ * set, the latest intake snapshot, entry eligibility, open validation issues - and asks the
  * existing `assessRuleSet(..., 'LOCK')` whether the rule set is still provisional. No eligibility
  * or rule logic is re-implemented; `POST /tournaments/:id/draw-runs` stays the only place a draw
  * is requested and it re-validates everything itself.

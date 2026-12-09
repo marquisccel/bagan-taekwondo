@@ -30,8 +30,8 @@ row locking and optimistic-concurrency updates.
 
 ## Alternatives rejected
 
-- **Prisma** — less control over locking statements and raw SQL triggers in migrations.
-- **Invariants only in application code** — a single bug or manual SQL session could corrupt an
+- **Prisma** - less control over locking statements and raw SQL triggers in migrations.
+- **Invariants only in application code** - a single bug or manual SQL session could corrupt an
   official result.
 
 ## Enforced by

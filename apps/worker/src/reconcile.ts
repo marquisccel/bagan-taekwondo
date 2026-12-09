@@ -18,7 +18,7 @@ import { executeExport } from './export-worker.js';
  * is the true serialization point, so re-running `executeDrawRun` for a QUEUED row whose enqueue
  * message was lost (or whose worker crashed before claiming) is always safe. A RUNNING row whose
  * worker crashed mid-execution can never revert to QUEUED (draw_run_guard forbids it) and its
- * transaction never committed, so nothing partial was persisted — the only safe closure is FAILED.
+ * transaction never committed, so nothing partial was persisted - the only safe closure is FAILED.
  */
 export interface ReconcileResult {
   readonly requeued: readonly string[];
@@ -57,7 +57,7 @@ export async function reconcileOnce(
   // Same self-healing shape for exports (ACCEPTANCE §11): a stale REQUESTED row is re-run through
   // the same atomic-claim `executeExport`, and a GENERATING row whose worker died mid-render can
   // never revert to REQUESTED (export_artifact_guard forbids it) and never wrote a READY row, so
-  // the only safe closure is FAILED — the caller creates a fresh export if it's still wanted.
+  // the only safe closure is FAILED - the caller creates a fresh export if it's still wanted.
   for (const id of await findStaleRequestedExports(db, staleMs)) {
     try {
       const result = await executeExport(db, exportStorage, id);

@@ -11,7 +11,7 @@ const HEURISTIC_RULE = 'SAME_CONTINGENT_CATEGORY_COMPOSITION';
 /**
  * Entry reconstruction (PHASE2_PLAN §6). Individual rows become entries; pair/team rows are
  * grouped by an EVIDENCE_2026 heuristic into PROPOSED groups. Ambiguity or incompleteness blocks
- * the rows — nothing is grouped best-effort.
+ * the rows - nothing is grouped best-effort.
  */
 export function reconstructEntries(
   rows: readonly NormalizedRow[],

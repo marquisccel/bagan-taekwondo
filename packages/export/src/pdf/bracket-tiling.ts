@@ -1,16 +1,16 @@
 import type { ExportBracket, ExportBracketSlot, ExportMatch } from '../model.js';
 
 /**
- * Deterministic tiling for large brackets (ACCEPTANCE §5) — never one unreadable page, never a
+ * Deterministic tiling for large brackets (ACCEPTANCE §5) - never one unreadable page, never a
  * recomputation of the bracket. A bracket bigger than `tileLeaves` is split into contiguous
  * participant-range tiles (each a self-contained sub-bracket that converges to one "chunk
  * champion"), plus one trailing tile for the remaining later rounds, where those chunk champions
- * become "Pemenang <code>" leaves — the exact same convention the round table already uses for an
+ * become "Pemenang <code>" leaves - the exact same convention the round table already uses for an
  * unresolved feeder.
  *
  * Chunk membership is derived from each match's real leaf span (which original slot positions it
- * ultimately traces back to, via the actual persisted feeder graph) — never from an assumed
- * numbering convention — so this is correct regardless of how the engine assigns `position`.
+ * ultimately traces back to, via the actual persisted feeder graph) - never from an assumed
+ * numbering convention - so this is correct regardless of how the engine assigns `position`.
  */
 export interface BracketTile {
   readonly label: string;
@@ -72,7 +72,7 @@ export function tileBracketMatches(bracket: ExportBracket, tileLeaves = 32): rea
       return span !== undefined && span.min >= start && span.max <= end;
     });
     for (const m of matches) usedMatchUids.add(m.matchUid);
-    earlyTiles.push({ label: `Slot ${start + 1}–${end + 1}`, matches, slots });
+    earlyTiles.push({ label: `Slot ${start + 1}-${end + 1}`, matches, slots });
   }
 
   const lateMatches = bracket.matches.filter((m) => !usedMatchUids.has(m.matchUid));

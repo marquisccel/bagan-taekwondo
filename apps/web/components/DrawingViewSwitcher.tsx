@@ -1,7 +1,7 @@
 export type DrawingView = 'pools' | 'bracket';
 
 /**
- * Presentation-only toggle (UX slice 0, §16) — switches which existing view renders, never
+ * Presentation-only toggle (UX slice 0, §16) - switches which existing view renders, never
  * recomputes or invents draw data.
  */
 export function DrawingViewSwitcher({

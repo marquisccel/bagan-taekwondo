@@ -5,7 +5,7 @@
 ## Context
 
 24 rows of the 2026 data have unusable measurements; the committee drew them anyway (F-29).
-The new system blocks such entries — but a Technical Delegate must be able to accept a known risk
+The new system blocks such entries - but a Technical Delegate must be able to accept a known risk
 (e.g. a re-measured height) explicitly. Also, "verified" registration does not imply that an
 entry can be drawn under the current rules.
 
@@ -13,12 +13,12 @@ entry can be drawn under the current rules.
 
 **Two independent statuses on `entry`:**
 
-| RegistrationStatus (administrative)                | EligibilityStatus (draw)                  |
-| -------------------------------------------------- | ----------------------------------------- |
-| `REGISTERED → VERIFIED → WITHDRAWN / DQ / NO_SHOW` | `BLOCKED`, `READY`, `OVERRIDDEN`, `DRAWN` |
+| RegistrationStatus (administrative)                  | EligibilityStatus (draw)                  |
+| ---------------------------------------------------- | ----------------------------------------- |
+| `REGISTERED -> VERIFIED -> WITHDRAWN / DQ / NO_SHOW` | `BLOCKED`, `READY`, `OVERRIDDEN`, `DRAWN` |
 
 `deriveEligibility` is total and pure: terminal registration, an open blocking issue, a rule gap
-or an unconfirmed entry group ⇒ `BLOCKED`; otherwise `DRAWN` if in a locked revision, else
+or an unconfirmed entry group => `BLOCKED`; otherwise `DRAWN` if in a locked revision, else
 `OVERRIDDEN` if any ERROR is covered by an override, else `READY`. An entry relying on an
 override is never shown as plain `READY`.
 

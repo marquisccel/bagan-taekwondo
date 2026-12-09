@@ -1,6 +1,6 @@
 # ADR-0002: Job queue on PostgreSQL (pg-boss) instead of Redis + BullMQ
 
-- Status: Accepted (2026-09-11) — approved deviation from the engineering brief
+- Status: Accepted (2026-09-11) - approved deviation from the engineering brief
 
 ## Context
 
@@ -24,9 +24,9 @@ can replace it without touching domain code.
 
 ## Alternatives rejected
 
-- **Redis + BullMQ** (brief default) — non-transactional with PostgreSQL (needs an outbox to be
+- **Redis + BullMQ** (brief default) - non-transactional with PostgreSQL (needs an outbox to be
   safe), an extra stateful service, no benefit at this load.
-- **In-process execution** — a long draw or PDF render would block API requests; no retry.
+- **In-process execution** - a long draw or PDF render would block API requests; no retry.
 
 ## Enforced by
 

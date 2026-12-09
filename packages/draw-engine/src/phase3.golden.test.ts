@@ -29,7 +29,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 /** Release gate: GOLDEN_REPLAY_RUNS=100 (ACCEPTANCE §5 Phase 3); everyday runs use 10. */
 const REPLAY_RUNS = Number(process.env['GOLDEN_REPLAY_RUNS'] ?? '10');
 
-describe.skipIf(!available)('Phase 3 gate — REAL_2026', () => {
+describe.skipIf(!available)('Phase 3 gate - REAL_2026', () => {
   let rs: RuleSet;
   let snapshot: IntakeSnapshot;
   let scope: string[];

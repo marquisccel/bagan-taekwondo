@@ -8,7 +8,7 @@ import { disciplineLabel, genderLabel, qualityIcon, streamLabel } from '../lib/i
 /**
  * Left-hand category navigator for the Drawing workspace (UX slice 0, §14). Groups by
  * discipline + stream (the only two dimensions the category-list endpoint actually returns
- * translated fields for — see docs/UX_REDESIGN_AUDIT.md §29 Q3/§30: age-division and weight-class
+ * translated fields for - see docs/UX_REDESIGN_AUDIT.md §29 Q3/§30: age-division and weight-class
  * labels are not part of this response, so this never guesses them from `category_key`). The raw
  * key is kept as a small secondary line so a category is still unambiguous to an operator who
  * needs to cross-reference it, without presenting it as the primary label.

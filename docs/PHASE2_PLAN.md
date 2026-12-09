@@ -1,9 +1,9 @@
-# Phase 2 Plan — Validation, Normalization, Categories
+# Phase 2 Plan - Validation, Normalization, Categories
 
 |          |                                                                                                                                      |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Status   | Plan, written before implementation (2026-09-11)                                                                                     |
-| Inputs   | ACCEPTANCE_CRITERIA §5 (expected values — not to be changed), ADR-0007/0010/0011/0012/0014, product-owner instructions of 2026-09-11 |
+| Inputs   | ACCEPTANCE_CRITERIA §5 (expected values - not to be changed), ADR-0007/0010/0011/0012/0014, product-owner instructions of 2026-09-11 |
 | Stops at | The Phase 2 exit gate (§9). Phase 3 does not start automatically.                                                                    |
 
 **Primary rule.** Observed 2026 behaviour is `EVIDENCE_2026`; official rules are `COMMITTEE`
@@ -15,16 +15,16 @@ provenance, or it raises a structured issue.
 
 ```
 CSV bytes
-  │ parse (RFC 4180)                                  → RawRow[]           verbatim strings + row number
-  │ map (source adapter "kolektif-2026")              → SourceRecord[]     named fields, still raw
-  │ normalize (per field)                             → NormalizedRow[]    Trace<T> per field
-  │ validate (row rules)                              → Issue[] (row)
-  │ resolve persons (entity resolution)               → Person[]  + Issue[] (person)
-  │ reconstruct entries (individual / pair / team)    → Entry[] + EntryGroup[] + Issue[] (entry)
-  │ derive categories (pure, rule-set driven)         → Category[] + rule gaps
-  │ severity by usage → eligibility (derived)         → Eligibility per entry
-  │ snapshot (canonical, fingerprinted)               → IntakeSnapshot
-  └ report                                            → TransformationReport, DifferentialReport
+  | parse (RFC 4180)                                  -> RawRow[]           verbatim strings + row number
+  | map (source adapter "kolektif-2026")              -> SourceRecord[]     named fields, still raw
+  | normalize (per field)                             -> NormalizedRow[]    Trace<T> per field
+  | validate (row rules)                              -> Issue[] (row)
+  | resolve persons (entity resolution)               -> Person[]  + Issue[] (person)
+  | reconstruct entries (individual / pair / team)    -> Entry[] + EntryGroup[] + Issue[] (entry)
+  | derive categories (pure, rule-set driven)         -> Category[] + rule gaps
+  | severity by usage -> eligibility (derived)         -> Eligibility per entry
+  | snapshot (canonical, fingerprinted)               -> IntakeSnapshot
+  + report                                            -> TransformationReport, DifferentialReport
 ```
 
 | Component                                                                                                     | Location                                      | Nature                                                        |
@@ -41,7 +41,7 @@ programming errors (violated internal invariants).
 **Pipeline invariant.** Every raw row ends in exactly one of: one entry, or the list of
 unresolved rows with a blocking issue. Nothing is dropped.
 
-## 2. RAW → NORMALIZED → RESOLVED
+## 2. RAW -> NORMALIZED -> RESOLVED
 
 Every field of every row carries a trace:
 
@@ -56,10 +56,10 @@ interface Trace<T> {
 }
 ```
 
-- `UNCHANGED` — raw already canonical. `MAPPED` — vocabulary lookup (e.g. `Laki-laki` → `MALE`).
-  `NORMALIZED` — format changed without changing meaning (`=+53` → `+53`, trailing `.` on NIK,
-  collapsed whitespace). `INVALID` — cannot be used; an issue is raised.
-- A **suggestion** is never applied by the pipeline (e.g. height/weight swap, `53` → `+53`/`-53`).
+- `UNCHANGED` - raw already canonical. `MAPPED` - vocabulary lookup (e.g. `Laki-laki` -> `MALE`).
+  `NORMALIZED` - format changed without changing meaning (`=+53` -> `+53`, trailing `.` on NIK,
+  collapsed whitespace). `INVALID` - cannot be used; an issue is raised.
+- A **suggestion** is never applied by the pipeline (e.g. height/weight swap, `53` -> `+53`/`-53`).
 - Persistence: `import_row.raw` (immutable), `import_row.normalized` (full trace, written once),
   and one `field_transformation` row for every `NORMALIZED`, `INVALID` or suggestion, carrying
   raw, normalized, suggested value, rule, provenance and a resolution record
@@ -73,21 +73,21 @@ interface Trace<T> {
 Key normalization for vocabulary lookups: trim, collapse internal whitespace to one space,
 upper-case. Vocabulary keys in the rule set are normalized the same way.
 
-| Field (source column)          | Accepted raw                                                         | Canonical                                                  | Outcomes / issues                                                                                                                                                                                                                                       | Provenance                                                 |
-| ------------------------------ | -------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `id_athlete`                   | non-empty string                                                     | trimmed                                                    | empty or duplicate in batch → `DUPLICATE_SOURCE_ID` (ERROR)                                                                                                                                                                                             | ENGINEERING_DEFAULT                                        |
-| `namalengkap`                  | any                                                                  | trimmed, internal whitespace collapsed; **case preserved** | changed → `NORMALIZED` (`NAME_WHITESPACE`); empty → `NAME_MISSING` (ERROR)                                                                                                                                                                              | ENGINEERING_DEFAULT                                        |
-| `jeniskelamin`                 | vocabulary key                                                       | `MALE` / `FEMALE`                                          | `MAPPED`; unknown → `UNKNOWN_GENDER` (ERROR)                                                                                                                                                                                                            | rule-set vocabulary                                        |
-| `tanggallahir`                 | `YYYY-MM-DD`, real calendar date                                     | ISO date                                                   | other → `INVALID_DATE` (ERROR)                                                                                                                                                                                                                          | ENGINEERING_DEFAULT                                        |
-| `tinggibadan`                  | decimal cm, `.` or `,`                                               | integer mm                                                 | `0`/empty → value null + `HEIGHT_MISSING`; non-numeric → `INVALID_NUMBER`; sub-mm precision → rounded half-up, `NORMALIZED` (`HEIGHT_ROUNDED_TO_MM`)                                                                                                    | ENGINEERING_DEFAULT                                        |
-| `beratbadan`                   | decimal kg                                                           | integer g                                                  | `0`/empty → null + `WEIGHT_MISSING`; non-numeric → `INVALID_NUMBER`; sub-gram → rounded, `NORMALIZED`                                                                                                                                                   | ENGINEERING_DEFAULT                                        |
-| `sabuk`                        | a belt `sourceLabel`                                                 | belt code                                                  | `MAPPED`; unknown → `UNKNOWN_BELT` (ERROR)                                                                                                                                                                                                              | rule-set belts                                             |
-| `klasifikasi`                  | vocabulary key                                                       | stream + discipline                                        | unknown → `UNKNOWN_CLASSIFICATION` (ERROR)                                                                                                                                                                                                              | rule-set vocabulary                                        |
-| `divisi`                       | vocabulary key                                                       | division code, must belong to the stream                   | unknown / wrong stream → `UNKNOWN_DIVISION` (ERROR)                                                                                                                                                                                                     | rule-set vocabulary                                        |
-| `class` (format)               | `INDIVIDUAL` / `PAIR` / `TEAM`                                       | entry format                                               | `MAPPED`                                                                                                                                                                                                                                                | rule-set vocabulary                                        |
-| `class` (Kyorugi weight class) | `-NN`, `+NN` canonical; `=+NN`, `=-NN`, `NN+`, `−NN` (Unicode minus) | `-NN` / `+NN`                                              | variant → `NORMALIZED` + `CLASS_FORMAT_NORMALIZED` (INFO); bare `NN` → `AMBIGUOUS_WEIGHT_CLASS` (ERROR) with suggestions `-NN` / `+NN` (spreadsheet formula corruption, F-37); anything else, or a code absent from the table → `UNKNOWN_CLASS` (ERROR) | ENGINEERING_DEFAULT (format) + rule-set tables (existence) |
-| `nik`                          | digits                                                               | trailing `. , ; :` and whitespace removed                  | stripped → `NORMALIZED` + `NIK_NORMALIZED` (INFO); empty → `NIK_MISSING` (WARNING); not 16 digits → `NIK_INVALID_FORMAT` (WARNING)                                                                                                                      | ENGINEERING_DEFAULT                                        |
-| `tim_kontingen`                | any                                                                  | trimmed, whitespace collapsed                              | `nama_tim` ≠ `tim_kontingen` → `CONTINGENT_FIELDS_DIFFER` (WARNING)                                                                                                                                                                                     | ENGINEERING_DEFAULT                                        |
+| Field (source column)          | Accepted raw                                                         | Canonical                                                  | Outcomes / issues                                                                                                                                                                                                                                          | Provenance                                                 |
+| ------------------------------ | -------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `id_athlete`                   | non-empty string                                                     | trimmed                                                    | empty or duplicate in batch -> `DUPLICATE_SOURCE_ID` (ERROR)                                                                                                                                                                                               | ENGINEERING_DEFAULT                                        |
+| `namalengkap`                  | any                                                                  | trimmed, internal whitespace collapsed; **case preserved** | changed -> `NORMALIZED` (`NAME_WHITESPACE`); empty -> `NAME_MISSING` (ERROR)                                                                                                                                                                               | ENGINEERING_DEFAULT                                        |
+| `jeniskelamin`                 | vocabulary key                                                       | `MALE` / `FEMALE`                                          | `MAPPED`; unknown -> `UNKNOWN_GENDER` (ERROR)                                                                                                                                                                                                              | rule-set vocabulary                                        |
+| `tanggallahir`                 | `YYYY-MM-DD`, real calendar date                                     | ISO date                                                   | other -> `INVALID_DATE` (ERROR)                                                                                                                                                                                                                            | ENGINEERING_DEFAULT                                        |
+| `tinggibadan`                  | decimal cm, `.` or `,`                                               | integer mm                                                 | `0`/empty -> value null + `HEIGHT_MISSING`; non-numeric -> `INVALID_NUMBER`; sub-mm precision -> rounded half-up, `NORMALIZED` (`HEIGHT_ROUNDED_TO_MM`)                                                                                                    | ENGINEERING_DEFAULT                                        |
+| `beratbadan`                   | decimal kg                                                           | integer g                                                  | `0`/empty -> null + `WEIGHT_MISSING`; non-numeric -> `INVALID_NUMBER`; sub-gram -> rounded, `NORMALIZED`                                                                                                                                                   | ENGINEERING_DEFAULT                                        |
+| `sabuk`                        | a belt `sourceLabel`                                                 | belt code                                                  | `MAPPED`; unknown -> `UNKNOWN_BELT` (ERROR)                                                                                                                                                                                                                | rule-set belts                                             |
+| `klasifikasi`                  | vocabulary key                                                       | stream + discipline                                        | unknown -> `UNKNOWN_CLASSIFICATION` (ERROR)                                                                                                                                                                                                                | rule-set vocabulary                                        |
+| `divisi`                       | vocabulary key                                                       | division code, must belong to the stream                   | unknown / wrong stream -> `UNKNOWN_DIVISION` (ERROR)                                                                                                                                                                                                       | rule-set vocabulary                                        |
+| `class` (format)               | `INDIVIDUAL` / `PAIR` / `TEAM`                                       | entry format                                               | `MAPPED`                                                                                                                                                                                                                                                   | rule-set vocabulary                                        |
+| `class` (Kyorugi weight class) | `-NN`, `+NN` canonical; `=+NN`, `=-NN`, `NN+`, `−NN` (Unicode minus) | `-NN` / `+NN`                                              | variant -> `NORMALIZED` + `CLASS_FORMAT_NORMALIZED` (INFO); bare `NN` -> `AMBIGUOUS_WEIGHT_CLASS` (ERROR) with suggestions `-NN` / `+NN` (spreadsheet formula corruption, F-37); anything else, or a code absent from the table -> `UNKNOWN_CLASS` (ERROR) | ENGINEERING_DEFAULT (format) + rule-set tables (existence) |
+| `nik`                          | digits                                                               | trailing `. , ; :` and whitespace removed                  | stripped -> `NORMALIZED` + `NIK_NORMALIZED` (INFO); empty -> `NIK_MISSING` (WARNING); not 16 digits -> `NIK_INVALID_FORMAT` (WARNING)                                                                                                                      | ENGINEERING_DEFAULT                                        |
+| `tim_kontingen`                | any                                                                  | trimmed, whitespace collapsed                              | `nama_tim` ≠ `tim_kontingen` -> `CONTINGENT_FIELDS_DIFFER` (WARNING)                                                                                                                                                                                       | ENGINEERING_DEFAULT                                        |
 
 No normalization changes meaning. Anything that would change meaning is a suggestion.
 
@@ -106,13 +106,13 @@ the field, otherwise `INFO` (recorded, irrelevant to that draw). A field is _use
 With the provisional rule set: Kyorugi semi uses height, weight, belt; Poomsae semi uses height
 and belt (weight disabled, Q5); prestasi and freestyle use none of the three.
 
-**Plausibility** (rule-set `plausibility`, ENGINEERING_DEFAULT): height 900–2100 mm, weight
-12,000–130,000 g, BMI 11.0–40.0 (compared exactly as `w·10⁴ ∉ [110·h², 400·h²]`, integers).
+**Plausibility** (rule-set `plausibility`, ENGINEERING_DEFAULT): height 900-2100 mm, weight
+12,000-130,000 g, BMI 11.0-40.0 (compared exactly as `w·10⁴ ∉ [110·h², 400·h²]`, integers).
 
 | Code                                                             | Predicate (row level unless stated)                                                                                                                                                                   | Default severity                                                                                                                                                      | Count unit  |
 | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | `HEIGHT_MISSING` / `WEIGHT_MISSING`                              | value 0 or empty                                                                                                                                                                                      | by usage                                                                                                                                                              | row         |
-| `HEIGHT_WEIGHT_LIKELY_SWAPPED`                                   | both present; height **or** weight implausible; **and** weight read as cm is a plausible height **and** height read as kg is a plausible weight. Suggestion: swap. _(Corrected 2026-09-11, see §12.)_ | by usage (either field used ⇒ ERROR)                                                                                                                                  | row         |
+| `HEIGHT_WEIGHT_LIKELY_SWAPPED`                                   | both present; height **or** weight implausible; **and** weight read as cm is a plausible height **and** height read as kg is a plausible weight. Suggestion: swap. _(Corrected 2026-09-11, see §12.)_ | by usage (either field used => ERROR)                                                                                                                                 | row         |
 | `HEIGHT_OUT_OF_RANGE`                                            | present, implausible, not a swap                                                                                                                                                                      | by usage                                                                                                                                                              | row         |
 | `WEIGHT_OUT_OF_RANGE`                                            | present, implausible, not a swap                                                                                                                                                                      | by usage                                                                                                                                                              | row         |
 | `BMI_IMPLAUSIBLE`                                                | height and weight both present and plausible; BMI outside range                                                                                                                                       | WARNING                                                                                                                                                               | row         |
@@ -151,15 +151,15 @@ the check becomes meaningful with official tables or new imports. No missing cla
 
 ## 6. Entry-group reconstruction
 
-- `INDIVIDUAL` rows → one entry each (`externalRef = id_athlete`).
+- `INDIVIDUAL` rows -> one entry each (`externalRef = id_athlete`).
 - `PAIR` rows are grouped by _(classification, division, contingent)_; `TEAM` rows by
   _(classification, division, contingent, gender)_. This key is a heuristic observed in 2026
   (F-03/F-04, `EVIDENCE_2026`), not a rule.
 - A group whose rows form **exactly one** valid composition (rule-set `composition`: pair =
   1 F + 1 M, team = 3 of one gender) becomes one entry with an `entry_group` of source
   `HEURISTIC`, status `PROPOSED`, confidence `HIGH`, and evidence (key, member rows, rule).
-- More rows than one composition but divisible into several (e.g. 2 F + 2 M) → every row gets
-  `ENTRY_GROUP_AMBIGUOUS`; no entry is formed. Not divisible → `ENTRY_GROUP_INCOMPLETE`. These
+- More rows than one composition but divisible into several (e.g. 2 F + 2 M) -> every row gets
+  `ENTRY_GROUP_AMBIGUOUS`; no entry is formed. Not divisible -> `ENTRY_GROUP_INCOMPLETE`. These
   rows are listed as unresolved; they are never grouped best-effort.
 - A `PROPOSED` group keeps its entry `BLOCKED` (`ENTRY_GROUP_UNCONFIRMED`) until a person
   confirms it (ADR-0010). `EXPLICIT`/`IMPORTED` sources are supported by the adapter interface
@@ -170,19 +170,19 @@ the check becomes meaningful with official tables or new imports. No missing cla
 
 Pure function of _(entry, rule set)_:
 
-1. Template = rule-set template for _(stream, discipline, format)_; none → `NO_CATEGORY_TEMPLATE`.
+1. Template = rule-set template for _(stream, discipline, format)_; none -> `NO_CATEGORY_TEMPLATE`.
 2. For each partition dimension of the template, in order:
    `STREAM`, `DISCIPLINE`, `FORMAT` from the entry; `AGE_DIVISION` = **declared** division (a
    play-up athlete competes in the division entered); `GENDER` = the members' common gender for
    `BY_ENTRY`, `MIXED` for `MIXED` templates; `WEIGHT_CLASS` = declared class, which must exist in
-   the table for _(stream, division, gender)_ else `UNKNOWN_CLASS`; `MOVEMENT` = belt → band in the
-   template's movement map → movement, else `MOVEMENT_UNRESOLVED`.
+   the table for _(stream, division, gender)_ else `UNKNOWN_CLASS`; `MOVEMENT` = belt -> band in the
+   template's movement map -> movement, else `MOVEMENT_UNRESOLVED`.
 3. Category key = `TEMPLATE|DIM=value|…` (canonical string); category id =
    `deterministicUuid('bagantkd/category', rule-set fingerprint | key)`.
 
 Categories are structural: blocked entries still belong to their category and are reported
 there; eligibility decides whether the engine may place them. No number of categories exists
-anywhere in business logic — 238 appears only in the golden test.
+anywhere in business logic - 238 appears only in the golden test.
 
 ## 8. Eligibility, snapshots, persistence
 
@@ -207,13 +207,13 @@ Three independent computations must agree:
 
 | Oracle                      | What it is                                                                                                                                               |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| O1 — ACCEPTANCE_CRITERIA §5 | Numbers computed in Phase 0 / Phase 1 analysis, before this plan                                                                                         |
-| O2 — Python baseline        | `tools/phase2-baseline/baseline.py`, written from this plan, no shared code; emits aggregate counts (committed) and per-row / per-entry detail (private) |
-| O3 — TypeScript pipeline    | `packages/intake`                                                                                                                                        |
+| O1 - ACCEPTANCE_CRITERIA §5 | Numbers computed in Phase 0 / Phase 1 analysis, before this plan                                                                                         |
+| O2 - Python baseline        | `tools/phase2-baseline/baseline.py`, written from this plan, no shared code; emits aggregate counts (committed) and per-row / per-entry detail (private) |
+| O3 - TypeScript pipeline    | `packages/intake`                                                                                                                                        |
 
 - Compared: rows, persons, entries, entry groups (by source/status/confidence), unresolved rows,
-  every issue code count, blocked counts, categories (total and per stream), and — using the
-  private detail — the exact issue-code set of every row, the member set and category key of
+  every issue code count, blocked counts, categories (total and per stream), and - using the
+  private detail - the exact issue-code set of every row, the member set and category key of
   every entry.
 - Any difference fails the golden test and is listed. It is explained in the gate report before
   Phase 2 is considered complete. Expected values in O1 are not edited to make O3 pass; if O1
@@ -223,7 +223,7 @@ Three independent computations must agree:
 
 ### 9.1 Regression fixtures (instruction 11)
 
-`fixtures/intake/dirty-cases.csv` — synthetic people only — with one row per real 2026 defect:
+`fixtures/intake/dirty-cases.csv` - synthetic people only - with one row per real 2026 defect:
 height 734 cm, weight 420 kg, swapped height/weight, zero height and weight, trailing NIK
 punctuation, NIK gender mismatch, NIK birth-date mismatch (year and day/month), play-up,
 play-down (conflict), `=+53`, bare `53`, `53+`, same person in two entries and two contingents,
@@ -250,7 +250,7 @@ Phase 2 is complete only when all of these hold, and it stops there for review.
 | E2  | Differential: O2 = O3 on every aggregate and on every row's issue set and every entry's members and category; zero unexplained differences                                                                                                                                                                         |
 | E3  | Regression fixture: every row's expected issues, severities, normalized values and suggestions match exactly                                                                                                                                                                                                       |
 | E4  | Normalization unit + property tests pass; no normalizer loses the raw value                                                                                                                                                                                                                                        |
-| E5  | DB: committed import batch and rows immutable; normalized written once; transformation resolution recorded once with resolver + reason; `intake_snapshot` immutable; `draw_run` requires a snapshot; a re-import does not change an existing snapshot or the runs bound to it — tested on PGlite and PostgreSQL 16 |
+| E5  | DB: committed import batch and rows immutable; normalized written once; transformation resolution recorded once with resolver + reason; `intake_snapshot` immutable; `draw_run` requires a snapshot; a re-import does not change an existing snapshot or the runs bound to it - tested on PGlite and PostgreSQL 16 |
 | E6  | Golden persistence: the 2026 intake persists into both backends in one transaction with counts equal to E1                                                                                                                                                                                                         |
 | E7  | Engine stages `normalizeEntries`, `validateEntries`, `gateEligibility`, `buildCategories` implemented; the simulator's `toEngineEntries` implemented; the engine still refuses at `buildPools`                                                                                                                     |
 | E8  | Reports produced: Data Transformation Report and Differential Report (aggregates committed; row-level detail private)                                                                                                                                                                                              |
@@ -272,7 +272,7 @@ Phase 2 is complete only when all of these hold, and it stops there for review.
 
 | Date       | Section      | Correction                                                                                                                                                                                                                             | Found by                                                                                       | Effect on expected values                                                                                                                    |
 | ---------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-09-11 | §4 swap rule | Required _both_ height and weight implausible. Missed evident swaps where the misread weight is still under 130 kg (e.g. `TB=23, BB=122`, class `-24`: 23 kg, 122 cm). Now: _either_ implausible and the swapped pair fully plausible. | Differential O1 vs O2: 10 vs 12 swaps, 3 vs 1 height out of range, 253 vs 252 class mismatches | None — O1 values stand; the corrected rule reproduces them (12 / 1 / 1 / 252), and all 12 swaps are confirmed by their declared weight class |
-| 2026-09-12 | §7 movement  | Movement of a multi-member entry came from its first member (order-dependent). Now every member must resolve to the same movement, else `MOVEMENT_UNRESOLVED`.                                                                         | Engine stage 4 design review                                                                   | None — no 2026 template has MOVEMENT on a pair/team format; O2 and O3 outputs unchanged                                                      |
+| 2026-09-11 | §4 swap rule | Required _both_ height and weight implausible. Missed evident swaps where the misread weight is still under 130 kg (e.g. `TB=23, BB=122`, class `-24`: 23 kg, 122 cm). Now: _either_ implausible and the swapped pair fully plausible. | Differential O1 vs O2: 10 vs 12 swaps, 3 vs 1 height out of range, 253 vs 252 class mismatches | None - O1 values stand; the corrected rule reproduces them (12 / 1 / 1 / 252), and all 12 swaps are confirmed by their declared weight class |
+| 2026-09-12 | §7 movement  | Movement of a multi-member entry came from its first member (order-dependent). Now every member must resolve to the same movement, else `MOVEMENT_UNRESOLVED`.                                                                         | Engine stage 4 design review                                                                   | None - no 2026 template has MOVEMENT on a pair/team format; O2 and O3 outputs unchanged                                                      |
 | 2026-09-12 | §8 readiness | A category with withheld entries: readiness made a rule-set policy (`categoryReadiness.withheldEntries`, default `BLOCK_CATEGORY`, ENGINEERING_DEFAULT) instead of engine code. Singletons are unaffected (`poolPolicies.singleton`).  | Stakeholder review                                                                             | None on intake values; engine reports 207 READY / 31 BLOCKED categories                                                                      |
 | 2026-09-12 | §10 E9       | Synthetic generator (Phase 1) chose weight classes from unrounded weights, assigned classes outside observed-subset tables and could repeat NIKs. Fixed; SYNTHETIC_5K/10K fingerprints re-pinned.                                      | E9 injected-rate test                                                                          | None on REAL_2026                                                                                                                            |

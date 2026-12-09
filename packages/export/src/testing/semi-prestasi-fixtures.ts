@@ -13,7 +13,7 @@ import {
 
 /**
  * Synthetic multi-category / multi-pool ExportModel for the compact semi-prestasi sheet (AUD-012),
- * independent of the database and the draw engine — it only feeds the render layer with realistic
+ * independent of the database and the draw engine - it only feeds the render layer with realistic
  * shapes (several small pools per category, BYE slots, missing belt/height/weight, long names,
  * Poomsae movement/format, a non-semi-prestasi category that must be excluded). Synthetic names only.
  */

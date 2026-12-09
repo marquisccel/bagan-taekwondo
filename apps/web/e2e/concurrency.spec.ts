@@ -6,7 +6,7 @@ const DATABASE_URL =
   process.env['DATABASE_URL'] ?? 'postgres://bagantkd:bagantkd_dev_only@127.0.0.1:5433/bagantkd';
 
 /**
- * ACCEPTANCE §TESTING: two browser contexts with stale revisions — the first command succeeds,
+ * ACCEPTANCE §TESTING: two browser contexts with stale revisions - the first command succeeds,
  * the second gets REVISION_CONFLICT, and the UI never overwrites the first operator's change.
  */
 test.describe('two-operator concurrency', () => {

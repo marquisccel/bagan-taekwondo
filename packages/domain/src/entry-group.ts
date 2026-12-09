@@ -4,10 +4,10 @@ import type { ConfidenceLevel, EntryFormat, EntryGroupSource, EntryGroupStatus, 
  * How the members of a pair/team entry were grouped (ADR-0010). The registration export in
  * 2026 had no entry identifier (SOURCE_ANALYSIS F-03), so grouping provenance matters.
  *
- * EXPLICIT  — the registration system supplied an entry/team identifier.
- * IMPORTED  — an operator-supplied grouping column in the uploaded file.
- * HEURISTIC — inferred by the system (contingent + category + member composition).
- * MANUAL    — created by an operator in the application.
+ * EXPLICIT  - the registration system supplied an entry/team identifier.
+ * IMPORTED  - an operator-supplied grouping column in the uploaded file.
+ * HEURISTIC - inferred by the system (contingent + category + member composition).
+ * MANUAL    - created by an operator in the application.
  */
 export interface EntryGroupProvenance {
   readonly source: EntryGroupSource;
@@ -16,7 +16,7 @@ export interface EntryGroupProvenance {
   readonly confirmedBy: string | null;
 }
 
-/** A group is final — usable by the draw — only when CONFIRMED, and a heuristic group only when a person confirmed it. */
+/** A group is final - usable by the draw - only when CONFIRMED, and a heuristic group only when a person confirmed it. */
 export function isEntryGroupFinal(g: EntryGroupProvenance): boolean {
   if (g.status !== 'CONFIRMED') return false;
   if (g.source === 'HEURISTIC' || g.source === 'MANUAL') return g.confirmedBy !== null;

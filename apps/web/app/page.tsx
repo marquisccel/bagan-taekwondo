@@ -157,7 +157,7 @@ export default function HomePage() {
                 {preview.participantIssueCounts.warning > 0
                   ? `${preview.participantIssueCounts.warning} peringatan`
                   : null}{' '}
-                — bisa diperbaiki nanti di halaman Peserta setelah turnamen dibuat.
+                - bisa diperbaiki nanti di halaman Peserta setelah turnamen dibuat.
               </p>
             ) : null}
 

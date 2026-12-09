@@ -2,7 +2,7 @@ import { poolCost, type PoolEntry, type ResolvedPolicy } from './pooling.js';
 
 /**
  * Exhaustive reference for small categories (ACCEPTANCE §4): every set partition into pools of
- * size 1…poolMax, minimized lexicographically by (tier0, singleton, twoPerson, tier1, tier2) —
+ * size 1…poolMax, minimized lexicographically by (tier0, singleton, twoPerson, tier1, tier2) -
  * matching `dpPartition`'s own priority order (2026-09 pool-size preference: minimizing singletons,
  * then 2-person pools, always outranks physical tolerance/contingent cost). Used only to measure the
  * heuristic's gap; the optimum is exact over this search space and makes no other claim.

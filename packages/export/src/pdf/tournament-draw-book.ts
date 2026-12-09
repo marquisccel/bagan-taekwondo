@@ -70,7 +70,7 @@ function indexHtml(categories: readonly ExportCategory[]): string {
 
 /**
  * The consolidated draw book. Deliberately implemented last (ACCEPTANCE §4) and built entirely
- * from the same per-category/pool blocks CATEGORY_DRAW uses — no separate logic path that could
+ * from the same per-category/pool blocks CATEGORY_DRAW uses - no separate logic path that could
  * drift from the single-category document. Category titles repeat via an in-flow `<h2>` per
  * category rather than a page-header bar, because Playwright's PDF header/footer template is fixed
  * for the whole document and cannot vary per page short of pre-computing page numbers per section.
@@ -79,7 +79,7 @@ export async function renderTournamentDrawBookPdf(
   model: ExportModel,
   opts: RenderOptions,
 ): Promise<Uint8Array> {
-  const title = `Buku Bagan Turnamen — ${model.tournament.name}`;
+  const title = `Buku Bagan Turnamen - ${model.tournament.name}`;
   const qualityLine =
     model.quality.errorCount || model.quality.warningCount
       ? `<div class="warn">Kualitas: ${model.quality.errorCount} error, ${model.quality.warningCount} peringatan</div>`

@@ -3,7 +3,7 @@ import { EXPORT_MODE_LABEL, revisionLifecycleLabel } from '../presentation.js';
 
 export interface RenderOptions {
   readonly mode: 'PREVIEW' | 'OFFICIAL';
-  /** ISO-8601 timestamp supplied by the caller — the renderer never reads the wall clock itself. */
+  /** ISO-8601 timestamp supplied by the caller - the renderer never reads the wall clock itself. */
   readonly generatedAt: string;
   /** Short, human-typeable verification string (e.g. the first 12 hex chars of the output fingerprint). */
   readonly verificationCode: string;
@@ -20,13 +20,13 @@ const fmtDate = (iso: string): string => {
 };
 
 /**
- * Shared print CSS: A4, consistent margins, no marketing chrome — dense operator-document styling.
+ * Shared print CSS: A4, consistent margins, no marketing chrome - dense operator-document styling.
  * This string is embedded verbatim in every document's <style> block regardless of mode, so no
- * comment in here may contain the literal word the watermark itself prints — it would leak into an
+ * comment in here may contain the literal word the watermark itself prints - it would leak into an
  * OFFICIAL document's HTML even though the watermark div is never rendered for OFFICIAL.
  *
  * `.watermark`'s color alpha (final polish §4) was lightened from 0.18 to keep table/bracket text
- * underneath easy to read, while staying clearly visible — see `EXPORT_MODE_LABEL` and
+ * underneath easy to read, while staying clearly visible - see `EXPORT_MODE_LABEL` and
  * `watermarkHtml()` for where it is (and is not) rendered.
  */
 export const PDF_BASE_CSS = `

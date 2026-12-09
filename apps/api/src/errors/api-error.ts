@@ -2,7 +2,7 @@ import { HttpException, HttpStatus } from '@nestjs/common';
 
 /**
  * The stable error taxonomy (Phase 4 spec §15). Every non-2xx response body is
- * `{ code, message }` — never a stack trace. `CommandErrorCode` values from
+ * `{ code, message }` - never a stack trace. `CommandErrorCode` values from
  * `@bagantkd/db` (command-repository.ts) are additionally accepted so a REJECTED
  * `CommandOutcome` maps through the same table without duplicating the list.
  */
@@ -27,7 +27,7 @@ export const API_ERROR_STATUS: Readonly<Record<string, HttpStatus>> = {
   HARD_CONSTRAINT_VIOLATED: HttpStatus.UNPROCESSABLE_ENTITY,
   REASON_REQUIRED: HttpStatus.UNPROCESSABLE_ENTITY,
   BRACKET_INVARIANT_VIOLATED: HttpStatus.UNPROCESSABLE_ENTITY,
-  // Phase 6 — exports.
+  // Phase 6 - exports.
   EXPORT_SOURCE_NOT_FOUND: HttpStatus.NOT_FOUND,
   EXPORT_NOT_FOUND: HttpStatus.NOT_FOUND,
   EXPORT_REVISION_NOT_ALLOWED: HttpStatus.CONFLICT,

@@ -33,7 +33,7 @@ interface PoolView {
 }
 
 for (const backend of testBackends()) {
-  describe(`command quality verdict (AUD-005) — ${backend.name}`, () => {
+  describe(`command quality verdict (AUD-005) - ${backend.name}`, () => {
     let db: TestDb;
     beforeAll(async () => {
       db = await backend.open();

@@ -4,7 +4,7 @@ import type { IntakeResult } from './pipeline.js';
 import type { NormalizedFields } from './types.js';
 
 /**
- * Data Transformation Report (instruction 2). Aggregates only — no names, NIK or birth dates —
+ * Data Transformation Report (instruction 2). Aggregates only - no names, NIK or birth dates -
  * so it can be committed and shared. Keys of `issueCounts`, `issueSeverityCounts` and
  * `fieldOutcomes` use the same vocabulary as the Python baseline to allow a direct differential.
  */
@@ -28,7 +28,7 @@ export interface TransformationReport {
   readonly issueSeverityCounts: Readonly<Record<string, number>>;
   readonly openIssuesBySeverity: Readonly<Record<string, number>>;
   readonly fieldOutcomes: Readonly<Record<string, number>>;
-  /** Distinct value-level normalizations of non-personal fields, e.g. "=+65" → "+65". */
+  /** Distinct value-level normalizations of non-personal fields, e.g. "=+65" -> "+65". */
   readonly classNormalizations: Readonly<Record<string, string>>;
   readonly ruleProvenanceUsage: Readonly<Record<string, number>>;
   readonly suggestions: Readonly<Record<string, number>>;

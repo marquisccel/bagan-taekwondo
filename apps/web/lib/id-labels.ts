@@ -53,7 +53,7 @@ export const revisionLifecycleLabel = lookup({
   SUPERSEDED: 'Digantikan Revisi Baru',
 });
 
-/** GREEN/YELLOW/RED, the server's own quality verdict (never computed client-side) — one label
+/** GREEN/YELLOW/RED, the server's own quality verdict (never computed client-side) - one label
  * source for every place a verdict is shown (StatusBadge, pool status, command feedback). */
 export const qualityLabel = lookup({
   GREEN: 'Aman',
@@ -61,7 +61,7 @@ export const qualityLabel = lookup({
   RED: 'Tidak Dapat Diterapkan',
 });
 
-/** Static (never animated) icon per quality level — color is never the only signal. */
+/** Static (never animated) icon per quality level - color is never the only signal. */
 export const qualityIcon: Readonly<Record<string, string>> = { GREEN: '✓', YELLOW: '!', RED: '×' };
 
 export const roleLabel = lookup({
@@ -191,7 +191,7 @@ export const ruleFindingLabel = lookup({
 
 /**
  * `categoryKey` is `${templateCode}|${DIM}=${value}|...` with dimension order coming from the rule
- * set's own template (see deriveCategory() in packages/intake/src/categories.ts) — parsed generically
+ * set's own template (see deriveCategory() in packages/intake/src/categories.ts) - parsed generically
  * here, never by assuming a fixed dimension order.
  */
 export function categoryKeyDims(categoryKey: string): ReadonlyMap<string, string> {
@@ -215,7 +215,7 @@ export const ageDivisionLabel = lookup({
 
 /**
  * The canonical rule set only ever defines a weight class as "-NN" (upper-bound-only) or "+NN"
- * (lower-bound-only) — see packages/rules/src/schema.ts and the identical
+ * (lower-bound-only) - see packages/rules/src/schema.ts and the identical
  * `weightClassDisplayLabel` in packages/export/src/presentation.ts (duplicated here, not imported,
  * since that package pulls in server-only PDF dependencies unsuitable for the browser bundle).
  * `-41` always means "at most 41kg", shown "Under 41 kg"; `+78` means "over 78kg", "Over 78 kg".
@@ -227,7 +227,7 @@ export function weightClassDisplayLabel(code: string): string {
 }
 
 /** A human-readable "Kyorugi Semi Prestasi · Putri · Junior · Under 68 kg" from a raw category_key
- * — the key itself is an internal identifier and must never be shown to the team as-is. */
+ * - the key itself is an internal identifier and must never be shown to the team as-is. */
 export function formatCategoryLabel(summary: {
   readonly category_key: string;
   readonly stream: string;
@@ -260,5 +260,5 @@ export function formatDateRange(start: string, end: string): string {
       year: 'numeric',
       timeZone: 'UTC',
     });
-  return start === end ? fmt(start) : `${fmt(start)} – ${fmt(end)}`;
+  return start === end ? fmt(start) : `${fmt(start)} - ${fmt(end)}`;
 }

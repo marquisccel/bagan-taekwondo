@@ -1,18 +1,18 @@
 import { chromium } from 'playwright';
 
 /**
- * Print-optimized HTML rendered by headless Chromium (the pre-existing decision — see
+ * Print-optimized HTML rendered by headless Chromium (the pre-existing decision - see
  * docs/PHASE0_PROPOSAL.md: "PDF: print-optimized HTML/SVG rendered by headless Chromium
  * (Playwright) in the worker"). One browser instance per render call keeps this function simple
  * and safe to call from short-lived worker jobs; a caller doing many renders in a batch may choose
- * to hoist browser launch itself in a future phase — not needed at Phase 6's volume.
+ * to hoist browser launch itself in a future phase - not needed at Phase 6's volume.
  */
 export async function renderHtmlToPdf(
   html: string,
   options: {
     readonly headerTemplate?: string;
     readonly footerTemplate?: string;
-    /** Landscape A4 — used only by documents that need it (the compact semi-prestasi sheet's 2-column pool grid). */
+    /** Landscape A4 - used only by documents that need it (the compact semi-prestasi sheet's 2-column pool grid). */
     readonly landscape?: boolean;
   } = {},
 ): Promise<Uint8Array> {

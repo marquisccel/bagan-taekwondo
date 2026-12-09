@@ -1,6 +1,6 @@
-# PRD — Sistem Pembuatan Bagan Pertandingan Taekwondo
+# PRD - Sistem Pembuatan Bagan Pertandingan Taekwondo
 
-**Nama produk (kerja):** BaganTKD — Tournament Draw & Bracket Engine
+**Nama produk (kerja):** BaganTKD - Tournament Draw & Bracket Engine
 **Versi dokumen:** 1.0 (Draft matang untuk review)
 **Tanggal:** 9 September 2026
 **Penulis:** Ega Yurcel Satriaji
@@ -41,18 +41,18 @@ Berdasarkan artefak turnamen Piala Gubernur Jawa Timur Antar Pelajar 2026:
 
 ### 2.2 Mengapa semi prestasi mahal secara manual
 
-Semi prestasi tidak cukup dibagi berdasarkan kelas berat saja. Satu kelas resmi masih harus dipecah lagi menjadi beberapa bagan berdasarkan kesetaraan sabuk, tinggi badan, dan berat badan — inilah pekerjaan yang dilakukan tangan.
+Semi prestasi tidak cukup dibagi berdasarkan kelas berat saja. Satu kelas resmi masih harus dipecah lagi menjadi beberapa bagan berdasarkan kesetaraan sabuk, tinggi badan, dan berat badan - inilah pekerjaan yang dilakukan tangan.
 
 Bukti dari data aktual (1.863 atlet Kyorugi Semi Prestasi):
 
 - Terbentuk **105 grup kelas** (gender × divisi umur × kelas berat).
 - Ukuran grup: minimum 1, median 15, **maksimum 86**.
-- Grup terbesar — `Laki-laki / PRA CADET C / -30` dengan 86 atlet — memiliki:
-  - rentang tinggi badan **120–154 cm** (span 34 cm, jauh melewati toleransi 5 cm),
+- Grup terbesar - `Laki-laki / PRA CADET C / -30` dengan 86 atlet - memiliki:
+  - rentang tinggi badan **120-154 cm** (span 34 cm, jauh melewati toleransi 5 cm),
   - **7 tingkat sabuk berbeda** (GEUP 9 s.d. GEUP 3).
 - Untuk Poomsae Semi Prestasi: 12 grup, terbesar **135 atlet** dalam satu grup.
 
-Artinya operator manual harus, untuk setiap grup, melakukan sortir multi-kriteria, memotong grup jadi pool-pool yang setara, memastikan tidak ada bagan berisi satu kontingen saja, lalu menyusun bracket berikut bye — dan mengulanginya untuk ratusan grup.
+Artinya operator manual harus, untuk setiap grup, melakukan sortir multi-kriteria, memotong grup jadi pool-pool yang setara, memastikan tidak ada bagan berisi satu kontingen saja, lalu menyusun bracket berikut bye - dan mengulanginya untuk ratusan grup.
 
 ### 2.3 Kendala struktural yang harus diakui sistem
 
@@ -122,16 +122,16 @@ Konsekuensi desain: aturan _"diusahakan setiap bagan ada kontingen lain"_ **tida
 | **Match**        | Satu partai; punya nomor unik per arena (mis. `A17`), ronde, dua slot sumber.                                                                       |
 | **Draw Run**     | Satu eksekusi algoritma; menyimpan input snapshot, parameter, seed acak, dan hasil. Immutable.                                                      |
 | **Toleransi**    | Batas selisih TB/BB yang masih dianggap setara dalam satu Pool.                                                                                     |
-| **Belt Band**    | Pengelompokan tingkat sabuk yang dianggap setara (mis. GEUP 10–8 = Pemula).                                                                         |
+| **Belt Band**    | Pengelompokan tingkat sabuk yang dianggap setara (mis. GEUP 10-8 = Pemula).                                                                         |
 
 ### 5.1 Diagram relasi (ringkas)
 
 ```
-Tournament 1─n Category 1─n Pool 1─1 Bracket 1─n Match
-Tournament 1─n Contingent 1─n Athlete 1─n Entry n─1 Category
-DrawRun 1─n Pool          DrawRun n─1 Tournament
-Pool 1─n Slot n─0..1 Entry
-Arena 1─n Session 1─n Match
+Tournament 1-n Category 1-n Pool 1-1 Bracket 1-n Match
+Tournament 1-n Contingent 1-n Athlete 1-n Entry n-1 Category
+DrawRun 1-n Pool          DrawRun n-1 Tournament
+Pool 1-n Slot n-0..1 Entry
+Arena 1-n Session 1-n Match
 ```
 
 ---
@@ -152,7 +152,7 @@ Arena 1─n Session 1─n Match
 ### 6.2 In-scope v2
 
 - Penjadwalan arena otomatis (mat allocation, estimasi durasi, waktu istirahat atlet).
-- Live result entry → progresi pemenang otomatis di bracket.
+- Live result entry -> progresi pemenang otomatis di bracket.
 - Halaman publik & tampilan layar venue.
 - Workflow komplain formal (pengajuan, review, keputusan, re-draw parsial).
 
@@ -166,7 +166,7 @@ Registrasi, pembayaran, sertifikat, integrasi scoring board vendor, aplikasi mob
 
 Bagian ini adalah spesifikasi normatif. Semua nilai adalah **default yang dapat dikonfigurasi** per turnamen, kecuali dinyatakan tetap.
 
-### BR-1 — Kriteria pembagian (hard partition)
+### BR-1 - Kriteria pembagian (hard partition)
 
 Dua atlet **tidak boleh** berada dalam Pool yang sama jika berbeda pada salah satu dari:
 
@@ -175,14 +175,14 @@ Dua atlet **tidak boleh** berada dalam Pool yang sama jika berbeda pada salah sa
 | Kyorugi (prestasi & semi) | event, gender, divisi umur, kelas berat                                                      |
 | Poomsae (prestasi & semi) | event, gender, divisi umur, tipe penampilan (INDIVIDUAL/PAIR/TEAM), kategori gerakan poomsae |
 
-### BR-2 — Kriteria pemisah lanjutan untuk **semi prestasi** (soft/tolerable)
+### BR-2 - Kriteria pemisah lanjutan untuk **semi prestasi** (soft/tolerable)
 
 Dalam satu Category semi prestasi, Pool dibentuk lebih lanjut mempertimbangkan, berurut prioritas:
 
-1. **Belt band** (default: hard — tidak boleh lintas band; dapat dilonggarkan bila pool terlalu kecil).
-2. **Berat badan** — selisih maksimum dalam satu Pool ≤ `tol_bb` (default **5 kg**).
-3. **Tinggi badan** — selisih maksimum dalam satu Pool ≤ `tol_tb` (default **5 cm**).
-4. **Kontingen** — hindari Pool yang seluruh anggotanya satu kontingen.
+1. **Belt band** (default: hard - tidak boleh lintas band; dapat dilonggarkan bila pool terlalu kecil).
+2. **Berat badan** - selisih maksimum dalam satu Pool ≤ `tol_bb` (default **5 kg**).
+3. **Tinggi badan** - selisih maksimum dalam satu Pool ≤ `tol_tb` (default **5 cm**).
+4. **Kontingen** - hindari Pool yang seluruh anggotanya satu kontingen.
 
 `tol_tb` dan `tol_bb` dapat berbeda per divisi umur dan per kelas. Contoh konfigurasi wajar:
 
@@ -195,18 +195,18 @@ Dalam satu Category semi prestasi, Pool dibentuk lebih lanjut mempertimbangkan, 
 
 Sistem harus mendukung **dua tingkat toleransi**: `tol` (ideal) dan `tol_max` (batas darurat saat pool tidak feasible). Pelanggaran di antara keduanya diberi tanda peringatan; di atas `tol_max` ditolak dan dieskalasi ke operator.
 
-### BR-3 — Belt band default
+### BR-3 - Belt band default
 
 | Band   | Sabuk (dari data aktual)                                          |
 | ------ | ----------------------------------------------------------------- |
 | Pemula | GEUP 10, GEUP 9 (Kuning), GEUP 8 (Kuning strip hijau)             |
 | Madya  | GEUP 7 (Hijau), GEUP 6 (Hijau strip biru), GEUP 5 (Biru)          |
 | Lanjut | GEUP 4 (Biru strip merah), GEUP 3 (Merah), GEUP 2 (Merah strip 1) |
-| Mahir  | GEUP 1 (Merah strip 2), HITAM DAN 1–3                             |
+| Mahir  | GEUP 1 (Merah strip 2), HITAM DAN 1-3                             |
 
 Band dapat diubah, digabung, atau dipecah per turnamen.
 
-### BR-4 — Ukuran Pool
+### BR-4 - Ukuran Pool
 
 | Parameter        | Default                  | Keterangan                                                |
 | ---------------- | ------------------------ | --------------------------------------------------------- |
@@ -215,55 +215,55 @@ Band dapat diubah, digabung, atau dipecah per turnamen.
 | `pool_max`       | 16                       | Di atas ini, Pool dipecah                                 |
 | Prioritas ukuran | 8 > 4 > 6 > 16 > lainnya | Bracket penuh (power of 2) lebih disukai karena tanpa bye |
 
-### BR-5 — Struktur bracket berdasarkan jumlah atlet **n**
+### BR-5 - Struktur bracket berdasarkan jumlah atlet **n**
 
 Aturan formal (menggeneralisasi contoh yang diberikan pemangku kepentingan):
 
 1. Ukuran bracket `S = 2^ceil(log2(n))`, minimum `S = 2`.
 2. Jumlah BYE `= S − n`.
 3. Distribusi BYE mengikuti **pembelahan berimbang rekursif**: bracket dibelah dua, atlet dibagi `ceil(n/2)` pada paruh atas dan `floor(n/2)` pada paruh bawah; aturan diterapkan rekursif hingga tersisa slot tunggal.
-4. `n = 1` → Pool **Dummy**: atlet menang tanpa lawan (walkover), tetap dicetak di bagan dengan slot lawan bertanda DUMMY, dan dilaporkan ke Technical Delegate untuk keputusan (naik kelas, digabung, atau juara langsung).
+4. `n = 1` -> Pool **Dummy**: atlet menang tanpa lawan (walkover), tetap dicetak di bagan dengan slot lawan bertanda DUMMY, dan dilaporkan ke Technical Delegate untuk keputusan (naik kelas, digabung, atau juara langsung).
 
 Verifikasi terhadap contoh yang diminta:
 
-| n   | S   | BYE | Pembelahan          | Hasil sesuai permintaan                  |
-| --- | --- | --- | ------------------- | ---------------------------------------- |
-| 1   | 2   | 1   | 1 + 0               | Dummy, langsung juara ✔                  |
-| 2   | 2   | 0   | 1 + 1               | 1 partai final ✔                         |
-| 3   | 4   | 1   | 2 + 1               | 1 semifinal, 1 orang menunggu di final ✔ |
-| 4   | 4   | 0   | 2 + 2               | 2 semifinal + 1 final ✔                  |
-| 5   | 8   | 3   | 3 + 2               | paruh 3 dan paruh 2 ✔                    |
-| 6   | 8   | 2   | 3 + 3               | paruh 3 dan paruh 3 ✔                    |
-| 7   | 8   | 1   | 4 + 3               | paruh 4 dan paruh 3 ✔                    |
-| 8   | 8   | 0   | 4 + 4               | paruh 4 dan paruh 4 ✔                    |
-| 12  | 16  | 4   | 6 + 6 → (3+3)+(3+3) | konsisten                                |
-| 22  | 32  | 10  | 11 + 11             | konsisten                                |
+| n   | S   | BYE | Pembelahan           | Hasil sesuai permintaan                    |
+| --- | --- | --- | -------------------- | ------------------------------------------ |
+| 1   | 2   | 1   | 1 + 0                | Dummy, langsung juara [x]                  |
+| 2   | 2   | 0   | 1 + 1                | 1 partai final [x]                         |
+| 3   | 4   | 1   | 2 + 1                | 1 semifinal, 1 orang menunggu di final [x] |
+| 4   | 4   | 0   | 2 + 2                | 2 semifinal + 1 final [x]                  |
+| 5   | 8   | 3   | 3 + 2                | paruh 3 dan paruh 2 [x]                    |
+| 6   | 8   | 2   | 3 + 3                | paruh 3 dan paruh 3 [x]                    |
+| 7   | 8   | 1   | 4 + 3                | paruh 4 dan paruh 3 [x]                    |
+| 8   | 8   | 0   | 4 + 4                | paruh 4 dan paruh 4 [x]                    |
+| 12  | 16  | 4   | 6 + 6 -> (3+3)+(3+3) | konsisten                                  |
+| 22  | 32  | 10  | 11 + 11              | konsisten                                  |
 
-### BR-6 — Contingent separation
+### BR-6 - Contingent separation
 
 - **Hard:** dua atlet dari kontingen yang sama tidak boleh bertemu di ronde pertama, **jika** jumlah kontingen berbeda dalam Pool memungkinkan.
 - **Soft:** maksimalkan ronde pertemuan pertama antar-atlet sekontingen. Penalti pasangan sekontingen yang bertemu di ronde `r` dari total `R` ronde: `P = 2^(R − r)` (bertemu makin awal makin mahal).
 - **Soft:** setiap Pool diusahakan memuat ≥2 kontingen. Bila tidak mungkin (kontingen dominan), Pool ditandai `SINGLE_CONTINGENT` dan operator diberi opsi menukar atlet dengan Pool tetangga yang masih dalam toleransi.
 - Kontingen dengan jumlah atlet besar disebar ke kuadran bracket berbeda terlebih dahulu (largest-first distribution).
 
-### BR-7 — Medali
+### BR-7 - Medali
 
 Default: 1 emas, 1 perak, **2 perunggu** (kedua yang kalah di semifinal), sesuai praktik pada artefak turnamen. Dapat dikonfigurasi menjadi 1 perunggu dengan partai perebutan juara 3.
 
-### BR-8 — Perhitungan umur & kelas
+### BR-8 - Perhitungan umur & kelas
 
 - Divisi umur ditentukan dari `tanggallahir` terhadap **tanggal cut-off** turnamen (konfigurasi; default 31 Desember tahun penyelenggaraan).
 - Kelas berat mengikuti tabel kelas per divisi umur; format `-NN` (di bawah) dan `+NN` (di atas). Parser wajib menerima varian penulisan `=+65`, `+65`, `65+`.
 - Bila `beratbadan` aktual keluar dari kelas terdaftar melebihi ambang, entry ditandai `WEIGHT_MISMATCH` dan tidak di-draw sebelum diselesaikan operator.
 
-### BR-9 — Penomoran partai
+### BR-9 - Penomoran partai
 
 - Nomor partai unik per arena per hari, format `<KodeArena><NomorUrut>` (mis. `A01`, `V12`).
 - Urutan penomoran mengikuti urutan pelaksanaan: seluruh ronde 1 lintas pool pada arena tersebut, lalu ronde 2, dan seterusnya (mengikuti pola pada artefak turnamen).
 
-### BR-10 — Status entry
+### BR-10 - Status entry
 
-`REGISTERED` → `VERIFIED` (lolos timbang) → `DRAWN` → `WITHDRAWN` / `DQ` / `NO_SHOW`. Hanya entry `VERIFIED` yang masuk draw, kecuali mode "draw sementara" diaktifkan.
+`REGISTERED` -> `VERIFIED` (lolos timbang) -> `DRAWN` -> `WITHDRAWN` / `DQ` / `NO_SHOW`. Hanya entry `VERIFIED` yang masuk draw, kecuali mode "draw sementara" diaktifkan.
 
 ---
 
@@ -271,19 +271,19 @@ Default: 1 emas, 1 perak, **2 perunggu** (kedua yang kalah di semifinal), sesuai
 
 Notasi prioritas: **M** = Must (v1), **S** = Should (v1 bila memungkinkan), **C** = Could (v2).
 
-### FR-1 Import & Validasi Data — M
+### FR-1 Import & Validasi Data - M
 
 | ID     | Requirement                                                                                                                                      |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | FR-1.1 | Import CSV/XLSX dengan wizard pemetaan kolom; simpan preset pemetaan per sumber data.                                                            |
 | FR-1.2 | Validasi wajib: NIK, nama, gender, tanggal lahir, TB, BB, sabuk, klasifikasi, divisi, class, kontingen.                                          |
-| FR-1.3 | Normalisasi otomatis: gender (`Laki-laki`/`L`/`M` → `M`), sabuk (`GEUP 5 - BIRU` → `GEUP_5`), kelas (`=+65` → `+65`), desimal TB/BB.             |
+| FR-1.3 | Normalisasi otomatis: gender (`Laki-laki`/`L`/`M` -> `M`), sabuk (`GEUP 5 - BIRU` -> `GEUP_5`), kelas (`=+65` -> `+65`), desimal TB/BB.          |
 | FR-1.4 | Deteksi duplikat berdasarkan NIK, dan berdasarkan (nama + tanggal lahir) sebagai kandidat lemah.                                                 |
 | FR-1.5 | Laporan kualitas data: baris ditolak, nilai di luar rentang wajar (mis. TB < 90 cm atau > 220 cm), umur tidak cocok divisi, kelas tidak dikenal. |
 | FR-1.6 | Import bersifat transaksional: gagal sebagian tidak merusak data existing; tersedia dry-run.                                                     |
 | FR-1.7 | Import ulang (re-import) melakukan upsert berdasarkan NIK dan menandai perubahan TB/BB/kelas yang berdampak pada draw yang sudah dibuat.         |
 
-### FR-2 Konfigurasi Turnamen — M
+### FR-2 Konfigurasi Turnamen - M
 
 | ID     | Requirement                                                                                                 |
 | ------ | ----------------------------------------------------------------------------------------------------------- |
@@ -296,7 +296,7 @@ Notasi prioritas: **M** = Must (v1), **S** = Should (v1 bila memungkinkan), **C*
 | FR-2.7 | Editor parameter pool: `pool_min`, `pool_target`, `pool_max`, bobot penalti algoritma.                      |
 | FR-2.8 | Template turnamen: simpan seluruh konfigurasi untuk dipakai ulang di event berikutnya.                      |
 
-### FR-3 Klasifikasi Peserta — M
+### FR-3 Klasifikasi Peserta - M
 
 | ID     | Requirement                                                                                                         |
 | ------ | ------------------------------------------------------------------------------------------------------------------- |
@@ -305,7 +305,7 @@ Notasi prioritas: **M** = Must (v1), **S** = Should (v1 bila memungkinkan), **C*
 | FR-3.3 | Modul timbang ulang (weigh-in): input BB & TB aktual di venue, dengan jejak siapa dan kapan.                        |
 | FR-3.4 | Perubahan hasil timbang otomatis menandai Category & Pool terdampak sebagai `STALE` dan menawarkan re-draw parsial. |
 
-### FR-4 Pembentukan Pool (Semi Prestasi) — M
+### FR-4 Pembentukan Pool (Semi Prestasi) - M
 
 | ID     | Requirement                                                                                                                                                                              |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -316,7 +316,7 @@ Notasi prioritas: **M** = Must (v1), **S** = Should (v1 bila memungkinkan), **C*
 | FR-4.5 | Operator dapat mengunci Pool tertentu (`PINNED`) sehingga tidak berubah pada re-draw berikutnya.                                                                                         |
 | FR-4.6 | Mode "what-if": jalankan draw dengan parameter berbeda dan bandingkan metrik kualitas berdampingan sebelum memilih.                                                                      |
 
-### FR-5 Generate Bracket & Seeding — M
+### FR-5 Generate Bracket & Seeding - M
 
 | ID     | Requirement                                                                                                                                                             |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -328,14 +328,14 @@ Notasi prioritas: **M** = Must (v1), **S** = Should (v1 bila memungkinkan), **C*
 | FR-5.6 | Alokasikan nomor partai per arena sesuai BR-9.                                                                                                                          |
 | FR-5.7 | Dukung generate ulang selektif: satu Category, satu Pool, atau seluruh turnamen.                                                                                        |
 
-### FR-6 Editor Bagan (Drag & Drop) — M
+### FR-6 Editor Bagan (Drag & Drop) - M
 
 | ID      | Requirement                                                                                                                                                                      |
 | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-6.1  | Tampilan bracket interaktif; atlet dapat di-drag antar slot dalam satu Pool.                                                                                                     |
 | FR-6.2  | Atlet dapat di-drag antar Pool dalam satu Category.                                                                                                                              |
 | FR-6.3  | Atlet dapat dipindah antar Category (mis. naik kelas berat) dengan konfirmasi eksplisit.                                                                                         |
-| FR-6.4  | Validasi real-time saat drag: highlight hijau (aman), kuning (melanggar soft constraint — tampilkan alasan), merah (melanggar hard constraint — drop ditolak dengan penjelasan). |
+| FR-6.4  | Validasi real-time saat drag: highlight hijau (aman), kuning (melanggar soft constraint - tampilkan alasan), merah (melanggar hard constraint - drop ditolak dengan penjelasan). |
 | FR-6.5  | Tukar posisi (swap) dua atlet dengan satu aksi.                                                                                                                                  |
 | FR-6.6  | Undo/redo minimal 50 langkah; riwayat bertahan selama sesi.                                                                                                                      |
 | FR-6.7  | Setiap perubahan tercatat di audit log: siapa, kapan, dari mana ke mana, alasan (wajib bila melanggar soft constraint).                                                          |
@@ -343,17 +343,17 @@ Notasi prioritas: **M** = Must (v1), **S** = Should (v1 bila memungkinkan), **C*
 | FR-6.9  | Bagan dapat dikunci (`LOCKED`) oleh Technical Delegate; setelah terkunci hanya dapat diubah dengan membuat **revisi** baru bernomor.                                             |
 | FR-6.10 | Performa: drag-drop responsif (< 100 ms feedback) pada Category dengan hingga 200 atlet dan 25 Pool.                                                                             |
 
-### FR-7 Manajemen Perubahan & Komplain — S
+### FR-7 Manajemen Perubahan & Komplain - S
 
 | ID     | Requirement                                                                                                                                                                            |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-7.1 | Catat komplain terkait bagan: pengaju, Pool/atlet terkait, alasan, lampiran.                                                                                                           |
-| FR-7.2 | Status komplain: `OPEN` → `UNDER_REVIEW` → `ACCEPTED`/`REJECTED`, dengan keputusan tertulis.                                                                                           |
+| FR-7.2 | Status komplain: `OPEN` -> `UNDER_REVIEW` -> `ACCEPTED`/`REJECTED`, dengan keputusan tertulis.                                                                                         |
 | FR-7.3 | Komplain yang diterima dapat langsung memicu aksi editor (pindah atlet / re-draw Pool) yang tertaut ke nomor komplain.                                                                 |
 | FR-7.4 | Penanganan WO/DQ/withdraw: atlet ditandai, lawan otomatis lolos, bracket tidak dibangun ulang total.                                                                                   |
 | FR-7.5 | Pendaftaran terlambat: sisipkan atlet ke Pool yang masih memenuhi toleransi, atau bentuk Pool baru; hindari mengubah nomor partai yang sudah dicetak (gunakan sub-nomor, mis. `A17A`). |
 
-### FR-8 Penjadwalan Arena — C (v2, dasar di v1)
+### FR-8 Penjadwalan Arena - C (v2, dasar di v1)
 
 | ID     | Requirement                                                                                                                                                              |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -361,7 +361,7 @@ Notasi prioritas: **M** = Must (v1), **S** = Should (v1 bila memungkinkan), **C*
 | FR-8.2 | Estimasi durasi partai per divisi (parameter menit/partai + jeda) dan estimasi waktu selesai arena.                                                                      |
 | FR-8.3 | (v2) Penjadwalan otomatis dengan constraint: satu atlet tidak dijadwalkan di dua arena bersamaan; jeda minimum antar partai untuk atlet yang sama; beban arena seimbang. |
 
-### FR-9 Ekspor & Publikasi — M
+### FR-9 Ekspor & Publikasi - M
 
 | ID     | Requirement                                                                                                                                                                |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -373,7 +373,7 @@ Notasi prioritas: **M** = Must (v1), **S** = Should (v1 bila memungkinkan), **C*
 | FR-9.6 | Semua ekspor mencantumkan **nomor revisi bagan dan timestamp** untuk mencegah beredarnya versi usang.                                                                      |
 | FR-9.7 | (v2) Halaman publik read-only per turnamen dan per kontingen, ramah mobile.                                                                                                |
 
-### FR-10 Akses, Audit, Keamanan — M
+### FR-10 Akses, Audit, Keamanan - M
 
 | ID      | Requirement                                                                                                                               |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -390,16 +390,16 @@ Bagian ini adalah inti teknis produk. Algoritma dirancang **deterministik, dapat
 
 ### 9.1 Prinsip desain
 
-1. **Deterministik.** Semua keacakan berasal dari satu PRNG berbenih; benih disimpan pada Draw Run. Input + parameter + benih yang sama ⇒ output identik.
+1. **Deterministik.** Semua keacakan berasal dari satu PRNG berbenih; benih disimpan pada Draw Run. Input + parameter + benih yang sama => output identik.
 2. **Bertingkat (hierarchical).** Masalah dipecah menjadi tahap-tahap yang masing-masing dapat diselesaikan optimal atau mendekati optimal, alih-alih satu masalah optimasi raksasa yang tidak dapat dijelaskan ke pemangku kepentingan.
 3. **Dapat dijelaskan.** Setiap keputusan menyimpan alasan yang bisa dibaca manusia ("dipotong di berat 32,0 kg karena selisih ke atlet berikutnya 3,5 kg dan toleransi 5 kg akan terlampaui bila digabung").
 4. **Fail-loud.** Constraint yang tidak dapat dipenuhi tidak disembunyikan; dilaporkan sebagai temuan dengan opsi perbaikan.
 
-### 9.2 Tahap 0 — Normalisasi
+### 9.2 Tahap 0 - Normalisasi
 
-Untuk setiap entry: hitung `age_division` dari tanggal lahir & cut-off; petakan sabuk → `belt_rank` (integer, GEUP 10 = 1 … DAN 3 = 13) dan `belt_band`; normalisasi kelas; validasi TB/BB. Entry tidak valid dikeluarkan dari draw dan masuk laporan.
+Untuk setiap entry: hitung `age_division` dari tanggal lahir & cut-off; petakan sabuk -> `belt_rank` (integer, GEUP 10 = 1 … DAN 3 = 13) dan `belt_band`; normalisasi kelas; validasi TB/BB. Entry tidak valid dikeluarkan dari draw dan masuk laporan.
 
-### 9.3 Tahap 1 — Partisi keras (hard partition)
+### 9.3 Tahap 1 - Partisi keras (hard partition)
 
 Kelompokkan entry berdasarkan kunci:
 
@@ -411,25 +411,25 @@ Setiap kelompok = satu **Category**. Untuk divisi **prestasi**, Category langsun
 
 Kompleksitas: O(N).
 
-### 9.4 Tahap 2 — Pembentukan Pool untuk semi prestasi
+### 9.4 Tahap 2 - Pembentukan Pool untuk semi prestasi
 
 Diberikan Category `C` berisi `m` atlet. Tujuan: partisi `C` menjadi Pool-Pool yang meminimalkan biaya total.
 
 #### 9.4.1 Formulasi
 
-Partisi ideal dengan constraint diameter (setiap cluster punya rentang TB ≤ `tol_tb` dan BB ≤ `tol_bb`) adalah masalah **constrained clustering** yang NP-hard secara umum. Karena atribut yang mengikat bersifat **ordinal satu dimensi pada tiap sumbu** (berat, tinggi), sistem menggunakan pendekatan **segmentasi kontigu bertingkat dengan pemrograman dinamis (DP)** — optimal terhadap urutan yang diberikan, deterministik, dan berjalan dalam O(m²).
+Partisi ideal dengan constraint diameter (setiap cluster punya rentang TB ≤ `tol_tb` dan BB ≤ `tol_bb`) adalah masalah **constrained clustering** yang NP-hard secara umum. Karena atribut yang mengikat bersifat **ordinal satu dimensi pada tiap sumbu** (berat, tinggi), sistem menggunakan pendekatan **segmentasi kontigu bertingkat dengan pemrograman dinamis (DP)** - optimal terhadap urutan yang diberikan, deterministik, dan berjalan dalam O(m²).
 
 #### 9.4.2 Prosedur
 
 ```
 POOLS(C):
-  1. Bagi C berdasarkan belt_band  → sub-grup B1..Bk        (hard by default)
+  1. Bagi C berdasarkan belt_band  -> sub-grup B1..Bk        (hard by default)
   2. Untuk setiap Bi:
        a. Urutkan berdasarkan berat badan (tie-break: tinggi, lalu id stabil)
-       b. Segmentasi-DP pada sumbu BERAT           → segmen W1..Wp
+       b. Segmentasi-DP pada sumbu BERAT           -> segmen W1..Wp
        c. Untuk setiap Wj:
             - Urutkan berdasarkan tinggi badan
-            - Segmentasi-DP pada sumbu TINGGI      → pool kandidat
+            - Segmentasi-DP pada sumbu TINGGI      -> pool kandidat
   3. Perbaikan (repair):
        a. Gabungkan pool berukuran < pool_min dengan tetangga terdekat
           selama masih ≤ tol_max
@@ -448,7 +448,7 @@ cost(s) = W_range   * f_range(s)
         + W_conting * f_contingent(s)
 
 f_range(s)      = max(0, range_bb(s) − tol_bb)² + max(0, range_tb(s) − tol_tb)²
-                  (jika range > tol_max → cost = +INF, segmen tidak sah)
+                  (jika range > tol_max -> cost = +INF, segmen tidak sah)
 
 f_size(n)       = 0      jika n ∈ {4, 8}        (bracket penuh, tanpa bye)
                 = 0.5    jika n ∈ {5,6,7,9..16}
@@ -483,7 +483,7 @@ Setelah segmentasi, untuk setiap Pool `P` yang hanya berisi satu kontingen:
 3. Lakukan tukar terbaik; ulangi hingga tidak ada perbaikan atau batas iterasi tercapai.
 4. Bila tidak ada pertukaran yang sah, tandai Pool `SINGLE_CONTINGENT` dan cantumkan dalam laporan kualitas.
 
-### 9.5 Tahap 3 — Konstruksi bracket & penempatan BYE
+### 9.5 Tahap 3 - Konstruksi bracket & penempatan BYE
 
 ```
 BUILD_BRACKET(pool):
@@ -503,9 +503,9 @@ ASSIGN(offset, size, n):
 
 Prosedur ini menghasilkan tepat pola yang diminta pemangku kepentingan (lihat tabel verifikasi BR-5) dan menjamin BYE tersebar merata sehingga tidak ada paruh bracket yang jauh lebih ringan daripada paruh lainnya.
 
-### 9.6 Tahap 4 — Penempatan atlet (seeding) dengan contingent separation
+### 9.6 Tahap 4 - Penempatan atlet (seeding) dengan contingent separation
 
-Diberikan bracket dengan daftar posisi atlet, tentukan pemetaan atlet → posisi yang meminimalkan:
+Diberikan bracket dengan daftar posisi atlet, tentukan pemetaan atlet -> posisi yang meminimalkan:
 
 ```
 Penalty = Σ pasangan (a,b) sekontingen : 2^(R − ronde_pertemuan(a,b))
@@ -517,11 +517,11 @@ Prosedur:
 1. **Seed tetap.** Jika ada seed manual, tempatkan lebih dulu pada posisi standar; posisi ini dikunci.
 2. **Distribusi largest-first.** Urutkan kontingen berdasarkan jumlah atlet dalam Pool (menurun). Sebar anggotanya secara round-robin ke kuadran/paruh bracket berbeda. Ini menyelesaikan mayoritas kasus dan bersifat deterministik.
 3. **Perbaikan lokal.** Jalankan hill-climbing berbasis pertukaran dua posisi, dengan urutan kandidat ditentukan PRNG berbenih, batas iterasi `50 × n`. Terima pertukaran hanya bila `Penalty` turun.
-4. **BYE.** BYE ditempatkan pada paruh yang paling padat satu kontingen — memberi keuntungan bye kepada atlet dari kontingen dominan justru mengurangi risiko bentrok internal dini. Untuk divisi prestasi bersistem seed, BYE diberikan kepada seed tertinggi (praktik standar).
+4. **BYE.** BYE ditempatkan pada paruh yang paling padat satu kontingen - memberi keuntungan bye kepada atlet dari kontingen dominan justru mengurangi risiko bentrok internal dini. Untuk divisi prestasi bersistem seed, BYE diberikan kepada seed tertinggi (praktik standar).
 
 Kompleksitas praktis: O(n²) per Pool dengan `n ≤ 16`; dapat diabaikan.
 
-### 9.7 Tahap 5 — Penomoran partai & laporan kualitas
+### 9.7 Tahap 5 - Penomoran partai & laporan kualitas
 
 - Nomor partai dialokasikan per arena mengikuti BR-9.
 - Sistem menghasilkan **Draw Quality Report**:
@@ -532,7 +532,7 @@ Kompleksitas praktis: O(n²) per Pool dengan `n ≤ 16`; dapat diabaikan.
 | % Pool dengan ≥ 2 kontingen               | ≥ 90% dari Pool yang secara teoritis feasible |
 | % pasangan sekontingen bertemu di ronde 1 | ≤ 3%                                          |
 | Jumlah Pool berukuran 1 (dummy)           | dilaporkan eksplisit, harus disetujui TD      |
-| Jumlah Pool melanggar `tol_max`           | 0 — bila > 0, draw tidak boleh dikunci        |
+| Jumlah Pool melanggar `tol_max`           | 0 - bila > 0, draw tidak boleh dikunci        |
 
 ### 9.8 Anggaran performa
 
@@ -558,15 +558,15 @@ Setiap Draw Run menyimpan: hash snapshot data peserta, versi konfigurasi, seluru
 ### 10.1 Alur utama Drawing Officer
 
 ```
-1. Buat/pilih turnamen  →  pilih template konfigurasi
-2. Import peserta       →  review laporan kualitas data  →  perbaiki
-3. Review klasifikasi   →  selesaikan konflik umur/kelas
-4. Atur parameter draw  →  (opsional) bandingkan skenario what-if
-5. Generate draw        →  review Draw Quality Report
-6. Perbaiki manual      →  drag & drop pada Pool bermasalah
-7. Ajukan approval      →  Technical Delegate mengunci
-8. Ekspor & distribusi  →  PDF per arena/hari
-9. Selama turnamen      →  tangani komplain/WO/DQ  →  revisi terkontrol
+1. Buat/pilih turnamen  ->  pilih template konfigurasi
+2. Import peserta       ->  review laporan kualitas data  ->  perbaiki
+3. Review klasifikasi   ->  selesaikan konflik umur/kelas
+4. Atur parameter draw  ->  (opsional) bandingkan skenario what-if
+5. Generate draw        ->  review Draw Quality Report
+6. Perbaiki manual      ->  drag & drop pada Pool bermasalah
+7. Ajukan approval      ->  Technical Delegate mengunci
+8. Ekspor & distribusi  ->  PDF per arena/hari
+9. Selama turnamen      ->  tangani komplain/WO/DQ  ->  revisi terkontrol
 ```
 
 ### 10.2 Layar kunci
@@ -676,14 +676,14 @@ Validasi drag & drop dijalankan **di server juga**, bukan hanya di klien, agar a
 
 ### 12.5 Strategi pengujian
 
-| Jenis          | Isi                                                                                                                    |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Unit           | Fungsi biaya, DP segmentasi, `ASSIGN` bye, penalti separation                                                          |
-| Property-based | Untuk sembarang n ∈ [1, 512]: bracket valid, jumlah slot = 2^k, jumlah bye = S − n, tiap paruh berimbang               |
-| Golden test    | Dataset 3.153 peserta (data aktual) → hasil draw disimpan sebagai baseline; perubahan hasil harus disengaja & ditinjau |
-| Determinisme   | Jalankan 100× dengan benih sama ⇒ hash output identik                                                                  |
-| Beban          | 5.000 & 10.000 entry sintetis, ukur waktu & memori                                                                     |
-| E2E            | Alur import → generate → drag → lock → ekspor                                                                          |
+| Jenis          | Isi                                                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Unit           | Fungsi biaya, DP segmentasi, `ASSIGN` bye, penalti separation                                                           |
+| Property-based | Untuk sembarang n ∈ [1, 512]: bracket valid, jumlah slot = 2^k, jumlah bye = S − n, tiap paruh berimbang                |
+| Golden test    | Dataset 3.153 peserta (data aktual) -> hasil draw disimpan sebagai baseline; perubahan hasil harus disengaja & ditinjau |
+| Determinisme   | Jalankan 100× dengan benih sama => hash output identik                                                                  |
+| Beban          | 5.000 & 10.000 entry sintetis, ukur waktu & memori                                                                      |
+| E2E            | Alur import -> generate -> drag -> lock -> ekspor                                                                       |
 
 ---
 
@@ -692,12 +692,12 @@ Validasi drag & drop dijalankan **di server juga**, bukan hanya di klien, agar a
 | KPI                                                         | Baseline (manual) | Target v1                                             |
 | ----------------------------------------------------------- | ----------------- | ----------------------------------------------------- |
 | Waktu membuat draw penuh (~3.000 peserta)                   | Beberapa hari     | < 1 jam                                               |
-| Waktu memperbaiki satu komplain                             | 5–15 menit        | < 1 menit                                             |
+| Waktu memperbaiki satu komplain                             | 5-15 menit        | < 1 menit                                             |
 | Pool melanggar toleransi TB/BB                              | Tidak terukur     | < 5%, dan 0 di atas `tol_max`                         |
 | Pool berisi satu kontingen (yang sebenarnya bisa dihindari) | Tidak terukur     | < 10%                                                 |
 | Pertemuan sekontingen di ronde 1                            | Tidak terukur     | < 3%                                                  |
-| Kesalahan cetak / versi usang beredar                       | Sering            | 0 — setiap ekspor bernomor revisi                     |
-| Adopsi                                                      | —                 | Dipakai penuh pada ≥ 3 turnamen dalam 6 bulan pertama |
+| Kesalahan cetak / versi usang beredar                       | Sering            | 0 - setiap ekspor bernomor revisi                     |
+| Adopsi                                                      | -                 | Dipakai penuh pada ≥ 3 turnamen dalam 6 bulan pertama |
 
 ---
 
@@ -705,12 +705,12 @@ Validasi drag & drop dijalankan **di server juga**, bukan hanya di klien, agar a
 
 | Tahap                       | Lingkup                                                                 | Durasi estimasi | Kriteria selesai                                         |
 | --------------------------- | ----------------------------------------------------------------------- | --------------- | -------------------------------------------------------- |
-| **M0 — Fondasi**            | Skema data, auth, CRUD turnamen, import CSV/XLSX + validasi             | 3 minggu        | Data aktual 3.153 baris terimport bersih                 |
-| **M1 — Mesin draw**         | Normalisasi, partisi, DP pooling, bracket, seeding, quality report, CLI | 4 minggu        | Golden test lolos; 5.000 entry < 30 s                    |
-| **M2 — Workspace & editor** | Render bracket, drag & drop, validasi real-time, undo/redo, audit       | 4 minggu        | Operator dapat memperbaiki draw tanpa spreadsheet        |
-| **M3 — Ekspor & lock**      | PDF bagan / match list / scoresheet, XLSX, revisi & lock                | 3 minggu        | Output setara PDF turnamen existing                      |
-| **M4 — Pilot**              | Uji paralel pada satu turnamen nyata (manual vs sistem)                 | 2 minggu        | Selisih kualitas draw dapat dijelaskan; panitia menerima |
-| **M5 — v2**                 | Penjadwalan arena, live result, halaman publik, workflow komplain       | 6 minggu        | —                                                        |
+| **M0 - Fondasi**            | Skema data, auth, CRUD turnamen, import CSV/XLSX + validasi             | 3 minggu        | Data aktual 3.153 baris terimport bersih                 |
+| **M1 - Mesin draw**         | Normalisasi, partisi, DP pooling, bracket, seeding, quality report, CLI | 4 minggu        | Golden test lolos; 5.000 entry < 30 s                    |
+| **M2 - Workspace & editor** | Render bracket, drag & drop, validasi real-time, undo/redo, audit       | 4 minggu        | Operator dapat memperbaiki draw tanpa spreadsheet        |
+| **M3 - Ekspor & lock**      | PDF bagan / match list / scoresheet, XLSX, revisi & lock                | 3 minggu        | Output setara PDF turnamen existing                      |
+| **M4 - Pilot**              | Uji paralel pada satu turnamen nyata (manual vs sistem)                 | 2 minggu        | Selisih kualitas draw dapat dijelaskan; panitia menerima |
+| **M5 - v2**                 | Penjadwalan arena, live result, halaman publik, workflow komplain       | 6 minggu        | -                                                        |
 
 **Total ke rilis produksi: ± 16 minggu.**
 
@@ -737,9 +737,9 @@ Strategi peluncuran: jalankan **paralel dengan proses manual** pada turnamen per
 
 | #   | Pertanyaan                                                                                                                       | Mengapa penting                                       |
 | --- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Q1  | Belt band resmi yang dipakai — apakah pembagian 4 band pada BR-3 sesuai praktik? Apakah lintas band pernah dibolehkan?           | Menentukan hard/soft constraint utama pooling         |
+| Q1  | Belt band resmi yang dipakai - apakah pembagian 4 band pada BR-3 sesuai praktik? Apakah lintas band pernah dibolehkan?           | Menentukan hard/soft constraint utama pooling         |
 | Q2  | Untuk **Poomsae Semi Prestasi**, apakah benar memakai bracket head-to-head, atau sistem skor/babak penyisihan berdasarkan nilai? | Mengubah total struktur output untuk 533 peserta      |
-| Q3  | Atribut "gerakan poomsae" — kriteria pembagian bagan atau hanya penentu jurus yang dimainkan?                                    | Menentukan apakah masuk kunci Category                |
+| Q3  | Atribut "gerakan poomsae" - kriteria pembagian bagan atau hanya penentu jurus yang dimainkan?                                    | Menentukan apakah masuk kunci Category                |
 | Q4  | Tanggal cut-off umur resmi (31 Desember tahun berjalan, atau tanggal event)?                                                     | Menggeser divisi umur sebagian peserta                |
 | Q5  | Apakah TB/BB diverifikasi ulang di venue, dan seberapa sering berubah dari data pendaftaran?                                     | Menentukan bobot fitur weigh-in dan frekuensi re-draw |
 | Q6  | Jumlah medali perunggu: 2 (default) atau 1 dengan partai perebutan juara 3?                                                      | Struktur bracket & jumlah partai                      |
@@ -750,7 +750,7 @@ Strategi peluncuran: jalankan **paralel dengan proses manual** pada turnamen per
 
 ---
 
-## 17. Lampiran A — Analisis Data Aktual
+## 17. Lampiran A - Analisis Data Aktual
 
 Sumber: `DATA_KOLEKTIF_FESTIVAL_PRESTASI - query_kolektif.csv`, 3.153 baris data (di luar header).
 
@@ -762,7 +762,7 @@ Sumber: `DATA_KOLEKTIF_FESTIVAL_PRESTASI - query_kolektif.csv`, 3.153 baris data
 | Kyorugi Prestasi      | 591    | 71         | 1 / 6 / 24                      |
 | Poomsae Semi Prestasi | 533    | 12         | 4 / 27 / 135                    |
 | Poomsae Prestasi      | 146    | 21         | 1 / 6 / 22                      |
-| Freestyle             | 21     | —          | Urutan penampilan, bukan bagan  |
+| Freestyle             | 21     | -          | Urutan penampilan, bukan bagan  |
 
 Gender: 1.792 putra, 1.362 putri. Divisi umur: Cadet 1.030, Junior 883, Pra Cadet C 710, Pra Cadet B 245, Senior 152, Pra Cadet 87, Pra Cadet A 47.
 
@@ -770,33 +770,33 @@ Gender: 1.792 putra, 1.362 putri. Divisi umur: Cadet 1.030, Junior 883, Pra Cade
 
 | Sabuk                       | Jumlah |
 | --------------------------- | ------ |
-| GEUP 9 – Kuning             | 794    |
-| GEUP 7 – Hijau              | 531    |
-| GEUP 8 – Kuning strip hijau | 445    |
-| GEUP 6 – Hijau strip biru   | 302    |
-| GEUP 5 – Biru               | 294    |
-| GEUP 3 – Merah              | 269    |
-| GEUP 4 – Biru strip merah   | 224    |
-| GEUP 1 – Merah strip 2      | 114    |
+| GEUP 9 - Kuning             | 794    |
+| GEUP 7 - Hijau              | 531    |
+| GEUP 8 - Kuning strip hijau | 445    |
+| GEUP 6 - Hijau strip biru   | 302    |
+| GEUP 5 - Biru               | 294    |
+| GEUP 3 - Merah              | 269    |
+| GEUP 4 - Biru strip merah   | 224    |
+| GEUP 1 - Merah strip 2      | 114    |
 | HITAM DAN 1                 | 90     |
-| GEUP 2 – Merah strip 1      | 83     |
+| GEUP 2 - Merah strip 1      | 83     |
 | HITAM DAN 2                 | 5      |
 | HITAM DAN 3                 | 3      |
 
 ### A.3 Temuan yang berdampak pada desain
 
-1. **Konsentrasi kontingen ekstrem.** Kota Surabaya 2 memegang 26,9% peserta; pada 29 dari 105 grup semi prestasi satu kontingen menguasai >50%. ⇒ contingent separation wajib soft constraint (BR-6).
-2. **Grup besar dengan sebaran fisik lebar.** `Laki-laki / PRA CADET C / -30`: 86 atlet, TB 120–154 cm, BB 27–33 kg, 7 tingkat sabuk. ⇒ pooling multi-tahap adalah kebutuhan nyata, bukan fitur tambahan.
-3. **12 grup berukuran 1 atlet** pada Kyorugi Semi Prestasi. ⇒ penanganan Dummy (BR-5 poin 4) harus menjadi alur kerja resmi, bukan kasus tepi.
-4. **Format kelas tidak konsisten** (`=+65`, `=+78`, `=+87`). ⇒ normalisasi parser wajib (FR-1.3).
-5. **Poomsae Semi Prestasi hanya terbagi berdasarkan gender/umur/tipe** pada data mentah, menghasilkan grup hingga 135 orang. ⇒ perlu keputusan Q2 sebelum implementasi.
-6. **Seluruh baris memiliki 13 kolom konsisten** — struktur CSV tidak rusak; nama atlet tidak mengandung koma.
+1. **Konsentrasi kontingen ekstrem.** Kota Surabaya 2 memegang 26,9% peserta; pada 29 dari 105 grup semi prestasi satu kontingen menguasai >50%. => contingent separation wajib soft constraint (BR-6).
+2. **Grup besar dengan sebaran fisik lebar.** `Laki-laki / PRA CADET C / -30`: 86 atlet, TB 120-154 cm, BB 27-33 kg, 7 tingkat sabuk. => pooling multi-tahap adalah kebutuhan nyata, bukan fitur tambahan.
+3. **12 grup berukuran 1 atlet** pada Kyorugi Semi Prestasi. => penanganan Dummy (BR-5 poin 4) harus menjadi alur kerja resmi, bukan kasus tepi.
+4. **Format kelas tidak konsisten** (`=+65`, `=+78`, `=+87`). => normalisasi parser wajib (FR-1.3).
+5. **Poomsae Semi Prestasi hanya terbagi berdasarkan gender/umur/tipe** pada data mentah, menghasilkan grup hingga 135 orang. => perlu keputusan Q2 sebelum implementasi.
+6. **Seluruh baris memiliki 13 kolom konsisten** - struktur CSV tidak rusak; nama atlet tidak mengandung koma.
 
 ---
 
-## 18. Lampiran B — Analisis Artefak Bagan Existing
+## 18. Lampiran B - Analisis Artefak Bagan Existing
 
-Sumber: 23 berkas PDF, 4 hari lomba, arena A–G.
+Sumber: 23 berkas PDF, 4 hari lomba, arena A-G.
 
 | Temuan                                                                                                   | Implikasi                                                                                               |
 | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |

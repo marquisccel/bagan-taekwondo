@@ -4,7 +4,7 @@
 
 ## Context
 
-The audit trail must answer who, what, when, why, before, after and which complaint — and it
+The audit trail must answer who, what, when, why, before, after and which complaint - and it
 must be credible: an operator must not be able to rewrite or remove history.
 
 ## Decision

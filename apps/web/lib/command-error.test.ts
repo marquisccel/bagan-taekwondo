@@ -18,7 +18,7 @@ describe('runCommand', () => {
     expect(result).toMatchObject({ ok: true });
   });
 
-  it('normalizes a REAL rejection thrown as an HTTP error (apps/api always throws for REJECTED — see revision.controller.ts)', async () => {
+  it('normalizes a REAL rejection thrown as an HTTP error (apps/api always throws for REJECTED - see revision.controller.ts)', async () => {
     const result = await runCommand(() => {
       throw new ApiClientError(409, 'REVISION_CONFLICT', 'expected lock_version 0, current is different');
     });
@@ -56,7 +56,7 @@ describe('runCommand', () => {
   });
 });
 
-describe('runCommand — server verdict on a refusal (AUD-005)', () => {
+describe('runCommand - server verdict on a refusal (AUD-005)', () => {
   it('carries the verdict of a REASON_REQUIRED refusal so the UI can ask for a reason', async () => {
     const verdict = {
       level: 'YELLOW',
@@ -104,7 +104,7 @@ describe('friendlyCommandRefusal (Indonesian)', () => {
 });
 
 describe('friendlyMessage', () => {
-  it('never surfaces the raw backend text for forbidden/unauthorized — always the same safe copy, in Indonesian', () => {
+  it('never surfaces the raw backend text for forbidden/unauthorized - always the same safe copy, in Indonesian', () => {
     expect(friendlyMessage('FORBIDDEN_COMMAND', 'role DRAWING_OFFICER may not issue LOCK')).toBe(
       'Anda tidak memiliki izin untuk melakukan tindakan ini.',
     );

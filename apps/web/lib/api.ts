@@ -1,7 +1,7 @@
 /**
  * Thin fetch client for the Phase 4 API (apps/api). No mutation of local authoritative state:
  * every read comes back from the server, every write goes through a command endpoint and the
- * caller re-fetches. DEV AUTH ONLY: identity is an `x-actor-id` header, not a real session — see
+ * caller re-fetches. DEV AUTH ONLY: identity is an `x-actor-id` header, not a real session - see
  * lib/dev-auth.tsx.
  */
 export const API_BASE = process.env['NEXT_PUBLIC_API_URL'] ?? 'http://127.0.0.1:3000';
@@ -45,7 +45,7 @@ const patch = <T>(path: string, actorId: string, body: unknown) =>
   request<T>(path, actorId, { method: 'PATCH', body: JSON.stringify(body) });
 
 // ---------------------------------------------------------------------------------------
-// Response shapes (subset of the backend's actual columns — see apps/api/src/**/*.controller.ts)
+// Response shapes (subset of the backend's actual columns - see apps/api/src/**/*.controller.ts)
 // ---------------------------------------------------------------------------------------
 
 export interface TournamentSummary {
@@ -160,7 +160,7 @@ export interface EntryDisplay {
     readonly heightMm: number | null;
     readonly beltCode: string | null;
     /** The rule set's own human wording for the belt (e.g. "Geup 9 (kuning)"), resolved server-side
-     * from `rule_belt.label` — never re-derive this from `beltCode` client-side. */
+     * from `rule_belt.label` - never re-derive this from `beltCode` client-side. */
     readonly beltLabel: string | null;
   }[];
 }
@@ -184,7 +184,7 @@ export interface BracketMatch {
   readonly position: number;
   readonly publicCode: string | null;
   readonly displayNo: number | null;
-  /** Auto-assigned "No." when the team hasn't manually set one — see resolveMatchNumbers in @bagantkd/shared. */
+  /** Auto-assigned "No." when the team hasn't manually set one - see resolveMatchNumbers in @bagantkd/shared. */
   readonly resolvedDisplayNo: number | null;
   readonly status: string;
   readonly feederA: MatchFeeder;
@@ -605,7 +605,7 @@ export const previewSps = (actorId: string, file: File): Promise<SpsUploadPrevie
 
 /**
  * Uploads the committee's SPS spreadsheet and bootstraps a brand-new tournament from it (arenas,
- * rule set, arena/day schedule, participant roster) — see apps/api/src/upload/upload.controller.ts.
+ * rule set, arena/day schedule, participant roster) - see apps/api/src/upload/upload.controller.ts.
  * The response's own `actorId` is the one to use from then on.
  */
 export const uploadSps = (actorId: string, file: File): Promise<SpsUploadResult> =>

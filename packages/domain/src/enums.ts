@@ -16,7 +16,7 @@ export type EntryFormat = (typeof ENTRY_FORMATS)[number];
 export const GENDERS = values('MALE', 'FEMALE');
 export type Gender = (typeof GENDERS)[number];
 
-/** A category may be MIXED (Poomsae pair: one male + one female — SOURCE_ANALYSIS F-04). */
+/** A category may be MIXED (Poomsae pair: one male + one female - SOURCE_ANALYSIS F-04). */
 export const CATEGORY_GENDERS = values('MALE', 'FEMALE', 'MIXED');
 export type CategoryGender = (typeof CATEGORY_GENDERS)[number];
 
@@ -26,7 +26,7 @@ export type RegistrationStatus = (typeof REGISTRATION_STATUSES)[number];
 
 /**
  * Draw eligibility of an entry under the active rule set: whether the engine may place it.
- * Independent of registration status — VERIFIED does not imply READY (ADR-0011).
+ * Independent of registration status - VERIFIED does not imply READY (ADR-0011).
  */
 export const ELIGIBILITY_STATUSES = values('BLOCKED', 'READY', 'OVERRIDDEN', 'DRAWN');
 export type EligibilityStatus = (typeof ELIGIBILITY_STATUSES)[number];
@@ -131,7 +131,7 @@ export const SUBJECT_TYPES = values(
 );
 export type SubjectType = (typeof SUBJECT_TYPES)[number];
 
-/** Phase 6: official tournament outputs rendered from one immutable revision — the layer renders, it never decides. */
+/** Phase 6: official tournament outputs rendered from one immutable revision - the layer renders, it never decides. */
 export const EXPORT_TYPES = values(
   'TOURNAMENT_DRAW_BOOK',
   'CATEGORY_DRAW',

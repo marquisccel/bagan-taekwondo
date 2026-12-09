@@ -76,7 +76,7 @@ const def = (
 /**
  * Overridable = a Technical Delegate may explicitly accept the risk of drawing with this data.
  * Not overridable = the engine cannot operate correctly without a correction (unknown class,
- * ambiguous pair) — override would not make the draw safe, only silent.
+ * ambiguous pair) - override would not make the draw safe, only silent.
  */
 export const ISSUE_CATALOG: Readonly<Record<IssueCode, IssueDefinition>> = {
   HEIGHT_MISSING: def('HEIGHT_MISSING', 'ERROR', 'HEIGHT', false),

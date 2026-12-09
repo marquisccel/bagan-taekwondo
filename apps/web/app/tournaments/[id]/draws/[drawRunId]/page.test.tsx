@@ -17,7 +17,7 @@ vi.mock('../../../../../lib/api', () => ({
 }));
 vi.mock('../../../../../lib/dev-auth', () => ({ useDevAuth: vi.fn(() => ({ actorId: 'actor-1' })) }));
 
-/** Each test gets its own SWR cache — otherwise the second test's differently-mocked response is
+/** Each test gets its own SWR cache - otherwise the second test's differently-mocked response is
  * masked by a still-warm cache entry from the first test using the same key. */
 function renderIsolated(ui: React.ReactElement) {
   return render(<SWRConfig value={{ provider: () => new Map(), dedupingInterval: 0 }}>{ui}</SWRConfig>);
@@ -42,7 +42,7 @@ const baseRun = {
   finished_at: null,
 };
 
-describe('DrawRunPage — a waiting room, not a destination', () => {
+describe('DrawRunPage - a waiting room, not a destination', () => {
   it('shows a plain retry message for an UNSAFE run, with no raw engine internals', async () => {
     vi.mocked(api.drawRun).mockResolvedValue({
       ...baseRun,

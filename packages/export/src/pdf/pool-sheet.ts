@@ -23,7 +23,7 @@ import { renderHtmlToPdf } from './render.js';
 /**
  * POOL_SHEET is an OPERATIONAL document (tournament desk / competition area, PDF Presentation
  * Remediation §11): participant identity, contingent, belt, height, weight and Poomsae movement
- * only. It never shows a raw engine reason code or the raw category key — those belong to the
+ * only. It never shows a raw engine reason code or the raw category key - those belong to the
  * audit-oriented CATEGORY_DRAW document (category-draw.ts), which still carries them in full.
  */
 const joinAthleteField = (e: ExportEntry, pick: (a: ExportEntry['athletes'][number]) => string): string =>
@@ -36,7 +36,7 @@ function positionOf(pool: ExportPool, entry: ExportEntry, index: number): number
 }
 
 /** Belt/height/weight are drawing inputs, not opponent-facing information (PDF Presentation
- * Remediation, official privacy) — omitted entirely for OFFICIAL; PREVIEW keeps them for panitia
+ * Remediation, official privacy) - omitted entirely for OFFICIAL; PREVIEW keeps them for panitia
  * review. Presentation-only: `ExportModel` itself is untouched. */
 function kyorugiRow(pool: ExportPool, e: ExportEntry, index: number, official: boolean): string {
   const measurementCells = official

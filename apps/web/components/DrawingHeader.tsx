@@ -12,7 +12,7 @@ import { StatusBadge } from './StatusBadge';
 
 /**
  * Compact header for the selected category inside the Drawing workspace (UX slice 0, §15). Shows
- * only real domain data — never an engine strategy name, fingerprint, or internal id.
+ * only real domain data - never an engine strategy name, fingerprint, or internal id.
  */
 export function DrawingHeader({
   summary,

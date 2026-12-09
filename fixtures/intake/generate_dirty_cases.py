@@ -1,4 +1,4 @@
-"""Generates fixtures/intake/dirty-cases.csv — one synthetic row per data defect found in 2026.
+"""Generates fixtures/intake/dirty-cases.csv - one synthetic row per data defect found in 2026.
 
 Every person here is invented. NIK values are built to be consistent with gender and birth date
 unless a case deliberately breaks that. Expected results live in dirty-cases.expected.json and are

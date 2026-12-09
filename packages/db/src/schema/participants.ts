@@ -106,7 +106,7 @@ export const importBatch = pgTable(
 
 /**
  * Raw rows are stored exactly as received and are immutable (trigger import_row_raw_immutable);
- * `normalized` (the full RAW → NORMALIZED trace) is written once (trigger import_row_guard).
+ * `normalized` (the full RAW -> NORMALIZED trace) is written once (trigger import_row_guard).
  */
 export const importRow = pgTable(
   'import_row',
@@ -336,7 +336,7 @@ export const validationIssue = pgTable(
     code: text('code').notNull(),
     severity: issueSeverityEnum('severity').notNull(),
     field: text('field'),
-    /** Sub-classification, e.g. NIK_BIRTHDATE_MISMATCH → YEAR | DAY_MONTH. */
+    /** Sub-classification, e.g. NIK_BIRTHDATE_MISMATCH -> YEAR | DAY_MONTH. */
     component: text('component'),
     rawValue: text('raw_value'),
     suggestedValue: text('suggested_value'),

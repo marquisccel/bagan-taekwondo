@@ -8,7 +8,7 @@ import { timingSpread } from './summary.js';
 
 /**
  * Reproducible benchmark (Phase 3 hardening): one dataset, a list of seeds, a machine-readable
- * artifact. Aggregates only — no names, NIK, birth dates or registration ids.
+ * artifact. Aggregates only - no names, NIK, birth dates or registration ids.
  */
 export const BENCHMARK_SCHEMA_VERSION = 1;
 

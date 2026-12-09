@@ -11,7 +11,7 @@ import { newTournament, TEST_NIK_KEYS } from './testing/seed.js';
 import { testBackends, type TestDb } from './testing/test-db.js';
 
 /**
- * E6 — golden persistence: the real 2026 intake persists into every backend in one transaction,
+ * E6 - golden persistence: the real 2026 intake persists into every backend in one transaction,
  * with counts equal to the acceptance values (ACCEPTANCE_CRITERIA §5; numbers are test-only).
  */
 const root = (p: string) => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
@@ -21,14 +21,14 @@ if (!available)
   process.stdout.write('\n  [golden-db] SKIPPED: private 2026 dataset not found (see data/README.md)\n');
 
 for (const backend of testBackends()) {
-  describe.skipIf(!available)(`golden persistence 2026 — ${backend.name}`, () => {
+  describe.skipIf(!available)(`golden persistence 2026 - ${backend.name}`, () => {
     let db: TestDb;
     beforeAll(async () => {
       db = await backend.open();
     });
     afterAll(async () => db?.close());
 
-    it('persists 3,154 rows → 3,121 athletes → 3,115 entries → 28 groups with a verified snapshot', async () => {
+    it('persists 3,154 rows -> 3,121 athletes -> 3,115 entries -> 28 groups with a verified snapshot', async () => {
       const ruleSet = JSON.parse(
         readFileSync(root('fixtures/rulesets/piala-gubernur-2026.provisional.json'), 'utf-8'),
       ) as RuleSet;

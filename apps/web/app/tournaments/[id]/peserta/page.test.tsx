@@ -50,7 +50,7 @@ const entry = (over: Partial<EntryListItem> = {}): EntryListItem => ({
   },
   category: {
     id: 'c1',
-    displayName: 'Kyorugi Semi Prestasi — Cadet Putra — -41 kg',
+    displayName: 'Kyorugi Semi Prestasi - Cadet Putra - -41 kg',
   },
   registrationStatus: 'REGISTERED',
   eligibilityStatus: 'READY',
@@ -66,7 +66,7 @@ const list = (items: EntryListItem[], over: Partial<EntryList> = {}): EntryList 
   total: items.length,
   limit: 50,
   offset: 0,
-  facets: { categories: [{ id: 'c1', displayName: 'Kyorugi Semi Prestasi — Cadet Putra — -41 kg' }] },
+  facets: { categories: [{ id: 'c1', displayName: 'Kyorugi Semi Prestasi - Cadet Putra - -41 kg' }] },
   ...over,
 });
 
@@ -99,7 +99,7 @@ describe('PesertaPage', () => {
     expect(r.getByText('Under 41 kg')).toBeInTheDocument();
     expect(r.getByText('Tidak ada')).toBeInTheDocument();
     expect(r.getByRole('button', { name: 'Perbaiki data Budi Santoso' })).toBeInTheDocument();
-    expect(screen.getByTestId('entry-range')).toHaveTextContent('Menampilkan 1–1 dari 1 peserta');
+    expect(screen.getByTestId('entry-range')).toHaveTextContent('Menampilkan 1-1 dari 1 peserta');
     expect(screen.queryByTestId('entry-format-badge')).not.toBeInTheDocument();
     expect(row.textContent).not.toMatch(/\|/);
   });
@@ -369,7 +369,7 @@ describe('PesertaPage', () => {
     const select = screen.getByLabelText('Kategori');
     expect(within(select).getByRole('option', { name: 'Belum ditetapkan' })).toBeInTheDocument();
     expect(
-      within(select).getByRole('option', { name: 'Kyorugi Semi Prestasi — Cadet Putra — -41 kg' }),
+      within(select).getByRole('option', { name: 'Kyorugi Semi Prestasi - Cadet Putra - -41 kg' }),
     ).toBeInTheDocument();
   });
 
@@ -379,17 +379,17 @@ describe('PesertaPage', () => {
     );
     renderIsolated(<PesertaPage />);
     await screen.findByTestId('entry-row');
-    expect(screen.getByTestId('entry-range')).toHaveTextContent('Menampilkan 1–50 dari 120 peserta');
+    expect(screen.getByTestId('entry-range')).toHaveTextContent('Menampilkan 1-50 dari 120 peserta');
     expect(screen.getByRole('button', { name: 'Sebelumnya' })).toBeDisabled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Berikutnya' }));
     await waitFor(() =>
-      expect(screen.getByTestId('entry-range')).toHaveTextContent('Menampilkan 51–100 dari 120 peserta'),
+      expect(screen.getByTestId('entry-range')).toHaveTextContent('Menampilkan 51-100 dari 120 peserta'),
     );
     expect(api.entries).toHaveBeenLastCalledWith('actor-1', 't1', expect.objectContaining({ offset: 50 }));
     fireEvent.click(screen.getByRole('button', { name: 'Berikutnya' }));
     await waitFor(() =>
-      expect(screen.getByTestId('entry-range')).toHaveTextContent('Menampilkan 101–120 dari 120 peserta'),
+      expect(screen.getByTestId('entry-range')).toHaveTextContent('Menampilkan 101-120 dari 120 peserta'),
     );
     expect(screen.getByRole('button', { name: 'Berikutnya' })).toBeDisabled();
   });

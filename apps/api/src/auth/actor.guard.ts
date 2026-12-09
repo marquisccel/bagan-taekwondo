@@ -18,7 +18,7 @@ interface RequestWithActor {
 }
 
 /**
- * Resolves the caller's identity and role server-side, from `tournament_member` — never from
+ * Resolves the caller's identity and role server-side, from `tournament_member` - never from
  * client input (Phase 4 §11). Every controller method touching a tournament-scoped resource must
  * carry `@TournamentScope(...)`; a route without it is refused rather than silently open.
  */

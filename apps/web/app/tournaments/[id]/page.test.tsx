@@ -9,7 +9,7 @@ vi.mock('next/navigation', () => ({ useParams: () => ({ id: 't1' }) }));
 vi.mock('../../../lib/api', () => ({ api: { tournament: vi.fn() } }));
 vi.mock('../../../lib/dev-auth', () => ({ useDevAuth: vi.fn(() => ({ actorId: 'actor-1' })) }));
 
-/** Each test gets its own SWR cache — otherwise the second test's differently-mocked response is
+/** Each test gets its own SWR cache - otherwise the second test's differently-mocked response is
  * masked by a still-warm cache entry from the first test using the same key. */
 function renderIsolated(ui: React.ReactElement) {
   return render(<SWRConfig value={{ provider: () => new Map(), dedupingInterval: 0 }}>{ui}</SWRConfig>);

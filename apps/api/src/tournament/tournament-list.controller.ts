@@ -33,7 +33,7 @@ interface ListRow {
 /**
  * `GET /tournaments` (AUD-008): the tournaments the caller is a member of, with the same
  * latest-run / latest-revision / category-count fields as the per-tournament summary
- * (`TournamentController.summary`) — computed in ONE query with lateral joins so the list does not
+ * (`TournamentController.summary`) - computed in ONE query with lateral joins so the list does not
  * cost N+1 round trips. There is no global-admin bypass in this system: every role, ADMIN included,
  * is scoped to a tournament through `tournament_member` (auth/actor.ts), so membership IS the rule.
  */

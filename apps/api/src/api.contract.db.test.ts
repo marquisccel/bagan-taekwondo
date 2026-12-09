@@ -34,7 +34,7 @@ const ruleSet = JSON.parse(
 ) as RuleSet;
 const csv = readFileSync(root('fixtures/intake/dirty-cases.csv'));
 
-describe.skipIf(!adminUrl)('API contract — postgres', () => {
+describe.skipIf(!adminUrl)('API contract - postgres', () => {
   let app: INestApplication;
   let db: Db;
   let dropDb: () => Promise<void>;

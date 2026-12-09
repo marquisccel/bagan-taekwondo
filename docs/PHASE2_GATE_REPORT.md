@@ -1,4 +1,4 @@
-# Phase 2 gate report — validation, normalization, categories
+# Phase 2 gate report - validation, normalization, categories
 
 Status: **exit gate reached; Phase 3 not started.** All figures below are aggregates; row-level
 detail stays in `data/private/` (git-ignored). Machine-generated reports for the 2026 dataset:
@@ -8,18 +8,18 @@ detail stays in `data/private/` (git-ignored). Machine-generated reports for the
 
 ## 1. Exit criteria
 
-| ID  | Criterion                                                                                                   | Result                                                                                                                                     |
-| --- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| E1  | TypeScript reproduces every ACCEPTANCE §5 Phase 2 value                                                     | ✅ all values exact (§3)                                                                                                                   |
-| E2  | Python baseline (O2) = TypeScript (O3) on aggregates, every row and every entry                             | ✅ 0 differences: aggregates, 3,154 rows, 3,115 entries                                                                                    |
-| E3  | Regression fixture (44 dirty-data rows): issues, severities, normalized values, suggestions                 | ✅ TypeScript = Python = hand-written expectations                                                                                         |
-| E4  | Normalization unit + property tests; no normalizer loses the raw value                                      | ✅ 64 unit + 13 property tests; comparator self-test detects a single mutation                                                             |
-| E5  | DB immutability, write-once, resolve-once, snapshot binding, re-import isolation — PGlite and PostgreSQL 16 | ✅ 15 tests × 2 backends (§5)                                                                                                              |
-| E6  | 2026 intake persists into both backends in one transaction, counts = E1                                     | ✅ PGlite 18.3 and PostgreSQL 16.15 (§5)                                                                                                   |
-| E7  | Engine stages 1–4 implemented; simulator `toEngineEntries` via intake; engine still refuses at `buildPools` | ✅ `ENGINE_STAGE_NOT_IMPLEMENTED {stage: buildPools}`; 0 intake disagreements, 0 category-key mismatches                                   |
-| E8  | Data Transformation Report + Differential Report (aggregates committed)                                     | ✅ `docs/reports/phase2-2026/`; PII scan of every committed report: 0 names, 0 NIK, 0 birth dates, 0 registration ids                      |
-| E9  | Determinism; SYNTHETIC_5K / 10K intake without error                                                        | ✅ same bytes + rules ⇒ same snapshot fingerprint (golden + property); 5K in 0.3 s, 10K in 0.4 s; data-defect issues only on injected rows |
-| E10 | All previous tests pass; typecheck, lint, format clean locally and in CI                                    | ✅ locally. **CI not run**: it needs a push, which awaits approval                                                                         |
+| ID  | Criterion                                                                                                   | Result                                                                                                                                       |
+| --- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| E1  | TypeScript reproduces every ACCEPTANCE §5 Phase 2 value                                                     | [x] all values exact (§3)                                                                                                                    |
+| E2  | Python baseline (O2) = TypeScript (O3) on aggregates, every row and every entry                             | [x] 0 differences: aggregates, 3,154 rows, 3,115 entries                                                                                     |
+| E3  | Regression fixture (44 dirty-data rows): issues, severities, normalized values, suggestions                 | [x] TypeScript = Python = hand-written expectations                                                                                          |
+| E4  | Normalization unit + property tests; no normalizer loses the raw value                                      | [x] 64 unit + 13 property tests; comparator self-test detects a single mutation                                                              |
+| E5  | DB immutability, write-once, resolve-once, snapshot binding, re-import isolation - PGlite and PostgreSQL 16 | [x] 15 tests × 2 backends (§5)                                                                                                               |
+| E6  | 2026 intake persists into both backends in one transaction, counts = E1                                     | [x] PGlite 18.3 and PostgreSQL 16.15 (§5)                                                                                                    |
+| E7  | Engine stages 1-4 implemented; simulator `toEngineEntries` via intake; engine still refuses at `buildPools` | [x] `ENGINE_STAGE_NOT_IMPLEMENTED {stage: buildPools}`; 0 intake disagreements, 0 category-key mismatches                                    |
+| E8  | Data Transformation Report + Differential Report (aggregates committed)                                     | [x] `docs/reports/phase2-2026/`; PII scan of every committed report: 0 names, 0 NIK, 0 birth dates, 0 registration ids                       |
+| E9  | Determinism; SYNTHETIC_5K / 10K intake without error                                                        | [x] same bytes + rules => same snapshot fingerprint (golden + property); 5K in 0.3 s, 10K in 0.4 s; data-defect issues only on injected rows |
+| E10 | All previous tests pass; typecheck, lint, format clean locally and in CI                                    | [x] locally. **CI not run**: it needs a push, which awaits approval                                                                          |
 
 ## 2. Test results (local, 2026-09-12)
 
@@ -27,11 +27,11 @@ detail stays in `data/private/` (git-ignored). Machine-generated reports for the
 | --------- | ------- | -------------------------------------------------------------------------------------- |
 | unit      | 204     |                                                                                        |
 | property  | 23      | normalizers (raw preserved, provenance present, idempotence), pipeline row-permutation |
-| golden    | 10      | real 2026 data: intake O1/O2/O3, engine stages 1–4, simulator                          |
+| golden    | 10      | real 2026 data: intake O1/O2/O3, engine stages 1-4, simulator                          |
 | db        | 88      | every db test on PGlite 18.3 **and** PostgreSQL 16.15 (44 each)                        |
 | **total** | **325** | 24 files, 0 failed, 0 skipped                                                          |
 
-`pnpm typecheck` ✅ · `pnpm lint` ✅ · `pnpm format:check` ✅.
+`pnpm typecheck` [x] · `pnpm lint` [x] · `pnpm format:check` [x].
 
 Simulator (`pnpm simulate`, REAL_2026, golden seed 20260827 + 20 robustness seeds): replay
 identical, 0 invariant violations, every seed `UNSAFE` with `CATEGORY_BLOCKED` +
@@ -40,7 +40,7 @@ identical, 0 invariant violations, every seed `UNSAFE` with `CATEGORY_BLOCKED` +
 
 ## 3. Transformation report (REAL_2026)
 
-**3,154 rows → 3,121 persons → 3,115 entries (17 pairs, 11 teams) → 28 entry groups → 238
+**3,154 rows -> 3,121 persons -> 3,115 entries (17 pairs, 11 teams) -> 28 entry groups -> 238
 categories.** 0 unresolved rows.
 
 | Categories by stream  | n   |     | Entry groups (source/status/confidence) | n   |
@@ -59,17 +59,17 @@ day/month), DOB_POSSIBLE_PLACEHOLDER 14, ATHLETE_ATTRIBUTE_CONFLICT 1,
 ATHLETE_MULTIPLE_CONTINGENTS 11, CLASS_FORMAT_NORMALIZED 145, ENTRY_GROUP_UNCONFIRMED 28, every
 UNKNOWN\_\* 0. By severity: **56 ERROR, 611 WARNING, 181 INFO**.
 
-Normalized values: 145 weight classes (`=+NN`, `NN+` → `+NN`), 6 NIK trailing punctuation, 16
+Normalized values: 145 weight classes (`=+NN`, `NN+` -> `+NN`), 6 NIK trailing punctuation, 16
 names (whitespace). Suggestions stored, none applied: 12 swaps (raw strings exchanged), and every
 ambiguous class. 185 field transformations are persisted with raw, normalized, rule and
 provenance.
 
-**Blocked entries: 49** — semi-prestasi 21 (Kyorugi 17, Poomsae 4), Poomsae prestasi 25,
+**Blocked entries: 49** - semi-prestasi 21 (Kyorugi 17, Poomsae 4), Poomsae prestasi 25,
 Freestyle 3. Reasons: ENTRY_GROUP_UNCONFIRMED 28, HEIGHT_WEIGHT_LIKELY_SWAPPED 11,
 HEIGHT_MISSING 8, WEIGHT_MISSING 7, HEIGHT_OUT_OF_RANGE 1. The 28 pair/team entries unblock when
 a person confirms their heuristic group.
 
-**Engine stages 1–4:** 3,066 eligible, 49 withheld, 0 malformed, 0 intake disagreements, 0
+**Engine stages 1-4:** 3,066 eligible, 49 withheld, 0 malformed, 0 intake disagreements, 0
 category-key mismatches. 238 categories: **207 READY, 31 BLOCKED** (Kyorugi semi 15, Poomsae semi 4,
 Poomsae prestasi pair 4 / team 5, Freestyle pair 3) under the readiness policy
 `BLOCK_CATEGORY` (ENGINEERING_DEFAULT, §6); 12 of the 31 have no eligible entry at all. All 24
@@ -77,8 +77,8 @@ singleton categories are READY; their handling
 (walkover / merge suggestion / Technical Delegate decision) is `poolPolicies.singleton`, applied
 at pooling.
 
-Synthetic datasets (after the generator fixes in §6): 5K → 5,000 persons, 4,876 entries, 203
-categories, 58 rows unresolved (ambiguous groups), 73 blocked; 10K → 10,000 persons, 9,686
+Synthetic datasets (after the generator fixes in §6): 5K -> 5,000 persons, 4,876 entries, 203
+categories, 58 rows unresolved (ambiguous groups), 73 blocked; 10K -> 10,000 persons, 9,686
 entries, 217 categories, 205 unresolved, 116 blocked. Ambiguity comes from several pairs/teams per
 contingent and division without a group id; it is blocked, never guessed.
 
@@ -90,16 +90,16 @@ contingent and division without a group id; it is blocked, never guessed.
 | O3 vs O2 (Python), aggregates        | pipeline, groups, categories, blocked, issues, severities, field outcomes | 0 differences   |
 | O3 vs O2, detail (private)           | issue set of 3,154 rows; members, category, eligibility of 3,115 entries  | 0 differences   |
 | O3 and O2 vs hand-written fixture    | 44 rows, 37 entries, suggestions, normalized values                       | equal           |
-| Engine stages 1–4 vs intake snapshot | eligibility and category key of every entry                               | 0 disagreements |
+| Engine stages 1-4 vs intake snapshot | eligibility and category key of every entry                               | 0 disagreements |
 
 No expected value was changed. The one plan correction (swap rule, §12 of the plan) was found by
 the O1-vs-O2 differential and brings both implementations to the O1 values.
 
 ## 5. Persistence result
 
-`persistIntake` writes batch → rows (raw + normalized trace) → field transformations → issues
-(rule + provenance on every issue) → athletes (NIK AES-256-GCM + HMAC-SHA-256 blind index) →
-contingents, entries, members, entry groups → COMMITTED → intake snapshot, in the caller's single
+`persistIntake` writes batch -> rows (raw + normalized trace) -> field transformations -> issues
+(rule + provenance on every issue) -> athletes (NIK AES-256-GCM + HMAC-SHA-256 blind index) ->
+contingents, entries, members, entry groups -> COMMITTED -> intake snapshot, in the caller's single
 transaction.
 
 | REAL_2026, one transaction | PGlite 18.3                 | PostgreSQL 16.15            |
@@ -133,7 +133,7 @@ snapshot; the old snapshot, the draw run bound to it and the live entries are un
 | Unverifiable key of a withheld entry  | `CATEGORY_KEY_UNVERIFIED` (INFO); the entry still blocks its registered category                                                                                                                                                                        | ENGINEERING_DEFAULT |
 | Registered value in conflict          | Stored as null on `athlete` (the conflict issue and raw rows keep every value); `athlete.full_name` / `gender` became nullable                                                                                                                          | ENGINEERING_DEFAULT |
 | Re-import                             | Stores batch, rows, transformations, issues, snapshot; never touches live entries; person/entry issues attach to their first source row                                                                                                                 | Plan §8             |
-| Synthetic generator defects (Phase 1) | Weight class chosen from the unrounded weight; weights outside an observed-subset table; colliding random NIKs. Fixed; SYNTHETIC_5K / 10K fingerprints re-pinned in `fixtures/datasets/manifest.json`                                                   | —                   |
+| Synthetic generator defects (Phase 1) | Weight class chosen from the unrounded weight; weights outside an observed-subset table; colliding random NIKs. Fixed; SYNTHETIC_5K / 10K fingerprints re-pinned in `fixtures/datasets/manifest.json`                                                   | -                   |
 
 ## 7. Unresolved decisions (for review before Phase 3)
 
@@ -155,7 +155,7 @@ snapshot; the old snapshot, the draw run bound to it and the live entries are un
 ## 8. Files
 
 - **New packages/modules**
-  - `packages/intake/`: the pure pipeline — normalize, rows, persons, entries, categories, snapshot, diff, report, and csv (moved in from the simulator).
+  - `packages/intake/`: the pure pipeline - normalize, rows, persons, entries, categories, snapshot, diff, report, and csv (moved in from the simulator).
   - `packages/draw-engine/src/stages.ts`
   - `packages/db/src/intake-repository.ts`, `packages/db/src/nik-crypto.ts`, `packages/db/src/schema/intake.ts`, `packages/db/src/testing/seed.ts`
   - `packages/domain/src/import-batch.ts`

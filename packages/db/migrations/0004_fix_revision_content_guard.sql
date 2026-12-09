@@ -3,7 +3,7 @@
 -- boolean expression that also runs for bracket_slot rows. bracket_slot has no revision_id column
 -- (it reaches its revision through bracket_id); PL/pgSQL binds every field reference in a compound
 -- expression to the firing table's row type before evaluating AND/OR short-circuit, so any INSERT
--- or DELETE on bracket_slot raised "record \"new\"/\"old\" has no field \"revision_id\"" — bracket
+-- or DELETE on bracket_slot raised "record \"new\"/\"old\" has no field \"revision_id\"" - bracket
 -- slots (and therefore any bracket) could never be persisted. Reproduced by
 -- packages/db/src/draw-run.db.test.ts before this fix.
 --

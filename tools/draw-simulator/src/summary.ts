@@ -15,12 +15,12 @@ export function renderSummary(
 ): string {
   const lines: string[] = [];
   const s = report.safety;
-  lines.push(`# Draw simulation — ${report.dataset.name}`, '');
+  lines.push(`# Draw simulation - ${report.dataset.name}`, '');
   lines.push(`Report fingerprint: \`${reportFingerprint}\``, '');
   lines.push('## Safety (correctness)', '');
   lines.push(`| Check | Result |`, `|---|---|`);
   lines.push(
-    `| All seeds produced a SAFE draw | ${s.allSeedsSafe ? 'yes' : '**no** — engine refused (see reasons)'} |`,
+    `| All seeds produced a SAFE draw | ${s.allSeedsSafe ? 'yes' : '**no** - engine refused (see reasons)'} |`,
   );
   lines.push(`| Invariant violations across seeds | ${s.invariantViolations} |`);
   lines.push(
@@ -37,7 +37,7 @@ export function renderSummary(
   );
   const cv = report.coverage;
   lines.push(
-    `- Coverage: ${cv.rows} rows → ${cv.snapshotEntries} entries (${cv.unresolvedRows} rows unresolved); ${cv.eligibleEntries} eligible, ${cv.withheldEntries} withheld; categories ${cv.categories.ready} ready / ${cv.categories.blocked} blocked (${cv.categories.zeroEligible} with no eligible entry)`,
+    `- Coverage: ${cv.rows} rows -> ${cv.snapshotEntries} entries (${cv.unresolvedRows} rows unresolved); ${cv.eligibleEntries} eligible, ${cv.withheldEntries} withheld; categories ${cv.categories.ready} ready / ${cv.categories.blocked} blocked (${cv.categories.zeroEligible} with no eligible entry)`,
     `- Placed ${cv.placedEntries} in ${cv.pools} pools (${cv.walkoverPools} walkovers); not placed ${cv.notPlaced.total}: ${cv.notPlaced.entryNotEligible} not eligible ${JSON.stringify(cv.notPlaced.entryNotEligibleByReason)}, ${cv.notPlaced.categoryBlocked} in blocked categories ${JSON.stringify(cv.notPlaced.categoryBlockedByReason)}; accounted: ${cv.accounted ? 'yes' : '**NO**'}`,
   );
   if (volatile) {
@@ -72,7 +72,7 @@ export function renderSummary(
     lines.push('', `## Quality benchmark vs ${report.baseline.code}`, '', `_${report.baseline.note}_`, '');
     lines.push('| Metric | Baseline | Engine | Status |', '|---|---|---|---|');
     for (const c of report.baseline.comparisons) {
-      lines.push(`| ${c.metric} | ${c.baseline} ${c.unit} | ${c.engine ?? '—'} | ${c.status} |`);
+      lines.push(`| ${c.metric} | ${c.baseline} ${c.unit} | ${c.engine ?? '-'} | ${c.status} |`);
     }
   }
   return `${lines.join('\n')}\n`;

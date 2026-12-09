@@ -35,25 +35,25 @@ type ExportMode = RenderOptions['mode'];
 import { renderHtmlToPdf } from './render.js';
 
 /**
- * AUD-012 — the compact semi-prestasi tournament-desk sheet, the PRIMARY operational document for
+ * AUD-012 - the compact semi-prestasi tournament-desk sheet, the PRIMARY operational document for
  * semi-prestasi. A dense, print-first document for the drawing committee, complaint review and the
  * tournament desk: one card per pool (participants with belt/height/weight/contingent + a small
- * bracket with printed match codes). Rendering only — every value is read from the canonical
+ * bracket with printed match codes). Rendering only - every value is read from the canonical
  * `ExportModel` exactly as Phase 3/4 persisted it; nothing here draws, seeds, pools or re-checks
- * quality, and a value that is not persisted prints as "—", never a guess. There is no NIK anywhere
+ * quality, and a value that is not persisted prints as "-", never a guess. There is no NIK anywhere
  * in the model, hence none here. Detailed engine reason codes belong in the audit-oriented
- * `CATEGORY_DRAW` document (category-draw.ts), never here — this sheet only ever shows a plain
+ * `CATEGORY_DRAW` document (category-draw.ts), never here - this sheet only ever shows a plain
  * "data belum lengkap" gap note, never a POOL_* code (PDF Presentation Remediation).
  *
- * Landscape, one pool per row, full page content width (table refinement — layout correction): every
+ * Landscape, one pool per row, full page content width (table refinement - layout correction): every
  * pool card spans the full width of the page rather than sharing a 2-column grid, with the
  * participant table on the left and a substantially larger, easier-to-read bracket on the right.
  * A pool's row height is whatever its own content needs (a 2-person pool is naturally shorter than
- * a 4-person one) — never artificially stretched. This trades page density for readability: a large
+ * a 4-person one) - never artificially stretched. This trades page density for readability: a large
  * category simply spans more pages, which is the accepted, intended outcome.
  */
 
-/** Bracket drawing area (CSS px, ~ the row's bracket-column width) — one size for every pool now that
+/** Bracket drawing area (CSS px, ~ the row's bracket-column width) - one size for every pool now that
  * every row is full width; the physical container width (not this nominal size) is what makes the
  * bracket look larger on the page, since the SVG always scales to fill its container. */
 const POOL_BRACKET_AREA = { width: 640, leafWidth: 130, nameChars: 30 } as const;
@@ -184,7 +184,7 @@ function positionOf(pool: ExportPool, entry: ExportEntry, index: number): number
   return slot ? slot.position + 1 : index + 1;
 }
 
-/** One value per athlete of the entry ("—" for each absent one); a pair/team entry stacks one line per athlete. */
+/** One value per athlete of the entry ("-" for each absent one); a pair/team entry stacks one line per athlete. */
 function perAthlete(e: ExportEntry, pick: (a: ExportEntry['athletes'][number]) => string): string[] {
   return e.athletes.length === 0 ? [MISSING_VALUE] : e.athletes.map(pick);
 }
@@ -194,7 +194,7 @@ function valueCell(values: readonly string[]): string {
   return `<td class="num${absent ? ' na' : ''}">${values.map(esc).join('<br>')}</td>`;
 }
 
-/** Same per-athlete stacking as `valueCell`, but each value gets its own 2-line clamp box — used for
+/** Same per-athlete stacking as `valueCell`, but each value gets its own 2-line clamp box - used for
  * the belt column, where a two/three-word color name (never the participant/contingent columns'
  * business) must never grow to a third line even for a pair/team entry's several stacked athletes.
  * Left-aligned like Peserta/Kontingen, not centered like the numeric columns (visual polish pass):
@@ -313,7 +313,7 @@ function bracketHtml(
   return svg ? `<div class="bk">${svg}</div>` : fallback(L.noBracket, pool.soloDisplayNo ?? undefined);
 }
 
-/** Which of the printed values are absent for at least one participant — a plain "what is not on file"
+/** Which of the printed values are absent for at least one participant - a plain "what is not on file"
  * note. OFFICIAL doesn't print belt/height/weight at all, so flagging a gap in a column the reader
  * can't even see would be confusing; only checked for PREVIEW. */
 function missingFields(pool: ExportPool, mode: ExportMode): string[] {
@@ -329,7 +329,7 @@ function missingFields(pool: ExportPool, mode: ExportMode): string[] {
 }
 
 /**
- * Operational footer: a plain "data not on file" note only — never an engine reason code
+ * Operational footer: a plain "data not on file" note only - never an engine reason code
  * (POOL_SIZE_PREFERENCE, POOL_RANGE, POOL_CONTINGENT_MIX, ...). Those explanations are not deleted;
  * they remain exactly as persisted in `pool.warnings` and are shown, in full, by the audit-oriented
  * `CATEGORY_DRAW` document (category-draw.ts) instead.

@@ -17,7 +17,7 @@ const TYPE_LABEL: Record<ExportType, string> = {
 };
 
 /**
- * Minimal Phase 6 export UI (ACCEPTANCE §14) — an "Ekspor" action and a type selector already
+ * Minimal Phase 6 export UI (ACCEPTANCE §14) - an "Ekspor" action and a type selector already
  * scoped to what's valid for this page (categoryId/poolId are fixed by the caller, never chosen
  * loosely). "Buat Ekspor" goes straight to a saved file: no visible history list and no separate
  * "Unduh" click -- the team just wants the file, so this polls the one export it just requested

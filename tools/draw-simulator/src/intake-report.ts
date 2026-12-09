@@ -13,7 +13,7 @@ import type { RuleSet } from '@bagantkd/rules';
 import { compareStrings, fingerprint, parseDrawSeed, sortedBy, type Fingerprint } from '@bagantkd/shared';
 
 /**
- * E8 — Data Transformation Report + Differential Report + engine stages 1–4 summary for one intake.
+ * E8 - Data Transformation Report + Differential Report + engine stages 1-4 summary for one intake.
  * Aggregates only: the row-level differential is reduced to counts, so every output can be
  * committed. Deterministic: the same inputs give the same report fingerprint.
  */
@@ -113,13 +113,13 @@ export function renderIntakeReport(r: IntakeReport, fp: Fingerprint): string {
   const p = t.pipeline;
   const d = r.differential;
   const lines = [
-    `# Intake report — ${t.source.name}`,
+    `# Intake report - ${t.source.name}`,
     '',
-    `Report fingerprint \`${fp}\` · source \`${t.source.fingerprint}\` · snapshot \`${t.snapshotFingerprint ?? '—'}\``,
+    `Report fingerprint \`${fp}\` · source \`${t.source.fingerprint}\` · snapshot \`${t.snapshotFingerprint ?? '-'}\``,
     '',
     '## Pipeline',
     '',
-    `${p.rows} rows → ${p.persons} persons → ${p.entries} entries (${p.entryGroups} entry groups, ${p.unresolvedRows} unresolved rows) → ${p.categories} categories; ${t.blockedEntries} entries blocked.`,
+    `${p.rows} rows -> ${p.persons} persons -> ${p.entries} entries (${p.entryGroups} entry groups, ${p.unresolvedRows} unresolved rows) -> ${p.categories} categories; ${t.blockedEntries} entries blocked.`,
     '',
     table(Object.entries(t.categoriesByStream), ['Categories by stream', 'n']),
     '',
@@ -135,7 +135,7 @@ export function renderIntakeReport(r: IntakeReport, fp: Fingerprint): string {
     '',
     table(Object.entries(t.openIssuesBySeverity), ['Severity (all subjects)', 'count']),
     '',
-    '## Field outcomes (RAW → NORMALIZED)',
+    '## Field outcomes (RAW -> NORMALIZED)',
     '',
     table(Object.entries(t.fieldOutcomes), ['field:outcome', 'rows']),
     '',
@@ -153,14 +153,14 @@ export function renderIntakeReport(r: IntakeReport, fp: Fingerprint): string {
       ? `Aggregate vs Python baseline (O2): **${d.aggregate.differences.length} differences**.`
       : 'Aggregate baseline not supplied.',
     d.detail.compared
-      ? `Row/entry detail vs Python baseline: ${d.detail.rowsCompared} rows and ${d.detail.entriesCompared} entries compared — **${d.detail.rowDifferences} row and ${d.detail.entryDifferences} entry differences**.`
+      ? `Row/entry detail vs Python baseline: ${d.detail.rowsCompared} rows and ${d.detail.entriesCompared} entries compared - **${d.detail.rowDifferences} row and ${d.detail.entryDifferences} entry differences**.`
       : 'Row/entry detail baseline not supplied (private).',
     ...d.aggregate.differences.map(
       (x) =>
         `- ${x.scope} ${x.key}: baseline ${String(x.baseline)} vs implementation ${String(x.implementation)}`,
     ),
     '',
-    '## Engine stages 1–4',
+    '## Engine stages 1-4',
     '',
     `Engine ${r.engine.version}: ${r.engine.status} (${r.engine.unsafeReasons.join(', ')}). Readiness policy for withheld entries: ${r.engine.readinessPolicy.withheldEntries} (${r.engine.readinessPolicy.provenance}). Singleton categories (1 eligible entry, decided at pooling by poolPolicies.singleton): ${r.engine.singletonCategories}.`,
     '',

@@ -15,7 +15,7 @@ import { body, oneOf, str } from '../validation';
 /**
  * POST /tournaments/:id/draw-runs, GET /draw-runs/:id[/quality|/categories] (Phase 4 §14).
  * References an already-persisted, ACTIVE rule set and a committed intake snapshot (both created
- * by the intake/rule-set pipeline, out of this endpoint's scope) and enqueues execution — the
+ * by the intake/rule-set pipeline, out of this endpoint's scope) and enqueues execution - the
  * frozen engine itself runs only in apps/worker.
  */
 @Controller()

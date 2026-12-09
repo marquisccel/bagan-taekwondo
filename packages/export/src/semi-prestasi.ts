@@ -12,10 +12,10 @@ export const SEMI_PRESTASI_STREAM = 'SEMI_PRESTASI';
 /**
  * The categories a compact semi-prestasi sheet covers, in the model's own (categoryKey) order.
  *  - `categoryId === null` (REVISION scope): every semi-prestasi category of the revision (none at
- *    all is an error — an empty official document is never useful).
- *  - a category id (CATEGORY scope): exactly that category — and it must be semi-prestasi, otherwise
+ *    all is an error - an empty official document is never useful).
+ *  - a category id (CATEGORY scope): exactly that category - and it must be semi-prestasi, otherwise
  *    this throws (the API refuses such a request up front; this is the belt-and-braces guard for the worker).
- * Pure selection over the persisted model — never a recomputation.
+ * Pure selection over the persisted model - never a recomputation.
  */
 export function selectSemiPrestasiCategories(
   model: ExportModel,
@@ -44,7 +44,7 @@ export interface SemiPrestasiFingerprintSubject {
 
 /**
  * The exact content a compact semi-prestasi sheet renders, hence what its semantic fingerprint
- * covers: tournament/revision identity plus only its own (semi-prestasi) categories — so changing a
+ * covers: tournament/revision identity plus only its own (semi-prestasi) categories - so changing a
  * prestasi category never changes this document's fingerprint. Both scopes share one subject shape;
  * a revision-scoped sheet additionally covers the quality summary line it prints.
  */

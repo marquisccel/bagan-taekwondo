@@ -1,4 +1,4 @@
-# Phase 1 Report — Foundations
+# Phase 1 Report - Foundations
 
 |                          |                                                                                                                                   |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -30,28 +30,28 @@ All commands run on 2026-09-11, Windows 11, Node 24.10.0, Docker Desktop.
 | Build + typecheck (sources, tests, API, web)   | `pnpm typecheck`                                                       | exit 0                                                                                                                                       |
 | Lint (strict type-checked + determinism rules) | `pnpm lint`                                                            | exit 0                                                                                                                                       |
 | Determinism rules actually fire                | probe file with `Math.random`, `Date.now`, `new Date`, `localeCompare` | 4 errors, as intended                                                                                                                        |
-| Formatting                                     | `pnpm format:check`                                                    | clean — after CI caught unformatted Markdown in the first push (defect 9)                                                                    |
+| Formatting                                     | `pnpm format:check`                                                    | clean - after CI caught unformatted Markdown in the first push (defect 9)                                                                    |
 | Full test suite, PostgreSQL 16 attached        | `DATABASE_URL=… pnpm test`                                             | **13 files, 172 tests passed**                                                                                                               |
-| API smoke test                                 | start API, stop/start PostgreSQL                                       | `/health/live` 200 throughout; `/health/ready` 200 → 503 (DB down) → 200 (DB back, no restart)                                               |
+| API smoke test                                 | start API, stop/start PostgreSQL                                       | `/health/live` 200 throughout; `/health/ready` 200 -> 503 (DB down) -> 200 (DB back, no restart)                                             |
 | Simulator on real 2026 data                    | `simulate … --seeds range:1..20`                                       | 3,154 rows; 21 seeds; replay identical; 0 invariant violations; engine refuses with `ENGINE_STAGE_NOT_IMPLEMENTED`; 7 lock blockers reported |
 
 ### Test results by file
 
 | Tier     | File                                                                                                                   | Tests   |
 | -------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |
-| unit     | `packages/shared/src/prng.test.ts` — known-answer vectors from an independent Python implementation                    | 16      |
-| unit     | `packages/shared/src/canonical-json.test.ts` — canonical form, reference fingerprint, strict rejection                 | 10      |
-| unit     | `packages/shared/src/fixed-point.test.ts` — fixed point, deterministic UUID, comparators                               | 8       |
-| property | `packages/shared/src/prng.property.test.ts` — replay for any 64-bit seed, bounds, permutations                         | 3       |
-| unit     | `packages/domain/src/domain.test.ts` — units, entry groups, overrides, complaints                                      | 27      |
-| property | `packages/domain/src/state-machines.property.test.ts` — lifecycle, registration, eligibility                           | 7       |
-| unit     | `packages/rules/src/readiness.test.ts` — provisional set allowed/refused per purpose, structural errors, fingerprint   | 11      |
-| unit     | `packages/draw-engine/src/run.test.ts` — honest refusal, version/assumption guards, INV-05, INV-02/03 checker          | 7       |
-| db       | `packages/db/src/schema.db.test.ts` — every invariant on **both** PGlite and PostgreSQL 16 (28 × 2)                    | 56      |
-| unit     | `tools/draw-simulator/src/csv.test.ts` — RFC 4180, missing final newline, BOM, formula neutralization                  | 10      |
-| unit     | `tools/draw-simulator/src/simulator.test.ts` — synthetic determinism + pinned fingerprints, simulation, baseline logic | 11      |
-| golden   | `tools/draw-simulator/src/real-2026.golden.test.ts` — SHA-256, 3,154 × 13, deterministic 21-seed simulation            | 3       |
-| unit     | `apps/api/src/readiness.test.ts` — readiness, timeouts, pool-error regression                                          | 3       |
+| unit     | `packages/shared/src/prng.test.ts` - known-answer vectors from an independent Python implementation                    | 16      |
+| unit     | `packages/shared/src/canonical-json.test.ts` - canonical form, reference fingerprint, strict rejection                 | 10      |
+| unit     | `packages/shared/src/fixed-point.test.ts` - fixed point, deterministic UUID, comparators                               | 8       |
+| property | `packages/shared/src/prng.property.test.ts` - replay for any 64-bit seed, bounds, permutations                         | 3       |
+| unit     | `packages/domain/src/domain.test.ts` - units, entry groups, overrides, complaints                                      | 27      |
+| property | `packages/domain/src/state-machines.property.test.ts` - lifecycle, registration, eligibility                           | 7       |
+| unit     | `packages/rules/src/readiness.test.ts` - provisional set allowed/refused per purpose, structural errors, fingerprint   | 11      |
+| unit     | `packages/draw-engine/src/run.test.ts` - honest refusal, version/assumption guards, INV-05, INV-02/03 checker          | 7       |
+| db       | `packages/db/src/schema.db.test.ts` - every invariant on **both** PGlite and PostgreSQL 16 (28 × 2)                    | 56      |
+| unit     | `tools/draw-simulator/src/csv.test.ts` - RFC 4180, missing final newline, BOM, formula neutralization                  | 10      |
+| unit     | `tools/draw-simulator/src/simulator.test.ts` - synthetic determinism + pinned fingerprints, simulation, baseline logic | 11      |
+| golden   | `tools/draw-simulator/src/real-2026.golden.test.ts` - SHA-256, 3,154 × 13, deterministic 21-seed simulation            | 3       |
+| unit     | `apps/api/src/readiness.test.ts` - readiness, timeouts, pool-error regression                                          | 3       |
 |          | **Total**                                                                                                              | **172** |
 
 ### Database invariants proven on both backends
@@ -102,13 +102,13 @@ until its stages exist and pass their tests.
 | Q-06 … Q-17 (contingent identity, play-up, weigh-in, prestasi seeding, deployment, …) | Committee           | Defaults in place; none blocks Phase 2      |
 | Entry/team id in the registration export (Q-12)                                       | Registration system | Removes the pair/team heuristic             |
 | pg-boss wiring, NIK encryption keys                                                   | Engineering         | Phase 2 (keys), Phase 4 (queue)             |
-| Repository not yet under version control                                              | Product owner       | — (no commit made without your instruction) |
+| Repository not yet under version control                                              | Product owner       | - (no commit made without your instruction) |
 
 ## 6. Next
 
-**Phase 2 — validation, normalization, categories.** The exact expected counts on the 2026 data
+**Phase 2 - validation, normalization, categories.** The exact expected counts on the 2026 data
 (3,121 persons, 3,115 entries, 28 entry groups, 238 categories, every issue count) are fixed in
 `ACCEPTANCE_CRITERIA.md` §5, computed independently beforehand.
 
-**Phase 3 — draw engine**, gated by the nine criteria in §5; the operator UI starts only after that
+**Phase 3 - draw engine**, gated by the nine criteria in §5; the operator UI starts only after that
 gate.

@@ -29,7 +29,7 @@ import {
 
 /**
  * Implementation status per stage. A stage flips to IMPLEMENTED only together with its tests
- * (docs/ACCEPTANCE_CRITERIA.md §5). Stages 1–4: Phase 2; 5–14: Phase 3. `allocateMatchCodes`
+ * (docs/ACCEPTANCE_CRITERIA.md §5). Stages 1-4: Phase 2; 5-14: Phase 3. `allocateMatchCodes`
  * allocates stable match identities; public codes need arenas and a schedule (ADR-0005, Phase 4).
  */
 const IMPLEMENTED: ReadonlySet<EngineStage> = new Set(ENGINE_STAGES);
@@ -83,7 +83,7 @@ const limitExceeded = (limit: keyof EngineLimits, value: number, actual: number,
 /**
  * The input is a set of entries: its fingerprint does not depend on array order. Exported so a
  * caller (e.g. the backend, when creating a `DrawRun` row) can record the exact fingerprint the
- * engine will produce for the same input, before running it. Pure passthrough of existing logic —
+ * engine will produce for the same input, before running it. Pure passthrough of existing logic -
  * not a change to what is fingerprinted.
  */
 export function computeInputFingerprint(input: EngineInput): Fingerprint {
@@ -115,7 +115,7 @@ function assessLock(input: EngineInput, status: EngineOutput['status']): LockAss
  *
  * - SAFE: every in-scope category is drawn and every self-check passed.
  * - UNSAFE: the draw cannot be used; `unsafeReasons` say why. No pool, bracket or candidate is
- *   returned — never a partial or guessed draw (categories keep their readiness and reasons).
+ *   returned - never a partial or guessed draw (categories keep their readiness and reasons).
  * - FAILED: an execution failure (a defect or an unreadable input), not a business outcome;
  *   `failure` carries a stable code. Nothing is returned but the failure.
  */
@@ -182,7 +182,7 @@ function drawChecked(input: EngineInput): EngineOutput {
     }
   }
 
-  // Stages 1–4. They run only on a rule set that passed assessment and an input within limits.
+  // Stages 1-4. They run only on a rule set that passed assessment and an input within limits.
   const findings: QualityFinding[] = [];
   const drawFindings: QualityFinding[] = [];
   let categories: CategoryResult[] = [];
@@ -236,7 +236,7 @@ function drawChecked(input: EngineInput): EngineOutput {
         );
       }
       const template = rs.categoryTemplates.find((t) => t.code === c.templateCode);
-      // Stages 5–14 run only for a READY category; a blocked category places nothing.
+      // Stages 5-14 run only for a READY category; a blocked category places nothing.
       const draw =
         blockedReasons.length === 0 && template
           ? drawCategory({ rs, category: c, template, entries: entryById, seed: input.seed, limits })

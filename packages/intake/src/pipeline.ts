@@ -57,7 +57,7 @@ export interface IntakeResult {
 }
 
 /**
- * RAW → NORMALIZED → RESOLVED (PHASE2_PLAN §1). Pure: the same bytes and rule set always give the
+ * RAW -> NORMALIZED -> RESOLVED (PHASE2_PLAN §1). Pure: the same bytes and rule set always give the
  * same result and snapshot fingerprint. Bad data never throws; it becomes issues. Only a source
  * that cannot be read as the expected table is fatal.
  */

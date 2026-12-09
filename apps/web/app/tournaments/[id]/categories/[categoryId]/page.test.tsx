@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { api } from '../../../../../lib/api';
 import CategoryDetailPage from './page';
 
-/** Each test gets its own SWR cache — otherwise a later test's differently-mocked response is
+/** Each test gets its own SWR cache - otherwise a later test's differently-mocked response is
  * masked by a still-warm cache entry from an earlier test using the same key. */
 function renderIsolated(ui: React.ReactElement) {
   return render(<SWRConfig value={{ provider: () => new Map(), dedupingInterval: 0 }}>{ui}</SWRConfig>);
@@ -225,8 +225,8 @@ describe('CategoryDetailPage', () => {
   });
 });
 
-describe('CategoryDetailPage — UX slice 0 (visual foundation + workspace)', () => {
-  it('never shows a raw lifecycle enum value — only the translated label', async () => {
+describe('CategoryDetailPage - UX slice 0 (visual foundation + workspace)', () => {
+  it('never shows a raw lifecycle enum value - only the translated label', async () => {
     setupHappyPath();
     renderIsolated(<CategoryDetailPage />);
     expect((await screen.findAllByText('Draf')).length).toBeGreaterThan(0);
@@ -235,7 +235,7 @@ describe('CategoryDetailPage — UX slice 0 (visual foundation + workspace)', ()
     expect(screen.queryByText('LOCKED')).not.toBeInTheDocument();
   });
 
-  it('never shows a raw GREEN/YELLOW/RED quality value — only the translated badge text', async () => {
+  it('never shows a raw GREEN/YELLOW/RED quality value - only the translated badge text', async () => {
     setupHappyPath();
     renderIsolated(<CategoryDetailPage />);
     expect((await screen.findAllByText('Aman')).length).toBeGreaterThan(0);

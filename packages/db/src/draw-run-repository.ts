@@ -125,7 +125,7 @@ export async function claimQueuedDrawRun(db: Db, drawRunId: string): Promise<Dra
   return rows[0] ?? null;
 }
 
-/** QUEUED runs older than `staleMs` — either the enqueue message was lost, or a worker crashed before claiming. */
+/** QUEUED runs older than `staleMs` - either the enqueue message was lost, or a worker crashed before claiming. */
 export async function findStaleQueuedRuns(db: Db, staleMs: number): Promise<readonly string[]> {
   const rows = await db.query<{ id: string }>(
     `select id from draw_run where status = 'QUEUED' and requested_at < now() - ($1 || ' milliseconds')::interval order by requested_at`,
@@ -136,7 +136,7 @@ export async function findStaleQueuedRuns(db: Db, staleMs: number): Promise<read
 
 /**
  * RUNNING runs whose worker died mid-execution (never reached SAFE/UNSAFE/FAILED). Not
- * re-claimable — the guard only allows QUEUED→RUNNING→{SAFE,UNSAFE,FAILED}, never RUNNING→QUEUED,
+ * re-claimable - the guard only allows QUEUED->RUNNING->{SAFE,UNSAFE,FAILED}, never RUNNING->QUEUED,
  * and a crashed worker's own transaction never committed, so nothing partial was persisted. The
  * correct recovery is `failStuckDrawRun`, which closes the row out as FAILED with a stable reason;
  * the caller creates a fresh DrawRun if the draw is still wanted.
@@ -329,7 +329,7 @@ export interface ExecuteDrawRunResult {
 
 /**
  * Runs the frozen engine and persists its output transactionally: either the whole result
- * (categories, candidates, and — if SAFE — revision 1 with its pools/brackets/matches and a
+ * (categories, candidates, and - if SAFE - revision 1 with its pools/brackets/matches and a
  * quality report) is committed together with the run's final status, or none of it is.
  *
  * Idempotent / worker-restart-safe: `claimQueuedDrawRun` only succeeds once per run, so a retry

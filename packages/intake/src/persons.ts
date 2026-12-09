@@ -4,7 +4,7 @@ import type { ConflictField, IntakeIssue, NormalizedRow, Person } from './types.
 
 /**
  * Entity resolution (PHASE2_PLAN §5). A person is identified by the normalized NIK string when
- * present — even an invalid-format NIK is a stable identifier within one export — otherwise by
+ * present - even an invalid-format NIK is a stable identifier within one export - otherwise by
  * the row. Attributes are adopted only when every row agrees; disagreement is surfaced, never
  * resolved by picking one. Persons are never merged on name similarity.
  */

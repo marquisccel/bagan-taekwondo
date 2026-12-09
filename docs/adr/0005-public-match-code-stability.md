@@ -14,12 +14,12 @@ match because one athlete moved would invalidate printed schedules.
   revisions) from the **public code** (`public_code`).
 - Codes are allocated per arena in schedule order **when a revision is submitted for review**,
   while it is still `DRAFT` (content, including codes, is frozen from `REVIEW` onward).
-- `match_code_registry` records `(tournament, public_code) → match_uid`. A code is issued once,
+- `match_code_registry` records `(tournament, public_code) -> match_uid`. A code is issued once,
   never deleted, never re-assigned to another match, and can be retired exactly once.
 - On a new revision, a match whose `match_uid` survives keeps its code; new matches take the next
   unused code in their arena; removed matches retire their code. The amendment notice lists
   changed, new and retired codes.
-- Moving an athlete between existing pools changes slot contents only — no code changes.
+- Moving an athlete between existing pools changes slot contents only - no code changes.
 
 ## Consequences
 
@@ -28,8 +28,8 @@ match because one athlete moved would invalidate printed schedules.
 
 ## Alternatives rejected
 
-- **Sequential renumbering per revision** — breaks printed material after every correction.
-- **Codes derived from position** (arena + round + index) — change whenever pools are re-ordered.
+- **Sequential renumbering per revision** - breaks printed material after every correction.
+- **Codes derived from position** (arena + round + index) - change whenever pools are re-ordered.
 
 ## Enforced by
 

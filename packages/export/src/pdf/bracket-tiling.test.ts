@@ -10,7 +10,7 @@ function bracketFor(n: number) {
   return bracket;
 }
 
-describe('tileBracketMatches (large bracket pagination — ACCEPTANCE §5)', () => {
+describe('tileBracketMatches (large bracket pagination - ACCEPTANCE §5)', () => {
   it('does not tile a bracket at or below the tile threshold', () => {
     for (const n of [8, 16, 32]) {
       const tiles = tileBracketMatches(bracketFor(n));

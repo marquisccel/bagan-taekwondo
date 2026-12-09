@@ -105,7 +105,7 @@ async function seed(db: TestDb) {
 }
 
 for (const backend of testBackends()) {
-  describe(`database invariants — ${backend.name}`, () => {
+  describe(`database invariants - ${backend.name}`, () => {
     let db: TestDb;
     beforeAll(async () => {
       db = await backend.open();

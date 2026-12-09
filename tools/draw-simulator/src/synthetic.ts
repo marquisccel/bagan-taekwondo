@@ -6,8 +6,8 @@ import { toCsv } from '@bagantkd/intake';
 /**
  * Deterministic synthetic registration exports for load and robustness testing (5k, 10k).
  *
- * Distributions are shaped after the 2026 aggregates (SOURCE_ANALYSIS §2) — stream and division
- * mix, belt ranges per stream, one dominant contingent (~27%) — but every row is invented: no
+ * Distributions are shaped after the 2026 aggregates (SOURCE_ANALYSIS §2) - stream and division
+ * mix, belt ranges per stream, one dominant contingent (~27%) - but every row is invented: no
  * real names, NIK or birth dates. Integer arithmetic only, so the output is byte-identical on
  * every platform for the same (rows, seed, options).
  *
@@ -129,7 +129,7 @@ function pick<T>(rng: Prng, items: Weighted<T>): T {
   throw new Error('unreachable');
 }
 
-/** Approximately normal integer: mean ± spread using the sum of four uniforms (Irwin–Hall). */
+/** Approximately normal integer: mean ± spread using the sum of four uniforms (Irwin-Hall). */
 function around(rng: Prng, mean: number, spread: number): number {
   let sum = 0;
   for (let i = 0; i < 4; i += 1) sum += rng.nextBelow(2 * spread + 1) - spread;
@@ -157,7 +157,7 @@ function contingentNames(count: number): string[] {
 }
 
 function contingentWeights(names: readonly string[]): Weighted<string> {
-  // One dominant contingent (~27%), one large (~10.5%), long tail ~ 1/rank — matching 2026 (F-12).
+  // One dominant contingent (~27%), one large (~10.5%), long tail ~ 1/rank - matching 2026 (F-12).
   return names.map(
     (n, i) => [n, i === 0 ? 2700 : i === 1 ? 1050 : Math.max(1, Math.floor(1750 / (i + 2)))] as const,
   );

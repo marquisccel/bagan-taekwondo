@@ -15,7 +15,7 @@ import { newArena, newTournament, TEST_NIK_KEYS } from './testing/seed.js';
 import { testBackends, type TestDb } from './testing/test-db.js';
 
 /**
- * Phase 6 — export-source: `loadExportModel` reads a real persisted revision (via the same
+ * Phase 6 - export-source: `loadExportModel` reads a real persisted revision (via the same
  * intake -> draw -> persist pipeline draw-run.db.test.ts proves) and must map it onto the
  * ExportModel exactly, with no NIK, and deterministically across repeated reads.
  */
@@ -26,7 +26,7 @@ const ruleSet = JSON.parse(
 const csv = readFileSync(root('fixtures/intake/dirty-cases.csv'));
 
 for (const backend of testBackends()) {
-  describe(`export-source (loadExportModel) — ${backend.name}`, () => {
+  describe(`export-source (loadExportModel) - ${backend.name}`, () => {
     let db: TestDb;
     let revisionId: string;
     let expected: EngineOutput;

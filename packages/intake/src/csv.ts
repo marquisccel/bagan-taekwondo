@@ -3,7 +3,7 @@ import { DomainError } from '@bagantkd/shared';
 /**
  * RFC 4180 CSV parser. Handles quoted fields, escaped quotes, commas and newlines inside
  * quotes, CRLF/LF line endings, a UTF-8 BOM, and a missing final newline (the 2026 export
- * has none, which made `wc -l` undercount by one — SOURCE_ANALYSIS F-01).
+ * has none, which made `wc -l` undercount by one - SOURCE_ANALYSIS F-01).
  */
 export interface CsvTable {
   readonly header: readonly string[];

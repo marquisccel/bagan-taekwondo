@@ -552,7 +552,7 @@ async function loadPoolEntries(
 
 /**
  * The engine's own quality verdict for the change (never re-implemented elsewhere). Null when the
- * category is not pooled (nothing to evaluate) — the command is then simply GREEN.
+ * category is not pooled (nothing to evaluate) - the command is then simply GREEN.
  */
 async function evaluateChange(
   tx: SqlExecutor,
@@ -722,7 +722,7 @@ async function applyOnce(tx: SqlExecutor, cmd: DrawCommand, actor: CommandActor)
     const to = nextLifecycle(rev.lifecycle as never, cmd.action);
     if (!to) return reject('INVALID_COMMAND', [`${rev.lifecycle} does not accept ${cmd.action}`]);
     // Lock the row and re-verify the expected version now, before any side effect (e.g. SUBMIT's
-    // match-code allocation) runs — the row lock is held for the rest of this transaction, so the
+    // match-code allocation) runs - the row lock is held for the rest of this transaction, so the
     // later single UPDATE (lifecycle + lock_version+1, still keyed on this same expectedLockVersion
     // for defense-in-depth) cannot lose a race with another writer.
     const [locked] = await tx.query<RevisionRow>(`select * from draw_revision where id = $1 for update`, [
@@ -911,7 +911,7 @@ async function applyOnce(tx: SqlExecutor, cmd: DrawCommand, actor: CommandActor)
 
   // Acquire the row lock (and bump the version) BEFORE mutating content, so a concurrent command
   // against the same revision blocks here and then loses the CAS once this transaction commits.
-  // draw_revision_guard requires every update to increment lock_version by exactly one — there is
+  // draw_revision_guard requires every update to increment lock_version by exactly one - there is
   // no legal way to "undo" a bump, so a content rejection after a successful CAS throws instead
   // (ContentRejected), rolling back this whole transaction including the CAS; applyDrawCommand
   // then records the rejection in a fresh transaction that never touched draw_revision.
@@ -1121,7 +1121,7 @@ async function copyRevisionContent(
  * Applies one domain command with full retry-on-audit-race semantics: the audit hash chain is
  * shared per tournament, so two commands against different revisions of the same tournament can
  * race for the chain head; the loser's whole transaction is retried (idempotency guarantees the
- * retry is safe — re-checking `draw_command` first is the very first thing `applyOnce` does).
+ * retry is safe - re-checking `draw_command` first is the very first thing `applyOnce` does).
  */
 export async function applyDrawCommand(
   db: Db,

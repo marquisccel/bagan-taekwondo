@@ -1,7 +1,7 @@
 # Architecture Decision Records
 
-Each ADR states the context, the decision, its consequences, the alternatives rejected, and —
-where the decision is a rule — **how it is enforced** (test, constraint, trigger or lint rule).
+Each ADR states the context, the decision, its consequences, the alternatives rejected, and -
+where the decision is a rule - **how it is enforced** (test, constraint, trigger or lint rule).
 A decision that cannot be enforced mechanically says so.
 
 | ADR                                          | Decision                                                  | Status   |

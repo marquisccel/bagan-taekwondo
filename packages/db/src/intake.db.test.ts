@@ -18,7 +18,7 @@ import { newTournament, TEST_NIK_KEYS } from './testing/seed.js';
 import { dbError, testBackends, type TestDb } from './testing/test-db.js';
 
 /**
- * E5 — intake persistence invariants on every backend, with the dirty-data regression fixture.
+ * E5 - intake persistence invariants on every backend, with the dirty-data regression fixture.
  */
 const root = (p: string) => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
 const ruleSet = JSON.parse(
@@ -32,7 +32,7 @@ const count = async (db: TestDb, sql: string, params: unknown[]) =>
   Number((await db.query<{ n: string }>(sql, params))[0]?.n);
 
 for (const backend of testBackends()) {
-  describe(`intake persistence — ${backend.name}`, () => {
+  describe(`intake persistence - ${backend.name}`, () => {
     let db: TestDb;
     let t: Awaited<ReturnType<typeof newTournament>>;
     let result: IntakeResult;
@@ -332,7 +332,7 @@ for (const backend of testBackends()) {
       });
     });
 
-    describe('RAW → NORMALIZED → RESOLVED', () => {
+    describe('RAW -> NORMALIZED -> RESOLVED', () => {
       const transformation = async (ref: string, field: string) =>
         (
           await db.query<{ id: string }>(

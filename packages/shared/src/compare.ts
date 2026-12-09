@@ -4,7 +4,7 @@
  */
 export type Comparator<T> = (a: T, b: T) => number;
 
-/** Orders strings by UTF-16 code units — identical on every platform and locale. */
+/** Orders strings by UTF-16 code units - identical on every platform and locale. */
 export const compareStrings: Comparator<string> = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 export const compareNumbers: Comparator<number> = (a, b) => (a < b ? -1 : a > b ? 1 : 0);

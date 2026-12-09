@@ -21,7 +21,7 @@ import { newArena, newTournament, TEST_NIK_KEYS } from './testing/seed.js';
 import { dbError, testBackends, type TestDb } from './testing/test-db.js';
 
 /**
- * Phase 4 — DrawRun persistence: the frozen engine's output, persisted transactionally and
+ * Phase 4 - DrawRun persistence: the frozen engine's output, persisted transactionally and
  * reloaded, must be semantically identical to calling the engine directly (ACCEPTANCE §Phase 4).
  */
 const root = (p: string) => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
@@ -31,7 +31,7 @@ const ruleSet = JSON.parse(
 const csv = readFileSync(root('fixtures/intake/dirty-cases.csv'));
 
 for (const backend of testBackends()) {
-  describe(`draw run persistence — ${backend.name}`, () => {
+  describe(`draw run persistence - ${backend.name}`, () => {
     let db: TestDb;
     let tournament: string;
     let officer: string;

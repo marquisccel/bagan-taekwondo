@@ -6,7 +6,7 @@ import { defineConfig } from 'vitest/config';
  *   property  *.property.test.ts   fast-check invariants, always run
  *   golden    *.golden.test.ts     real 2026 dataset from data/private (skipped with a notice if absent)
  *   db        *.db.test.ts         migrations + constraints on PGlite, and on real PostgreSQL when DATABASE_URL is set
- *   render    *.render.test.ts     Phase 6 PDF/XLSX rendering via headless Chromium — slow, isolated from the fast unit loop
+ *   render    *.render.test.ts     Phase 6 PDF/XLSX rendering via headless Chromium - slow, isolated from the fast unit loop
  */
 const workspaceSource = {
   resolve: { conditions: ['source', 'module', 'browser', 'development|production'] },

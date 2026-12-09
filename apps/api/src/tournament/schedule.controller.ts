@@ -30,7 +30,7 @@ interface SlotRowDb {
 }
 
 /** `categoryKey` is `TEMPLATE|DIM=VALUE|DIM=VALUE|...` (packages/intake/src/categories.ts,
- * `deriveCategory`) — a plain lookup, not a re-derivation. */
+ * `deriveCategory`) - a plain lookup, not a re-derivation. */
 function categoryKeyDims(categoryKey: string): ReadonlyMap<string, string> {
   const dims = new Map<string, string>();
   for (const part of categoryKey.split('|').slice(1)) {

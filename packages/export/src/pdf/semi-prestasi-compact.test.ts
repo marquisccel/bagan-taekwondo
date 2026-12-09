@@ -92,7 +92,7 @@ describe('semi-prestasi compact sheet HTML (AUD-012)', () => {
     expect(html.match(/<div class="cat-heading">/g)).toHaveLength(4);
   });
 
-  it('does not repeat the category name inside individual pool cards (final polish §3) — it appears once, in the per-category heading', () => {
+  it('does not repeat the category name inside individual pool cards (final polish §3) - it appears once, in the per-category heading', () => {
     const { html } = build();
     expect(html).not.toContain('class="card-cat"');
     // the category heading text appears exactly once per category, never again per pool card
@@ -114,8 +114,8 @@ describe('semi-prestasi compact sheet HTML (AUD-012)', () => {
 
   it('prints an en dash (never an em dash) for a missing belt/height/weight and flags the gap in Indonesian', () => {
     const { html } = build({}, idOf('K-MISSING'));
-    expect(html.match(/<td class="num na">–<\/td>/g)).toHaveLength(4); // 2 participants x height/weight
-    expect(html.match(/<td class="na"><div class="clamp2">–<\/div><\/td>/g)).toHaveLength(2); // 2 participants x belt (left-aligned, not "num")
+    expect(html.match(/<td class="num na">-<\/td>/g)).toHaveLength(4); // 2 participants x height/weight
+    expect(html.match(/<td class="na"><div class="clamp2">-<\/div><\/td>/g)).toHaveLength(2); // 2 participants x belt (left-aligned, not "num")
     expect(html).toContain('Data belum lengkap: sabuk, tinggi badan, berat badan.');
     expect(html).not.toContain('—');
   });
@@ -131,7 +131,7 @@ describe('semi-prestasi compact sheet HTML (AUD-012)', () => {
     expect(html).toContain('>35,5</td>');
   });
 
-  it("uses the rule set's own curated belt label when the model carries one, showing only the color — never the raw GEUP_N code or the rank prefix", () => {
+  it("uses the rule set's own curated belt label when the model carries one, showing only the color - never the raw GEUP_N code or the rank prefix", () => {
     const base = makeSemiPrestasiFixtureModel([{ key: 'BL', discipline: 'KYORUGI', poolSizes: [2] }]);
     const labelled = {
       ...base,
@@ -152,14 +152,14 @@ describe('semi-prestasi compact sheet HTML (AUD-012)', () => {
     expect(html).not.toContain('Geup 9');
   });
 
-  it('never shows a raw engine reason code — pool warnings are an audit (CATEGORY_DRAW) concern, not operational', () => {
+  it('never shows a raw engine reason code - pool warnings are an audit (CATEGORY_DRAW) concern, not operational', () => {
     const { html } = build();
     expect(html).not.toContain('POOL_CLOSED_BY_SIZE_LIMIT');
     expect(html).not.toContain('POOL_SIZE_PREFERENCE');
     expect(html).not.toContain('POOL_RANGE');
     expect(html).not.toContain('POOL_CONTINGENT_MIX');
     expect(html).not.toContain('class="code-tag"');
-    // the persisted warning itself is untouched on the model — only this operational document hides it
+    // the persisted warning itself is untouched on the model - only this operational document hides it
     const raw = model.categories.find((c) => c.categoryKey === 'K-RAW-KEY-|-STREAM=SEMI');
     expect(raw?.pools[0]?.warnings).toContain('POOL_CLOSED_BY_SIZE_LIMIT');
   });
@@ -229,14 +229,14 @@ describe('semi-prestasi compact sheet HTML (AUD-012)', () => {
     }
   });
 
-  it('every pool row is uniformly full width regardless of bracket size — there is no adaptive wide/compact card distinction (layout correction)', () => {
+  it('every pool row is uniformly full width regardless of bracket size - there is no adaptive wide/compact card distinction (layout correction)', () => {
     const m = makeSemiPrestasiFixtureModel([{ key: 'W', discipline: 'KYORUGI', poolSizes: [16, 4] }]);
     const { html } = buildSemiPrestasiCompactSheetHtml(m, opts, null);
     expect(html).not.toContain('wide');
     expect(html.match(/class="card"/g)).toHaveLength(2);
-    // both pools' brackets are drawn from the same nominal area config (POOL_BRACKET_AREA) — the
+    // both pools' brackets are drawn from the same nominal area config (POOL_BRACKET_AREA) - the
     // 16-slot bracket's own width/height are simply larger, never stretched to fill the container
-    // (that used to inflate a small bracket far more than a large one — visual polish pass)
+    // (that used to inflate a small bracket far more than a large one - visual polish pass)
     expect(
       html.match(/<svg width="[\d.]+" height="[\d.]+" viewBox="0 0 [\d.]+ [\d.]+" style="display:block"/g),
     ).toHaveLength(2);
@@ -274,7 +274,7 @@ describe('semi-prestasi compact sheet HTML (AUD-012)', () => {
     expect(html).not.toMatch(/<div class="nm[^"]*">[^<]*<\/div><div class="ct/);
   });
 
-  it('a normal 1–4 participant multi-word belt color never needs 3 lines (table refinement §4) — clamped to at most 2', () => {
+  it('a normal 1-4 participant multi-word belt color never needs 3 lines (table refinement §4) - clamped to at most 2', () => {
     const twoWord = makeSemiPrestasiFixtureModel([{ key: 'BW', discipline: 'KYORUGI', poolSizes: [2] }]);
     const labelled = {
       ...twoWord,
@@ -389,7 +389,7 @@ describe('3-participant bracket structure (official bracket structure, PDF Prese
     expect(html.match(/<div class="nm clamp2">/g)).toHaveLength(2);
   });
 
-  it('a 4-participant pool remains two semifinals + a final (unaffected by the walkover fix — no byes at n=4)', () => {
+  it('a 4-participant pool remains two semifinals + a final (unaffected by the walkover fix - no byes at n=4)', () => {
     const m = makeSemiPrestasiFixtureModel([{ key: 'T4', discipline: 'KYORUGI', poolSizes: [4] }]);
     const category = m.categories[0]!;
     const bracket = category.pools[0]!.bracket!;

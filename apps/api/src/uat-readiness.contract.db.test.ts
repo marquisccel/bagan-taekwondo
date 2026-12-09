@@ -62,7 +62,7 @@ interface EntriesBody {
   facets: { categories: { id: string; displayName: string }[] };
 }
 
-describe.skipIf(!adminUrl)('UAT read contracts — postgres', () => {
+describe.skipIf(!adminUrl)('UAT read contracts - postgres', () => {
   let app: INestApplication;
   let db: Db;
   let dropDb: () => Promise<void>;

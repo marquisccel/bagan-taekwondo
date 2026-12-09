@@ -9,7 +9,7 @@ const opts = { mode: 'OFFICIAL' as const, generatedAt: '2026-08-27T10:00:00Z', v
 /**
  * exceljs's bundled .d.ts declares `load(buffer: Buffer, …)`, and under this repo's root
  * typecheck (tsconfig.lint.json) that `Buffer` resolves to a different generic instantiation than
- * the one `Buffer.from()` itself produces here — a duplicate-@types/node identity mismatch, not a
+ * the one `Buffer.from()` itself produces here - a duplicate-@types/node identity mismatch, not a
  * real runtime incompatibility (exceljs happily accepts any real Buffer). Casting the function
  * itself sidesteps the structural comparison instead of fighting it at every call site.
  */

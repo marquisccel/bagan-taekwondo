@@ -133,8 +133,8 @@ export interface CreateExportRequestArgs {
 }
 
 /**
- * Creates a REQUESTED export row, or — if an export with the exact same source + parameters
- * fingerprints is already REQUESTED, GENERATING, or READY for this revision/scope — returns that
+ * Creates a REQUESTED export row, or - if an export with the exact same source + parameters
+ * fingerprints is already REQUESTED, GENERATING, or READY for this revision/scope - returns that
  * one unchanged instead of enqueueing duplicate work. This is what makes a client retry (double
  * click, redelivered request) safe: the same logical export is never generated twice, and a
  * previously FAILED attempt with the same fingerprints is deliberately NOT reused, so retrying
@@ -196,7 +196,7 @@ export async function createExportRequest(
 /**
  * Atomically claims one REQUESTED export for rendering (`UPDATE ... WHERE status = 'REQUESTED'`),
  * exactly like `claimQueuedDrawRun`. Two workers (or a worker racing a reconciliation retry) can
- * only have one claim succeed — Postgres row-level locking makes the loser's UPDATE match zero
+ * only have one claim succeed - Postgres row-level locking makes the loser's UPDATE match zero
  * rows. Returns `null` if the export was already claimed, finished, or does not exist.
  */
 export async function claimExport(db: Db, exportId: string): Promise<ExportArtifactRow | null> {
@@ -214,7 +214,7 @@ export interface CompleteExportArgs {
   readonly storageKey: string;
   readonly filename: string;
   readonly sizeBytes: number;
-  /** The semantic export fingerprint (deterministic logical content — see packages/export). */
+  /** The semantic export fingerprint (deterministic logical content - see packages/export). */
   readonly outputFingerprint: string;
   /** sha256 of the final binary file bytes. */
   readonly fileSha256: string;
@@ -223,7 +223,7 @@ export interface CompleteExportArgs {
 /**
  * Marks a GENERATING export READY with its storage location and fingerprints, atomically guarded
  * so only a genuinely GENERATING row can complete (never a REQUESTED row that skipped claiming, and
- * never twice). Returns `false` if the row had already left GENERATING — the caller (worker) should
+ * never twice). Returns `false` if the row had already left GENERATING - the caller (worker) should
  * treat that as "someone else already finished it" and discard the freshly rendered file rather
  * than erroring.
  */
@@ -240,10 +240,10 @@ export async function completeExport(db: Db, exportId: string, args: CompleteExp
 
 /**
  * Marks a GENERATING export FAILED with a stable machine-readable code. `errorMessage` must
- * already be a safe, operator-facing string picked by the caller (e.g. `e.message`) — never a raw
+ * already be a safe, operator-facing string picked by the caller (e.g. `e.message`) - never a raw
  * stack trace or renderer internals; nothing here sanitizes it. Atomically guarded like
  * `completeExport`; returns `false` if the row had already left GENERATING (e.g. two reconciliation
- * sweeps racing on the same stuck row — exactly one wins).
+ * sweeps racing on the same stuck row - exactly one wins).
  */
 export async function failExport(
   db: Db,
@@ -280,7 +280,7 @@ export async function listExportsForRevision(
   return rows.map(toRow);
 }
 
-/** REQUESTED exports older than `staleMs` — the enqueue message was lost, or a worker crashed before claiming. */
+/** REQUESTED exports older than `staleMs` - the enqueue message was lost, or a worker crashed before claiming. */
 export async function findStaleRequestedExports(db: Db, staleMs: number): Promise<readonly string[]> {
   const rows = await db.query<{ id: string }>(
     `select id from export_artifact where status = 'REQUESTED' and requested_at < now() - ($1 || ' milliseconds')::interval order by requested_at`,

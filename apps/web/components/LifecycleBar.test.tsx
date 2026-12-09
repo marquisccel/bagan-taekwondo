@@ -80,7 +80,7 @@ describe('LifecycleBar', () => {
     await waitFor(() => expect(onChanged).toHaveBeenCalledOnce());
   });
 
-  it('calls onConflict, not onChanged, on REVISION_CONFLICT — never silently retries', async () => {
+  it('calls onConflict, not onChanged, on REVISION_CONFLICT - never silently retries', async () => {
     mockAuth('TECHNICAL_DELEGATE');
     vi.mocked(api.lock).mockResolvedValue({
       outcome: 'REJECTED',

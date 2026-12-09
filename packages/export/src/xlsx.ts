@@ -43,7 +43,7 @@ const feederText = (
  * A human-usable workbook, not a database dump (ACCEPTANCE §9): eight fixed Indonesian-labeled
  * sheets built entirely from the canonical ExportModel, in the model's own deterministic order.
  * Every sheet leads with human-readable columns (the same `presentation.ts` labels every PDF
- * uses — one centralized mapping, never duplicated) and keeps the raw technical fields (category
+ * uses - one centralized mapping, never duplicated) and keeps the raw technical fields (category
  * key, reason codes) as clearly-separate trailing "(Teknis)" columns for reconciliation, rather
  * than letting them dominate the sheet. No NIK anywhere, no formulas (nothing here needs one).
  */

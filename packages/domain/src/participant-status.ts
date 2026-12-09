@@ -2,8 +2,8 @@ import type { EligibilityStatus, RegistrationStatus } from './enums.js';
 
 /**
  * Two independent concerns (ADR-0011):
- * - RegistrationStatus — administrative facts (registered, verified, withdrew, disqualified, absent).
- * - EligibilityStatus  — whether the draw engine may place the entry under the active rule set.
+ * - RegistrationStatus - administrative facts (registered, verified, withdrew, disqualified, absent).
+ * - EligibilityStatus  - whether the draw engine may place the entry under the active rule set.
  *
  * VERIFIED does not imply READY: a verified athlete can still be BLOCKED by a missing rule
  * (e.g. an unknown weight class) or an unresolved data-quality ERROR.

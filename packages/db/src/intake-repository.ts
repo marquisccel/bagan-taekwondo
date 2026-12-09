@@ -20,7 +20,7 @@ export interface SqlExecutor {
 }
 
 /**
- * INITIAL: the tournament's first import — batch, rows, transformations, issues, snapshot AND the
+ * INITIAL: the tournament's first import - batch, rows, transformations, issues, snapshot AND the
  * live participant tables (contingents, athletes, entries, members, groups).
  * REIMPORT: batch, rows, transformations, issues and a new snapshot only. Live entries are never
  * touched; the difference is reported by diffIntake and applied by a reviewed command (Phase 4).
@@ -170,7 +170,7 @@ export async function persistIntake(tx: SqlExecutor, args: PersistIntakeArgs): P
   );
   await tx.query(`update import_batch set status = 'PARSED' where id = $1`, [batchId]);
 
-  // 2. RAW → NORMALIZED transformations: every normalized, invalid or suggested field.
+  // 2. RAW -> NORMALIZED transformations: every normalized, invalid or suggested field.
   const transformations = result.rows.flatMap((row) =>
     (Object.entries(row.fields) as [string, Trace<string | number>][])
       .filter(([, t]) => t.outcome === 'NORMALIZED' || t.outcome === 'INVALID' || t.suggestion !== null)

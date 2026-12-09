@@ -9,7 +9,7 @@ import type { RuleSet } from '@bagantkd/rules';
 import { parseDrawSeed } from '@bagantkd/shared';
 import pg from 'pg';
 
-/** Seeds one SAFE candidate draw run for the E2E workflow spec — the same fixture data and steps
+/** Seeds one SAFE candidate draw run for the E2E workflow spec - the same fixture data and steps
  * apps/api's own contract tests use, just driven from the web app's E2E harness. */
 const root = (p: string) => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
 export const baseRuleSet = JSON.parse(
@@ -118,7 +118,7 @@ export interface SeededIntake {
 }
 
 /**
- * A tournament with its rule set and an imported registration, but NO draw run yet — the operator
+ * A tournament with its rule set and an imported registration, but NO draw run yet - the operator
  * creates the draw from the UI (UAT flow). `bytes` is a registration export (see `kyorugiSemiCsv`).
  */
 export async function seedIntakeOnly(

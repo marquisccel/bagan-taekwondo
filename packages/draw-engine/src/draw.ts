@@ -17,8 +17,8 @@ import type { EngineLimits } from './limits.js';
 import type { BuiltCategory } from './stages.js';
 
 /**
- * Stages 5–14 for one READY category: pools (5–7), brackets with byes, seeds and contingent
- * separation (8–11), match identities (12), quality inputs (13) and explanations (14).
+ * Stages 5-14 for one READY category: pools (5-7), brackets with byes, seeds and contingent
+ * separation (8-11), match identities (12), quality inputs (13) and explanations (14).
  * Pool formation never looks at bracket placement; placement never changes a pool (Phase 3E).
  */
 export interface CategoryDraw {

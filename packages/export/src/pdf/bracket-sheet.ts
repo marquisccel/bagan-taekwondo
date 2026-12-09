@@ -29,7 +29,7 @@ function roundOneHtml(slots: readonly ExportBracketSlot[]): string {
   // Explicit fixed column widths (table refinement §7): Kontingen is bounded rather than left to
   // consume whatever the browser's auto layout doesn't give Peserta, and Unggulan is wide enough
   // that the single word never wraps ("Ungg" / "ulan"). Peserta is the sole unset column, so it
-  // gets whatever remains — the widest column, as intended. Slot/Unggulan are short numbers, so both
+  // gets whatever remains - the widest column, as intended. Slot/Unggulan are short numbers, so both
   // they and their headers are centered rather than left-aligned (visual polish pass).
   return `
     <div class="section">
@@ -66,7 +66,7 @@ function roundHtml(round: number, matches: readonly ExportMatch[]): string {
 
 /**
  * `forceNewPage`: only a bracket large enough to need multiple visual tiles gets its round-by-round
- * list pushed to a fresh page — a small semi-prestasi bracket (1 tile, e.g. a 3- or 4-person pool)
+ * list pushed to a fresh page - a small semi-prestasi bracket (1 tile, e.g. a 3- or 4-person pool)
  * keeps both on the same page (PDF Presentation Remediation §11: never make the operator turn a page
  * merely to understand a 3-person bracket).
  */
@@ -85,7 +85,7 @@ function daftarPertandinganHtml(bracket: ExportBracket, forceNewPage: boolean): 
 /**
  * The visual bracket itself (ACCEPTANCE §4): one or more tiled diagrams (bracket-tiling.ts) so a
  * 128-entry bracket never gets forced onto one unreadable page, each drawn purely from the
- * persisted feeder graph (bracket-geometry.ts / bracket-svg.ts) — no recomputation of who plays
+ * persisted feeder graph (bracket-geometry.ts / bracket-svg.ts) - no recomputation of who plays
  * whom. The round-by-round table remains afterward as the existing, already-tested "Daftar
  * Pertandingan" reference list.
  */

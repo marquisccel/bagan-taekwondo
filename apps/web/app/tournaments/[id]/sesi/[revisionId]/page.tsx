@@ -33,7 +33,7 @@ const fmtBelt = (label: string | null, code: string | null): string =>
   label ?? (code ? humanizeCode(code) : '·');
 const genderWord = (g: string | null): string => (g === 'MALE' ? 'Putra' : g === 'FEMALE' ? 'Putri' : '·');
 
-/** One pool's rows within a category table — the whole `<tbody>` is the drop target, mirroring
+/** One pool's rows within a category table - the whole `<tbody>` is the drop target, mirroring
  * PoolCard's "whole card is a drop zone" pattern, just laid out as dense spreadsheet rows instead
  * of cards (per the team's request: match the committee's own SPS arena-tab look). The "Pool N"
  * heading row only appears when a category actually has more than one pool to switch between --

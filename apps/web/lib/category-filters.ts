@@ -9,7 +9,7 @@ export interface CategoryFilterState {
 
 export const EMPTY_FILTERS: CategoryFilterState = { search: '', discipline: '', readiness: '', quality: '' };
 
-/** Pure filter over already-fetched categories — no server round-trip, no rule logic recreated. */
+/** Pure filter over already-fetched categories - no server round-trip, no rule logic recreated. */
 export function filterCategories(
   categories: readonly CategorySummary[],
   f: CategoryFilterState,

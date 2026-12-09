@@ -26,7 +26,7 @@ function textEl(
 /**
  * Renders one bracket tile as a self-contained inline SVG (ACCEPTANCE §4): competitors on the
  * left, rounds progressing left-to-right, elbow connectors showing exactly which feeders join into
- * which match (read straight from `ExportFeeder` — never inferred), BYE and the true final clearly
+ * which match (read straight from `ExportFeeder` - never inferred), BYE and the true final clearly
  * marked. Geometry is deterministic (bracket-geometry.ts); this file only turns coordinates into
  * SVG markup.
  */

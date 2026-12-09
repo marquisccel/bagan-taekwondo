@@ -1,6 +1,6 @@
 # ADR-0012: Safety invariants define correctness; the 2026 draw is a quality benchmark
 
-- Status: Accepted (2026-09-11) — product-owner decision, supersedes PHASE0_PROPOSAL §3.4 wording
+- Status: Accepted (2026-09-11) - product-owner decision, supersedes PHASE0_PROPOSAL §3.4 wording
 
 ## Context
 
@@ -27,7 +27,7 @@ snapshot and includes rule exceptions; it is evidence of practice, not an optimu
 - Acceptance has two independent gates with different failure semantics (§5 of
   ACCEPTANCE_CRITERIA).
 - Claims are scoped: for n ≤ 8, bracket placement is "an exhaustive evaluation over the defined
-  bracket-position search space under the configured objective and constraints" — nothing more.
+  bracket-position search space under the configured objective and constraints" - nothing more.
 
 ## Enforced by
 

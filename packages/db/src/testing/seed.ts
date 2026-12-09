@@ -8,7 +8,7 @@ const fp = (s: string) => `sha256:${sha256Hex(s)}`;
 
 /**
  * A COMMITTED empty import batch and its (empty) intake snapshot: every draw run is bound to one.
- * Walks the batch lifecycle the only legal way: UPLOADED → PARSED → VALIDATED → COMMITTED.
+ * Walks the batch lifecycle the only legal way: UPLOADED -> PARSED -> VALIDATED -> COMMITTED.
  */
 export async function newSnapshot(
   db: Db,

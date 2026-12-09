@@ -9,10 +9,10 @@ import { ruleSetSchema, type PoolPolicy, type RuleSet } from './schema.js';
 export type RuleSetPurpose = 'SIMULATION' | 'CANDIDATE' | 'LOCK';
 
 /**
- * INVALID       — structurally broken; unusable for any purpose.
- * LOCK_BLOCKER  — usable for simulation/candidate; LOCK and PUBLISH refused.
- * LOCK_WARNING  — LOCK allowed only after a Technical Delegate acknowledges it.
- * INFO          — recorded in reports.
+ * INVALID       - structurally broken; unusable for any purpose.
+ * LOCK_BLOCKER  - usable for simulation/candidate; LOCK and PUBLISH refused.
+ * LOCK_WARNING  - LOCK allowed only after a Technical Delegate acknowledges it.
+ * INFO          - recorded in reports.
  */
 export type FindingLevel = 'INVALID' | 'LOCK_BLOCKER' | 'LOCK_WARNING' | 'INFO';
 

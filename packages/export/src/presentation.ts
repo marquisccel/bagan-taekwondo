@@ -1,11 +1,11 @@
 import type { ExportCategory, ExportQuality } from './model.js';
 
 /**
- * Presentation-only Indonesian localization for export documents (final polish pass — the export
+ * Presentation-only Indonesian localization for export documents (final polish pass - the export
  * architecture, lifecycle, fingerprints and persisted domain codes are unchanged; this module only
  * decides how they are WORDED on a rendered PDF/XLSX). Every mapping here is a display concern:
  * the underlying `ExportModel` still carries the raw domain code/enum value untouched, and every
- * formatter in this file is pure and driven only by its input — no I/O, no recomputation of
+ * formatter in this file is pure and driven only by its input - no I/O, no recomputation of
  * anything the draw engine or persistence layer already decided.
  *
  * One centralized module, reused by every PDF template and the XLSX builder, so a label is never
@@ -19,7 +19,7 @@ export const GENDER_LABEL: Readonly<Record<string, string>> = {
 };
 
 /**
- * The long-form wording ("Laki-laki"/"Perempuan") — structural reference: the legacy manually-produced
+ * The long-form wording ("Laki-laki"/"Perempuan") - structural reference: the legacy manually-produced
  * bracket sheet uses this form per participant row, distinct from `GENDER_LABEL`'s "Putra"/"Putri"
  * used in category titles/headings. Only the FINAL/OFFICIAL integrated bracket leaf uses this.
  */
@@ -62,7 +62,7 @@ export const REVISION_LIFECYCLE_LABEL: Readonly<Record<string, string>> = {
   SUPERSEDED: 'Digantikan',
 };
 
-/** Kyorugi/Poomsae are competition terminology, not translated — only cased for display. */
+/** Kyorugi/Poomsae are competition terminology, not translated - only cased for display. */
 export const DISCIPLINE_LABEL: Readonly<Record<string, string>> = {
   KYORUGI: 'Kyorugi',
   POOMSAE: 'Poomsae',
@@ -75,7 +75,7 @@ export const EXPORT_MODE_LABEL: Readonly<Record<'PREVIEW' | 'OFFICIAL', string>>
 
 /**
  * Human-safe explanations for the frozen Phase 3 engine's reason codes (packages/draw-engine/src/codes.ts,
- * the `POOL`, `BYE` and `FINDING` kinds — the only ones that reach an exported document). Codes are
+ * the `POOL`, `BYE` and `FINDING` kinds - the only ones that reach an exported document). Codes are
  * never renamed and never invented here; a code without an explicit entry falls back to
  * `humanizeCode`, which is always a plain, honest rendering of the code itself, never a
  * fabricated explanation.
@@ -89,10 +89,10 @@ export const WARNING_LABEL: Readonly<Record<string, string>> = {
   POOL_CLOSED_BY_SIZE_LIMIT: 'Pool ditutup karena mencapai batas ukuran maksimum.',
   POOL_IS_WHOLE_CATEGORY: 'Pool ini mencakup seluruh peserta pada kategori ini.',
   CATEGORY_HAS_ONE_ENTRY: 'Kategori ini hanya memiliki satu peserta.',
-  SINGLETON_WALKOVER: 'Peserta tunggal — ditetapkan sebagai walkover.',
-  SINGLETON_NO_COMPATIBLE_PARTNER: 'Peserta tunggal — tidak ditemukan pasangan pool yang sesuai.',
+  SINGLETON_WALKOVER: 'Peserta tunggal - ditetapkan sebagai walkover.',
+  SINGLETON_NO_COMPATIBLE_PARTNER: 'Peserta tunggal - tidak ditemukan pasangan pool yang sesuai.',
   SINGLE_CONTINGENT_NO_FEASIBLE_SWAP:
-    'Seluruh peserta berasal dari satu kontingen — tidak ada pertukaran yang memungkinkan.',
+    'Seluruh peserta berasal dari satu kontingen - tidak ada pertukaran yang memungkinkan.',
   CATEGORY_SINGLE_CONTINGENT: 'Seluruh peserta kategori ini berasal dari satu kontingen.',
   SAME_CONTINGENT_ROUND1_UNAVOIDABLE: 'Pertemuan sesama kontingen pada babak pertama tidak dapat dihindari.',
   BYE_TO_TOP_RANK: 'BYE diberikan kepada peserta peringkat teratas.',
@@ -106,7 +106,7 @@ export const WARNING_LABEL: Readonly<Record<string, string>> = {
   LARGE_BRACKET: 'Bagan berukuran besar.',
 };
 
-/** Turns SCREAMING_SNAKE_CASE into "Screaming Snake Case" — an honest fallback, never a fabricated explanation. */
+/** Turns SCREAMING_SNAKE_CASE into "Screaming Snake Case" - an honest fallback, never a fabricated explanation. */
 export function humanizeCode(code: string): string {
   return code
     .split('_')
@@ -158,16 +158,16 @@ export function disciplineLabel(value: string): string {
   return DISCIPLINE_LABEL[value] ?? humanizeCode(value);
 }
 
-/** "-29" -> "-29 kg" (real weight class codes are already "-NN"/"+NN" — see packages/rules/src/schema.ts). */
+/** "-29" -> "-29 kg" (real weight class codes are already "-NN"/"+NN" - see packages/rules/src/schema.ts). */
 export function weightClassLabel(code: string): string {
   return `${code} kg`;
 }
 
 /**
  * The operator-facing weight-class label (table-refinement pass): the canonical rule set only ever
- * defines a weight class as "-NN" (an upper-bound-only class) or "+NN" (a lower-bound-only class —
+ * defines a weight class as "-NN" (an upper-bound-only class) or "+NN" (a lower-bound-only class -
  * see the `/^[-+]\d+$/` schema in packages/rules/src/schema.ts; there is no third, bounded-range
- * form in this domain). Never mutates or reinterprets the canonical code — `-41` always means
+ * form in this domain). Never mutates or reinterprets the canonical code - `-41` always means
  * "at most 41kg" and is shown "Under 41 kg"; `+78` always means "over 78kg" and is shown
  * "Over 78 kg". A code outside that shape (should not occur for a real rule set) degrades to the
  * plain `weightClassLabel` form rather than inventing a reading of it.
@@ -183,7 +183,7 @@ type CategoryTitleShape = Pick<
   'discipline' | 'stream' | 'ageDivisionCode' | 'ageDivisionLabel' | 'gender' | 'weightClassCode' | 'movement'
 >;
 
-/** Shared composition for both title formatters below — only the weight-class wording and the join separator differ. */
+/** Shared composition for both title formatters below - only the weight-class wording and the join separator differ. */
 function categoryTitleParts(
   category: CategoryTitleShape,
   weightLabel: (code: string) => string,
@@ -204,16 +204,16 @@ function categoryTitleParts(
  * The canonical, single-source formatter for a category's human-readable display title
  * (ACCEPTANCE §2). Used by CATEGORY_DRAW, TOURNAMENT_DRAW_BOOK and the XLSX workbook so those
  * documents are never titled two different ways. Examples:
- *   "Kyorugi Prestasi — Cadet Putri — -29 kg"
- *   "Kyorugi Semi Prestasi — Pra Cadet C Putra — +53 kg"
- *   "Poomsae Prestasi — Dewasa Campuran — Tunggal"
+ *   "Kyorugi Prestasi - Cadet Putri - -29 kg"
+ *   "Kyorugi Semi Prestasi - Pra Cadet C Putra - +53 kg"
+ *   "Poomsae Prestasi - Dewasa Campuran - Tunggal"
  * The raw `categoryKey` is never used as a title; it remains available on the category as a
  * separate technical field for metadata/debug/reconciliation purposes.
  */
 export function formatCategoryDisplayName(category: CategoryTitleShape): string {
   return categoryTitleParts(category, weightClassLabel)
     .filter((part) => part && part.length > 0)
-    .join(' — ');
+    .join(' - ');
 }
 
 /**
@@ -222,7 +222,7 @@ export function formatCategoryDisplayName(category: CategoryTitleShape): string 
  * using the human weight-class phrasing ("Under 41 kg") instead of the raw "-41 kg" notation.
  * Reuses `categoryTitleParts` rather than a second parallel implementation, so the two formatters
  * can never drift apart on anything but wording/punctuation. Used by
- * SEMI_PRESTASI_COMPACT_DRAW_SHEET, POOL_SHEET and BRACKET_SHEET only — CATEGORY_DRAW and
+ * SEMI_PRESTASI_COMPACT_DRAW_SHEET, POOL_SHEET and BRACKET_SHEET only - CATEGORY_DRAW and
  * TOURNAMENT_DRAW_BOOK keep `formatCategoryDisplayName` as their audit-style title. Example:
  *   "Kyorugi Semi Prestasi · Pra Cadet C Putra · Under 41 kg"
  */
@@ -233,17 +233,17 @@ export function formatOperatorCategoryTitle(category: CategoryTitleShape): strin
 }
 
 // ---------------------------------------------------------------------------------------
-// Compact semi-prestasi draw sheet (AUD-012) — display helpers. Same rule as everything above:
+// Compact semi-prestasi draw sheet (AUD-012) - display helpers. Same rule as everything above:
 // pure, driven only by the persisted value, never inventing one that is missing.
 // ---------------------------------------------------------------------------------------
 
 /**
- * Shown wherever a persisted value (belt, height, weight, ...) is absent — never a guessed default.
+ * Shown wherever a persisted value (belt, height, weight, ...) is absent - never a guessed default.
  * An en dash, not an em dash (table refinement pass, item 1): the em dash is reserved for nothing in
  * these documents now, so this stays visually distinct from the middle-dot structural separator
  * while still reading as "no data" rather than a real value.
  */
-export const MISSING_VALUE = '–';
+export const MISSING_VALUE = '-';
 
 export const SEMI_PRESTASI_COMPACT_LABEL = {
   documentTitle: 'Lembar Drawing Ringkas Semi Prestasi',
@@ -270,14 +270,14 @@ export const SEMI_PRESTASI_COMPACT_LABEL = {
   incompleteData: 'Data belum lengkap',
 } as const;
 
-/** "geup 9 (kuning)" -> "Geup 9 (Kuning)" — capitalizes every word, including inside parentheses. */
+/** "geup 9 (kuning)" -> "Geup 9 (Kuning)" - capitalizes every word, including inside parentheses. */
 function titleCaseWords(s: string): string {
   return s.replace(/\p{L}[\p{L}'-]*/gu, (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
 }
 
 /**
  * The rule set's curated belt label is "<rank> (<color phrase>)", e.g. "Geup 9 (kuning)" or
- * "Dan 1 (hitam)" — real tournament/rule data (`rule_belt.label`), never invented here. Returns the
+ * "Dan 1 (hitam)" - real tournament/rule data (`rule_belt.label`), never invented here. Returns the
  * trailing parenthetical (the color phrase) when the label has that shape, null otherwise, so the
  * caller can fall back gracefully to the label as a whole.
  */
@@ -290,10 +290,10 @@ function beltColorPhrase(label: string): string | null {
  * The operator-facing belt label. Never a raw persisted code such as `GEUP_6` (ACCEPTANCE §6). For
  * the dense operational documents (compact sheet, pool sheet, bracket sheet) the short, primary form
  * is the belt COLOR alone ("Kuning", "Kuning Strip Hijau"), extracted from the rule set's own curated
- * label — never an invented color mapping. If the curated label doesn't have the expected
+ * label - never an invented color mapping. If the curated label doesn't have the expected
  * "<rank> (<color>)" shape, the whole label is shown title-cased instead of dropping it. Absent a
  * curated label entirely (older snapshots, synthetic fixtures), degrades gracefully to a plain
- * humanized rendering of the code ("GEUP_9" -> "Geup 9"), and to "—" when there is no code at all.
+ * humanized rendering of the code ("GEUP_9" -> "Geup 9"), and to "-" when there is no code at all.
  */
 export function beltDisplay(beltCode: string | null, beltLabel?: string | null): string {
   if (beltLabel && beltLabel.trim().length > 0) {
@@ -341,7 +341,7 @@ export function participantCountLabel(count: number): string {
 }
 
 /**
- * One shared "N error, M peringatan[, K info]" line for a revision's draw quality — used by every
+ * One shared "N error, M peringatan[, K info]" line for a revision's draw quality - used by every
  * audit-oriented document (Laporan Analisis Drawing, the compact sheet's revision-scope summary) so
  * it is never worded two different ways. Zero-count levels are omitted; returns `null` when there is
  * nothing to report at all, so a caller can skip the line entirely rather than print "0 error".

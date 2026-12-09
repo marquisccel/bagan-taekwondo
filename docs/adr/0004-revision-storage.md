@@ -1,4 +1,4 @@
-# ADR-0004: Revision storage — copy-on-write snapshots plus an append-only command log
+# ADR-0004: Revision storage - copy-on-write snapshots plus an append-only command log
 
 - Status: Accepted (2026-09-11)
 
@@ -15,8 +15,8 @@ survive concurrent editing by two operators.
   `match` (**copy-on-write**). Revisions are never deleted.
 - Every change is a **domain command** (`packages/domain/src/commands.ts`) stored in the
   append-only `draw_command` table, applied or rejected, with its verdict and reason.
-- **Lifecycle**: `DRAFT → REVIEW → APPROVED → LOCKED → PUBLISHED`, `PUBLISHED → AMENDED` when an
-  amendment starts, `AMENDED → SUPERSEDED` when it is published or back to `PUBLISHED` if
+- **Lifecycle**: `DRAFT -> REVIEW -> APPROVED -> LOCKED -> PUBLISHED`, `PUBLISHED -> AMENDED` when an
+  amendment starts, `AMENDED -> SUPERSEDED` when it is published or back to `PUBLISHED` if
   abandoned. Only `DRAFT` accepts draw commands; content is frozen from `REVIEW` onward.
 - **Optimistic concurrency**: every update of a revision must increment `lock_version` by exactly
   one; commands carry the version they saw and fail with `REVISION_CONFLICT` otherwise.
@@ -35,8 +35,8 @@ survive concurrent editing by two operators.
 
 ## Alternatives rejected
 
-- **Event sourcing only** — every read would replay commands; one buggy projection changes history.
-- **In-place updates with a history table** — the official printed state could be overwritten.
+- **Event sourcing only** - every read would replay commands; one buggy projection changes history.
+- **In-place updates with a history table** - the official printed state could be overwritten.
 
 ## Enforced by
 

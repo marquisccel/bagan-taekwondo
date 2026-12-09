@@ -8,7 +8,7 @@ import { ApiError } from '../errors/api-error';
 
 /**
  * Phase 5 (smallest missing contract, ACCEPTANCE §NON-NEGOTIABLE BASELINE): the operator UI needs
- * a landing summary for a tournament — which draw run and revision is current — and a member list
+ * a landing summary for a tournament - which draw run and revision is current - and a member list
  * to drive the dev-only persona switcher (there is no login system; see auth/actor.ts). Neither
  * existed after Phase 4, whose endpoint list started at draw-run creation.
  */
@@ -158,7 +158,7 @@ export class TournamentController {
     return { status: 'ARCHIVED' };
   }
 
-  /** DEV AUTH ONLY: backs the persona switcher — never a substitute for real login (see auth/actor.ts). */
+  /** DEV AUTH ONLY: backs the persona switcher - never a substitute for real login (see auth/actor.ts). */
   @Get('members')
   async members(@Param('id') id: string): Promise<readonly Record<string, unknown>[]> {
     return this.db.query(

@@ -1,10 +1,10 @@
-# Intake report — DATA_KOLEKTIF_FESTIVAL_PRESTASI - query_kolektif.csv
+# Intake report - DATA_KOLEKTIF_FESTIVAL_PRESTASI - query_kolektif.csv
 
 Report fingerprint `sha256:bf0640d2a208958c8f3642ab896f33e273ac9f6d169e01e55632bd4acd4b9f6f` · source `sha256:5b7539410cd7663c568113ba3a67d8bbace12fe123bed4a13d7b647254015cce` · snapshot `sha256:8a9569965fa506e8749a21b9a7e07b3a40db5f89a9246c4a1d918ff5e8318433`
 
 ## Pipeline
 
-3154 rows → 3121 persons → 3115 entries (28 entry groups, 0 unresolved rows) → 238 categories; 49 entries blocked.
+3154 rows -> 3121 persons -> 3115 entries (28 entry groups, 0 unresolved rows) -> 238 categories; 49 entries blocked.
 
 | Categories by stream       | n   |
 | -------------------------- | --- |
@@ -63,7 +63,7 @@ Report fingerprint `sha256:bf0640d2a208958c8f3642ab896f33e273ac9f6d169e01e55632b
 | INFO                    | 181   |
 | WARNING                 | 611   |
 
-## Field outcomes (RAW → NORMALIZED)
+## Field outcomes (RAW -> NORMALIZED)
 
 | field:outcome         | rows |
 | --------------------- | ---- |
@@ -132,9 +132,9 @@ Report fingerprint `sha256:bf0640d2a208958c8f3642ab896f33e273ac9f6d169e01e55632b
 ## Differential
 
 Aggregate vs Python baseline (O2): **0 differences**.
-Row/entry detail vs Python baseline: 3154 rows and 3115 entries compared — **0 row and 0 entry differences**.
+Row/entry detail vs Python baseline: 3154 rows and 3115 entries compared - **0 row and 0 entry differences**.
 
-## Engine stages 1–4
+## Engine stages 1-4
 
 Engine 0.1.0: UNSAFE (CATEGORY_BLOCKED, ENGINE_STAGE_NOT_IMPLEMENTED). Readiness policy for withheld entries: BLOCK_CATEGORY (ENGINEERING_DEFAULT). Singleton categories (1 eligible entry, decided at pooling by poolPolicies.singleton): 24.
 

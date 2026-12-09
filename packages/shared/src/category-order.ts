@@ -10,7 +10,7 @@
  * match would show a different number in each place.
  */
 
-/** `categoryKey` is `TEMPLATE|DIM=VALUE|...` (packages/intake/src/categories.ts) — parsed
+/** `categoryKey` is `TEMPLATE|DIM=VALUE|...` (packages/intake/src/categories.ts) - parsed
  * generically, never assuming a fixed dimension order. */
 export function categoryKeyDims(categoryKey: string): ReadonlyMap<string, string> {
   const dims = new Map<string, string>();

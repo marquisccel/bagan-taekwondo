@@ -8,7 +8,7 @@ import { ApiError } from '../errors/api-error';
 
 const MAX_LIMIT = 200;
 
-/** GET /tournaments/:id/audit (Phase 4 §14) — any tournament member (VIEWER included) can read it. */
+/** GET /tournaments/:id/audit (Phase 4 §14) - any tournament member (VIEWER included) can read it. */
 @Controller('tournaments/:id/audit')
 @UseGuards(ActorGuard)
 @TournamentScope('tournament', 'id')

@@ -12,7 +12,7 @@ import { reconcileOnce } from './reconcile.js';
  * (ADR-0002): the pg-boss `draw-run` queue is an at-least-once wake signal, and a periodic
  * reconciliation sweep self-heals anything the queue lost (lost enqueue message, crashed worker).
  * `executeDrawRun`'s own `claimQueuedDrawRun` CAS is the single source of truth for "who runs it,
- * exactly once" — both paths call the same function and are safe to race.
+ * exactly once" - both paths call the same function and are safe to race.
  */
 export const DRAW_RUN_QUEUE = 'draw-run';
 

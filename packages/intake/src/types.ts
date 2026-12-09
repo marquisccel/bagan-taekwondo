@@ -13,8 +13,8 @@ export type ProvenanceSource = (typeof PROVENANCE_SOURCES)[number];
 
 /**
  * UNCHANGED  raw already canonical
- * MAPPED     vocabulary lookup (e.g. "Laki-laki" → MALE)
- * NORMALIZED format changed, meaning preserved ("=+53" → "+53", trailing "." on NIK)
+ * MAPPED     vocabulary lookup (e.g. "Laki-laki" -> MALE)
+ * NORMALIZED format changed, meaning preserved ("=+53" -> "+53", trailing "." on NIK)
  * INVALID    unusable; an issue explains why
  */
 export type Outcome = 'UNCHANGED' | 'MAPPED' | 'NORMALIZED' | 'INVALID';
@@ -27,14 +27,14 @@ export interface RuleRef {
 
 /**
  * A proposed correction. Never applied by the pipeline: each alternative is a map of source
- * column → corrected raw value, awaiting a person's decision.
+ * column -> corrected raw value, awaiting a person's decision.
  */
 export interface Suggestion {
   readonly rule: string;
   readonly alternatives: readonly Readonly<Record<string, string>>[];
 }
 
-/** RAW → NORMALIZED trace of one field (PHASE2_PLAN §2). `raw` is always the exact input. */
+/** RAW -> NORMALIZED trace of one field (PHASE2_PLAN §2). `raw` is always the exact input. */
 export interface Trace<T> {
   readonly raw: string;
   readonly value: T | null;
@@ -47,7 +47,7 @@ export type SubjectKind = 'ROW' | 'PERSON' | 'ENTRY';
 
 export interface IntakeIssue {
   readonly code: IssueCode;
-  /** Sub-classification, e.g. NIK_BIRTHDATE_MISMATCH → YEAR | DAY_MONTH. */
+  /** Sub-classification, e.g. NIK_BIRTHDATE_MISMATCH -> YEAR | DAY_MONTH. */
   readonly component: string | null;
   readonly severity: IssueSeverity;
   readonly subject: { readonly kind: SubjectKind; readonly ref: string };

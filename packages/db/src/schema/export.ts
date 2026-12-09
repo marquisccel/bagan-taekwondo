@@ -13,7 +13,7 @@ import { appUser, tournament } from './identity.js';
 import { category, drawRevision, drawRun, pool } from './draw.js';
 
 /**
- * Phase 6: one row per requested official output, referencing exactly one immutable revision —
+ * Phase 6: one row per requested official output, referencing exactly one immutable revision -
  * never "whatever is current" (ACCEPTANCE §EXPORT SOURCE OF TRUTH). The export layer renders this
  * row's already-persisted pools/brackets/matches; it never recomputes them.
  */
@@ -45,7 +45,7 @@ export const exportArtifact = pgTable(
      *    (revision content_fingerprint + scope). Set at request time.
      *  - parametersFingerprint: identifies the normalized export request itself (export type,
      *    format, mode, locale, template version). Set at request time.
-     *  - outputFingerprint: the semantic export fingerprint — deterministic logical content of the
+     *  - outputFingerprint: the semantic export fingerprint - deterministic logical content of the
      *    rendered document, excluding wall-clock/path/random-id noise. Set once rendering succeeds.
      *  - fileSha256: hash of the final binary file bytes. Set once rendering succeeds; may differ
      *    between two runs with an identical outputFingerprint because PDF binary metadata

@@ -5,14 +5,14 @@ import { esc } from './layout.js';
 
 /**
  * A small bracket for the semi-prestasi compact sheet's pool cards (AUD-012). It draws from exactly
- * the same persisted feeder graph as the full-size renderer — the y-layout comes straight from
+ * the same persisted feeder graph as the full-size renderer - the y-layout comes straight from
  * `computeBracketGeometry` (bracket-geometry.ts, used as-is and only rescaled), so who feeds whom is
  * read from `ExportMatch.feederA/B`, never inferred or recomputed. Only the styling differs: a
  * tight row pitch, slot number + clipped name on the left (the full name lives in the card's table
  * right beside it), and the printed match code on every match.
  *
  * Handles brackets up to `COMPACT_BRACKET_MAX_SIZE` slots; anything larger is left to the tiled
- * full-size bracket sheet (bracket-tiling.ts) — callers check `compactBracketFits`.
+ * full-size bracket sheet (bracket-tiling.ts) - callers check `compactBracketFits`.
  */
 export const COMPACT_BRACKET_MAX_SIZE = 32;
 
@@ -61,7 +61,7 @@ const INTEGRATED_ROW = 40;
 const INTEGRATED_NAME_CHARS = 46;
 const INTEGRATED_CONTINGENT_CHARS = 72;
 
-/** Single-row leaf layout (structural reference: the legacy manually-produced bracket sheet) — one
+/** Single-row leaf layout (structural reference: the legacy manually-produced bracket sheet) - one
  * line per participant: id, name, gender, division, weight class, contingent, left to right. Used
  * whenever `CompactBracketOptions.columns` is given; a shorter row pitch than the 2-line fallback
  * since there is no wrapped second line. Column x-offsets/char budgets are fixed proportions of

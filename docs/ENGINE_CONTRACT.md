@@ -1,10 +1,10 @@
-# Draw engine contract (engine 0.3.0; 0.2.0 → 0.3.0 = AUD-004 contingent-spread tie-break, see PHASE3_CALIBRATION §6)
+# Draw engine contract (engine 0.3.0; 0.2.0 -> 0.3.0 = AUD-004 contingent-spread tie-break, see PHASE3_CALIBRATION §6)
 
 Package `@bagantkd/draw-engine`. One entry point: **`runDraw(input: EngineInput): EngineOutput`**.
 The function is pure: no clock, no I/O, no ambient randomness, no locale. Types are defined in
 `src/contract.ts`, stable codes in `src/codes.ts`, and limits in `src/limits.ts`.
 
-## Input — `EngineInput`
+## Input - `EngineInput`
 
 | Field           | Meaning                                                                                            |
 | --------------- | -------------------------------------------------------------------------------------------------- |
@@ -13,11 +13,11 @@ The function is pure: no clock, no I/O, no ambient randomness, no locale. Types 
 | `seed`          | Unsigned 64-bit decimal string. It breaks ties and orders bracket placement; nothing else          |
 | `ruleSet`       | A rule set as JSON; validated inside the engine (`RULE_SET_INVALID`)                               |
 | `entries`       | Intake snapshot entries (`SnapshotEntry`). A **set**: array order is irrelevant                    |
-| `scope`         | Category keys to draw; `[]` = every category. An unknown key → `SCOPE_CATEGORY_UNKNOWN`            |
+| `scope`         | Category keys to draw; `[]` = every category. An unknown key -> `SCOPE_CATEGORY_UNKNOWN`           |
 | `assumptions`   | SIMULATION-only `SET` maxima (what-if). Refused for CANDIDATE; never written back                  |
 | `limits?`       | Partial `EngineLimits`; omitted fields use the defaults                                            |
 
-## Output — `EngineOutput`
+## Output - `EngineOutput`
 
 | Field                                 | Meaning                                                                                                                                         |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -26,7 +26,7 @@ The function is pure: no clock, no I/O, no ambient randomness, no locale. Types 
 | `failure`                             | `{code, message}` for FAILED, else `null`                                                                                                       |
 | `categories[]`                        | Per category: readiness, `blockedReasons`, eligible and withheld entry ids, the 5 strategy candidates, pools with brackets, explanation reasons |
 | `quality.metrics`, `quality.findings` | Aggregates and findings (draw metrics only for SAFE)                                                                                            |
-| `lock`                                | `{lockable, requiresAcknowledgement, blockers}` — the reasons why this run could not become LOCKED                                              |
+| `lock`                                | `{lockable, requiresAcknowledgement, blockers}` - the reasons why this run could not become LOCKED                                              |
 | `limits`                              | The limits enforced                                                                                                                             |
 | `fingerprints`                        | `input`, `rules`, `output` (SHA-256 of canonical JSON)                                                                                          |
 | `stages`                              | Implementation status of the 14 stages (all `IMPLEMENTED`)                                                                                      |
@@ -59,7 +59,7 @@ The function is pure: no clock, no I/O, no ambient randomness, no locale. Types 
 13. `calculateQuality`
 14. `generateExplanation`
 
-Stages 5–14 run only for READY categories. Pool formation never reads bracket placement, and
+Stages 5-14 run only for READY categories. Pool formation never reads bracket placement, and
 placement never changes a pool.
 
 ## Guarantees of a SAFE output
@@ -75,7 +75,7 @@ placement never changes a pool.
 
 - **INV-08:** a manual seed occupies the standard slot of its rank. Duplicate seed numbers, or a
   seed beyond the bracket, block the category (`MANUAL_SEED_INVALID`).
-- **INV-01:** no pool breaks a hard constraint — `poolMax`, a `SET` maximum tolerance, or a hard
+- **INV-01:** no pool breaks a hard constraint - `poolMax`, a `SET` maximum tolerance, or a hard
   belt band. A selected candidate never has Tier-0 violations.
 - **Explainability:** every pool, bye, singleton, blocked category and candidate carries structured
   reasons, and every rejected local-search change is counted under a rejection code. Human text is
@@ -98,14 +98,14 @@ costs are integers, and the PRNG is seeded by SHA-256.
 
 ## Resource limits (`RESOURCE_LIMIT_EXCEEDED`, never a hang)
 
-| Limit                 | Default   | Scope                                                    | Largest seen (10K) |
-| --------------------- | --------- | -------------------------------------------------------- | ------------------ |
-| `maxEntries`          | 50,000    | run → UNSAFE before any work                             | 9,686              |
-| `maxCategoryEntries`  | 2,000     | category → BLOCKED                                       | 338                |
-| `maxBracketEntries`   | 512       | single-elimination category → BLOCKED                    | —                  |
-| `maxPoolSize`         | 8         | pool policy `poolMax` → BLOCKED                          | 4                  |
-| `maxPools`            | 20,000    | run → UNSAFE                                             | 2,071              |
-| `maxWorkPerCandidate` | 5,000,000 | pool-cost evaluations of one strategy's search → BLOCKED | 432,584            |
+| Limit                 | Default   | Scope                                                     | Largest seen (10K) |
+| --------------------- | --------- | --------------------------------------------------------- | ------------------ |
+| `maxEntries`          | 50,000    | run -> UNSAFE before any work                             | 9,686              |
+| `maxCategoryEntries`  | 2,000     | category -> BLOCKED                                       | 338                |
+| `maxBracketEntries`   | 512       | single-elimination category -> BLOCKED                    | -                  |
+| `maxPoolSize`         | 8         | pool policy `poolMax` -> BLOCKED                          | 4                  |
+| `maxPools`            | 20,000    | run -> UNSAFE                                             | 2,071              |
+| `maxWorkPerCandidate` | 5,000,000 | pool-cost evaluations of one strategy's search -> BLOCKED | 432,584            |
 
 Cost values saturate at 2^40 FP per dimension, so every cost stays an exact safe integer. A
 wall-clock timeout, if one is needed, belongs to the caller (worker); the pure engine bounds its

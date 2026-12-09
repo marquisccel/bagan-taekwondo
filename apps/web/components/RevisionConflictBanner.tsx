@@ -1,4 +1,4 @@
-/** ACCEPTANCE §REVISION CONFLICT: never silently retry, never overwrite — the operator reloads. */
+/** ACCEPTANCE §REVISION CONFLICT: never silently retry, never overwrite - the operator reloads. */
 export function RevisionConflictBanner({ onReload }: { onReload: () => void }) {
   return (
     <div className="banner banner-conflict" role="alert">

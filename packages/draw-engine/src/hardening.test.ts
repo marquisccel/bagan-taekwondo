@@ -71,7 +71,7 @@ beforeAll(() => {
 });
 
 describe('contract: SAFE / UNSAFE / FAILED', () => {
-  it('an UNSAFE run returns no pool, bracket or candidate — never a partial draw', () => {
+  it('an UNSAFE run returns no pool, bracket or candidate - never a partial draw', () => {
     const out = runDraw(input(entries));
     expect(out.status).toBe('UNSAFE');
     expect(out.failure).toBeNull();

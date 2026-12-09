@@ -4,7 +4,7 @@ import type { PoolEntry } from './pooling.js';
  * Semi-prestasi quality metrics with the exact definitions of the committee benchmark
  * (tools/source-analysis/analyze.py): pools of size ≥ 2, ranges of registered values, Python
  * `statistics.median` and `statistics.quantiles(n=10)` (exclusive method), percentages rounded to
- * one decimal. Benchmark only (ADR-0012) — never a correctness criterion.
+ * one decimal. Benchmark only (ADR-0012) - never a correctness criterion.
  */
 export interface MetricPool {
   readonly discipline: 'KYORUGI' | 'POOMSAE';

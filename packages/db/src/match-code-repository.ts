@@ -5,7 +5,7 @@ import type { SqlExecutor } from './intake-repository.js';
 
 /**
  * Public match codes (ADR-0005). Internal identity (`match.id`) and logical identity
- * (`match.match_uid`, deterministic from category/pool-ordinal/round/position — stable across a
+ * (`match.match_uid`, deterministic from category/pool-ordinal/round/position - stable across a
  * pool regeneration that keeps the same shape) are separate from the printed `public_code`.
  *
  * Allocation happens once a revision is submitted for review (still DRAFT at that point): matches

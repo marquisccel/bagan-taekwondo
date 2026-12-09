@@ -22,7 +22,7 @@ if (!available)
   process.stdout.write('\n  [golden] SKIPPED: private 2026 dataset not found (see data/README.md)\n');
 
 /**
- * O1 — ACCEPTANCE_CRITERIA §5 (Phase 2). These numbers are the acceptance contract for the 2026
+ * O1 - ACCEPTANCE_CRITERIA §5 (Phase 2). These numbers are the acceptance contract for the 2026
  * dataset only; they never appear in business logic.
  */
 const O1 = {
@@ -114,7 +114,7 @@ describe.skipIf(!available)('golden 2026 intake: O3 (TypeScript) vs O1 (acceptan
     },
   );
 
-  it('E9: is deterministic — same bytes and rules give the same snapshot fingerprint', () => {
+  it('E9: is deterministic - same bytes and rules give the same snapshot fingerprint', () => {
     const ruleSet = JSON.parse(
       readFileSync(root('fixtures/rulesets/piala-gubernur-2026.provisional.json'), 'utf-8'),
     ) as RuleSet;

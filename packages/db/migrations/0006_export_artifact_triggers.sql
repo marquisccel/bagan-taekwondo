@@ -1,4 +1,4 @@
--- Phase 6: export_artifact invariants, mirroring draw_run_guard (0001) exactly — forbid DELETE,
+-- Phase 6: export_artifact invariants, mirroring draw_run_guard (0001) exactly - forbid DELETE,
 -- freeze identity/request fields for the row's lifetime, and allow only the REQUESTED -> GENERATING
 -- -> {READY, FAILED} transitions defined in packages/domain/src/export-policy.ts. READY/FAILED are
 -- terminal: a finished export is never re-generated in place, matching draw_run's finished states.

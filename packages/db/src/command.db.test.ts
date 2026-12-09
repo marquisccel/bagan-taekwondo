@@ -17,7 +17,7 @@ import { newArena, newTournament, TEST_NIK_KEYS } from './testing/seed.js';
 import { testBackends, type TestDb } from './testing/test-db.js';
 
 /**
- * Phase 4 — domain commands: authorization, optimistic concurrency, idempotency, revision
+ * Phase 4 - domain commands: authorization, optimistic concurrency, idempotency, revision
  * lifecycle, audit integrity, and match-code stability across an amendment.
  */
 const root = (p: string) => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
@@ -46,7 +46,7 @@ function lockableRuleSet(rs: RuleSet): RuleSet {
 }
 
 for (const backend of testBackends()) {
-  describe(`draw commands — ${backend.name}`, () => {
+  describe(`draw commands - ${backend.name}`, () => {
     let db: TestDb;
     let tournament: string;
     let officer: string;
@@ -152,7 +152,7 @@ for (const backend of testBackends()) {
         };
       }
       // No category has two pools in this fixture: fall back to two DIFFERENT entries within the
-      // SAME pool (needs >= 2 members) — MOVE_ENTRY into its own pool is a legal same-category no-op.
+      // SAME pool (needs >= 2 members) - MOVE_ENTRY into its own pool is a legal same-category no-op.
       const samePool = pools.find((p) => p.entries >= 2) ?? pools[0];
       const poolUidLocal = samePool?.pool_uid ?? '';
       const [pp] = await db.query<{ id: string }>(
@@ -225,10 +225,10 @@ for (const backend of testBackends()) {
         expect(out).toMatchObject({ outcome: 'REJECTED', rejectionCode: 'FORBIDDEN_COMMAND' });
       });
 
-      it('role is resolved server-side: a claimed TECHNICAL_DELEGATE role from an officer actor is not honored by the caller — the DB layer trusts only what it is given, so callers (API) must resolve it themselves', async () => {
+      it('role is resolved server-side: a claimed TECHNICAL_DELEGATE role from an officer actor is not honored by the caller - the DB layer trusts only what it is given, so callers (API) must resolve it themselves', async () => {
         // Documented boundary: applyDrawCommand trusts its `actor` argument. The API layer (not
         // exercised by this DB-level test) is responsible for resolving the role from
-        // tournament_member before calling this function — never from client input.
+        // tournament_member before calling this function - never from client input.
         const [row] = await db.query<{ role: string }>(
           `select role from tournament_member where tournament_id = $1 and user_id = $2`,
           [tournament, officer],
@@ -413,7 +413,7 @@ for (const backend of testBackends()) {
     });
 
     describe('revision lifecycle end to end, with a lockable rule set', () => {
-      it('DRAFT → REVIEW (allocates match codes) → APPROVED → LOCKED → PUBLISHED → AMENDED → PUBLISHED, with stable match codes across the amendment', async () => {
+      it('DRAFT -> REVIEW (allocates match codes) -> APPROVED -> LOCKED -> PUBLISHED -> AMENDED -> PUBLISHED, with stable match codes across the amendment', async () => {
         const t1 = await newTournament(db);
         await newArena(db, t1.tournament);
         const seeded = await seedRevision(lockableRuleSet(ruleSet), {

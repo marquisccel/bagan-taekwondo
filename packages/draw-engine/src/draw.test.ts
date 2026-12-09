@@ -27,8 +27,8 @@ const input = (entries: readonly EngineEntry[], overrides: Partial<EngineInput> 
 const readyScope = (out: EngineOutput) =>
   out.categories.filter((c) => c.readiness === 'READY').map((c) => c.categoryKey);
 
-/** Stages 5–14 end to end on the regression fixture plus a synthetic semi-prestasi category. */
-describe('draw stages 5–14', () => {
+/** Stages 5-14 end to end on the regression fixture plus a synthetic semi-prestasi category. */
+describe('draw stages 5-14', () => {
   let entries: EngineEntry[];
   let out: EngineOutput;
   beforeAll(() => {

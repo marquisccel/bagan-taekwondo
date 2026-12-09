@@ -105,7 +105,7 @@ export interface PoolCost {
   readonly tier0: number;
   /**
    * Pool-size shape (tournament policy, 2026-09 pool-size preference): 1 for a singleton pool, else
-   * 0. A pure structural fact about `members.length`, independent of any rule-set config — unlike
+   * 0. A pure structural fact about `members.length`, independent of any rule-set config - unlike
    * `sizePenaltyFp` (a per-tournament tunable tier1 cost), this is an engine-level priority that
    * always outranks physical tolerance (see `dpPartition`'s cost ordering).
    */
@@ -120,7 +120,7 @@ export interface PoolCost {
   readonly contingentExcess: number;
   /**
    * Tier 3 (AUD-004): sum over contingents of (members of that contingent in this pool)². Lower is
-   * more spread out. Never a hard rule; only breaks ties left by Tiers 0–2.
+   * more spread out. Never a hard rule; only breaks ties left by Tiers 0-2.
    */
   readonly spread: number;
   readonly members: number;
@@ -338,7 +338,7 @@ type Cost3 = readonly [number, number, number];
  * tolerance/contingent cost, so the DP never trades a 4+3+3 for a 4+4+2 merely because the smaller
  * pool happens to have a tighter range. Priority 5 (prefer more 4s over 3s once no 1s/2s remain) is
  * left entirely to the existing `sizePenaltyFp` tier1 cost, which already prices a 4-pool cheaper
- * than a 3-pool — no rule-set change was needed for that half of the policy.
+ * than a 3-pool - no rule-set change was needed for that half of the policy.
  */
 type Cost5 = readonly [number, number, number, number, number];
 const lexLess = (a: Cost5, b: Cost5): boolean => {
@@ -351,7 +351,7 @@ const lexLess = (a: Cost5, b: Cost5): boolean => {
 };
 
 /** Optimal contiguous partition of `ordered` under (tier0, singleton, twoPerson, tier1[, tier2 when
- * contingentInDp]) — see `Cost5` above for why size shape is its own priority level. */
+ * contingentInDp]) - see `Cost5` above for why size shape is its own priority level. */
 export function dpPartition(
   ordered: readonly PoolEntry[],
   p: ResolvedPolicy,
@@ -469,7 +469,7 @@ function physicallyWorse(
 
 const within = (c: PoolCost, p: ResolvedPolicy) => c.ranges.map((r, i) => r <= (p.dimensions[i]?.ideal ?? 0));
 
-/** Unchanged shape [tier0, tier1, tier2] — this is the stable public contract `draw.ts` reads by
+/** Unchanged shape [tier0, tier1, tier2] - this is the stable public contract `draw.ts` reads by
  * index (`cost[0]/[1]/[2]` as `tier0Violations`/`tier1CostFp`/`tier2CostFp`, persisted per
  * candidate); the new pool-size-shape priority is tracked separately (`sumSizeShape` below), never
  * folded into this tuple's positions. */
@@ -486,7 +486,7 @@ function sumCosts(pools: readonly PoolEntry[][], p: ResolvedPolicy): Cost3 {
   return [t0, t1, t2];
 }
 
-/** [singleton, twoPerson] counts across the whole category — the same pool-size-shape priority used
+/** [singleton, twoPerson] counts across the whole category - the same pool-size-shape priority used
  * inside `dpPartition`, computed here for `rankCandidates` to apply across strategies too. */
 function sumSizeShape(pools: readonly PoolEntry[][], p: ResolvedPolicy): readonly [number, number] {
   let single = 0;
@@ -595,10 +595,10 @@ export function localSearch(
     if (phase === 'tier1') {
       if (!(d0 < 0 || d1 < 0)) return reject(stats, 'NO_TIER1_GAIN');
     } else if (phase === 'tier3') {
-      // Tie-break only (AUD-004): spread must improve while Tiers 0–2 stay exactly as good.
+      // Tie-break only (AUD-004): spread must improve while Tiers 0-2 stay exactly as good.
       if (d3 >= 0) return reject(stats, 'NO_TIER3_GAIN');
-      // Neutral for the physical grouping: for weight, height and belt — also a dimension the rule
-      // set switched off (e.g. Poomsae weight) — the affected pools' ranges, sorted largest first,
+      // Neutral for the physical grouping: for weight, height and belt - also a dimension the rule
+      // set switched off (e.g. Poomsae weight) - the affected pools' ranges, sorted largest first,
       // may not grow anywhere. So no pool gets wider than a pool that was already at least as wide,
       // and the number of pools beyond any tolerance can never increase.
       if (d1 > 0 || d2 > 0 || physicallyWorse(rawBefore, rawAfter)) return reject(stats, 'TIER_REGRESSION');
@@ -775,13 +775,13 @@ export interface PoolingCandidate {
   /** Cost after the Tier-1 local search, before Tier-2 spends slack (exhaustive comparisons use it). */
   readonly tier1PhaseCost: Cost3;
   /**
-   * [singleton, twoPerson] pool counts (2026-09 pool-size preference) — outranks `cost`'s own tier1
+   * [singleton, twoPerson] pool counts (2026-09 pool-size preference) - outranks `cost`'s own tier1
    * in `rankCandidates`, same priority order as inside `dpPartition`. Kept as its own field rather
    * than folded into `cost` so `cost[0]/[1]/[2]` keep meaning exactly `tier0Violations`/
    * `tier1CostFp`/`tier2CostFp` for every existing reader (`draw.ts`, persisted candidate rows).
    */
   readonly sizeShape: readonly [number, number];
-  /** Tier 3 contingent spread of the final pools (lower = more spread); breaks Tier 0–2 ties. */
+  /** Tier 3 contingent spread of the final pools (lower = more spread); breaks Tier 0-2 ties. */
   readonly spread: number;
   readonly search: SearchStats;
 }
@@ -854,7 +854,7 @@ export function buildCandidates(
   return out;
 }
 
-/** Lowest tier0, then pool-size shape (singleton count, then 2-person count — 2026-09 pool-size
+/** Lowest tier0, then pool-size shape (singleton count, then 2-person count - 2026-09 pool-size
  * preference, outranks physical cost the same way it does inside `dpPartition`), then lowest
  * (tier1, tier2), then lowest contingent spread (Tier 3); ties break by strategy order (ADR-0008). */
 export function rankCandidates(cands: readonly PoolingCandidate[]): PoolingCandidate[] {

@@ -83,7 +83,7 @@ CREATE TRIGGER import_batch_no_truncate BEFORE TRUNCATE ON import_batch FOR EACH
 --> statement-breakpoint
 
 -- ---------------------------------------------------------------------------------------
--- Field transformations: RAW → NORMALIZED is fixed; RESOLVED is recorded once, by a member of
+-- Field transformations: RAW -> NORMALIZED is fixed; RESOLVED is recorded once, by a member of
 -- the tournament who may act on data (not a VIEWER), with a reason.
 -- ---------------------------------------------------------------------------------------
 CREATE FUNCTION field_transformation_guard() RETURNS trigger LANGUAGE plpgsql AS $$

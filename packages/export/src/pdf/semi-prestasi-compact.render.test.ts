@@ -95,10 +95,10 @@ describe('SEMI_PRESTASI_COMPACT_DRAW_SHEET rendering (headless Chromium)', () =>
     const model = makeSemiPrestasiFixtureModel([{ key: 'B', discipline: 'KYORUGI', poolSizes: [40] }]);
     const pdf = await renderSemiPrestasiCompactDrawSheetPdf(model, opts, 'c1');
     expect(isWellFormedPdf(pdf)).toBe(true);
-    // A 40-participant pool's table alone is taller than one page, so it fragments — but never clips.
+    // A 40-participant pool's table alone is taller than one page, so it fragments - but never clips.
     // Table refinement pass: Peserta and Kontingen are now independent columns (each its own bounded
     // 2-line clamp) instead of one column stacking both, and the belt column is wide enough that most
-    // two-word colors fit in one line — both reduce the average row height versus the prior "Geup N"
+    // two-word colors fit in one line - both reduce the average row height versus the prior "Geup N"
     // rank-prefixed, single-column layout, so this fixture now needs one page fewer than before (was 3).
     expect(pageCount(pdf)).toBe(2);
   });

@@ -47,7 +47,7 @@ interface EntryDisplay {
 
 /**
  * Read-only revision/category views for the Phase 5 operator UI (ACCEPTANCE §A/§B). Never selects
- * `athlete.nik_ciphertext` / `nik_blind_index` — display fields only.
+ * `athlete.nik_ciphertext` / `nik_blind_index` - display fields only.
  */
 @Controller('revisions/:id')
 @UseGuards(ActorGuard)
@@ -173,7 +173,7 @@ export class RevisionReadController {
 
   /**
    * The whole revision's pools/members (TB/BB/Sabuk included) AND their brackets/matches, in one
-   * call, across every category — the "session view" the team checks arena-by-arena, laid out like
+   * call, across every category - the "session view" the team checks arena-by-arena, laid out like
    * the committee's own SPS arena tab rather than one category at a time. Pool assignment and match
    * numbering both happen from here; the per-category detail page stays available separately but is
    * no longer the primary path.

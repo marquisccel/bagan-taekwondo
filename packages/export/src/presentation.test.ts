@@ -28,7 +28,7 @@ describe('presentation labels (final polish pass)', () => {
     expect(readinessLabel('BLOCKED')).toBe('Diblokir');
   });
 
-  it('never shows a raw enum value for a mapped code — always the Indonesian label', () => {
+  it('never shows a raw enum value for a mapped code - always the Indonesian label', () => {
     for (const raw of ['MALE', 'FEMALE', 'MIXED']) {
       expect(genderLabel(raw)).not.toBe(raw);
     }
@@ -40,7 +40,7 @@ describe('presentation labels (final polish pass)', () => {
   });
 
   it('gives every known Phase 3 pool/finding reason code an Indonesian human explanation', () => {
-    expect(warningLabel('SINGLETON_WALKOVER')).toBe('Peserta tunggal — ditetapkan sebagai walkover.');
+    expect(warningLabel('SINGLETON_WALKOVER')).toBe('Peserta tunggal - ditetapkan sebagai walkover.');
     expect(warningLabel('POOL_IS_WHOLE_CATEGORY')).toBe(
       'Pool ini mencakup seluruh peserta pada kategori ini.',
     );
@@ -57,7 +57,7 @@ describe('presentation labels (final polish pass)', () => {
       weightClassCode: '-29',
       movement: null,
     });
-    expect(name).toBe('Kyorugi Prestasi — Cadet Putri — -29 kg');
+    expect(name).toBe('Kyorugi Prestasi - Cadet Putri - -29 kg');
     expect(name).not.toContain('|');
     expect(name).not.toContain('STREAM=');
   });
@@ -72,7 +72,7 @@ describe('presentation labels (final polish pass)', () => {
       weightClassCode: '+53',
       movement: null,
     });
-    expect(name).toBe('Kyorugi Semi Prestasi — Pra Cadet C Putra — +53 kg');
+    expect(name).toBe('Kyorugi Semi Prestasi - Pra Cadet C Putra - +53 kg');
   });
 
   it('falls back to a humanized age division code when no curated label is available', () => {
@@ -85,10 +85,10 @@ describe('presentation labels (final polish pass)', () => {
       weightClassCode: null,
       movement: 'TUNGGAL',
     });
-    expect(name).toBe('Poomsae Prestasi — Dewasa Campuran — Tunggal');
+    expect(name).toBe('Poomsae Prestasi - Dewasa Campuran - Tunggal');
   });
 
-  it('does not translate Kyorugi/Poomsae/BYE — only cases them for display', () => {
+  it('does not translate Kyorugi/Poomsae/BYE - only cases them for display', () => {
     expect(
       formatCategoryDisplayName({
         discipline: 'KYORUGI',
@@ -115,7 +115,7 @@ describe('operator-facing weight class and category title (table refinement pass
     expect(weightClassDisplayLabel('+53')).toBe('Over 53 kg');
   });
 
-  it('never mutates the canonical code — only the display string differs from weightClassLabel', () => {
+  it('never mutates the canonical code - only the display string differs from weightClassLabel', () => {
     // the canonical value itself, as the caller holds and persists it, is untouched by either formatter
     const canonical = '-41';
     expect(weightClassLabel(canonical)).toBe('-41 kg');
@@ -152,7 +152,7 @@ describe('operator-facing weight class and category title (table refinement pass
       weightClassCode: '+78',
       movement: null,
     };
-    expect(formatCategoryDisplayName(category)).toBe('Kyorugi Prestasi — Cadet Putri — +78 kg');
+    expect(formatCategoryDisplayName(category)).toBe('Kyorugi Prestasi - Cadet Putri - +78 kg');
     expect(formatOperatorCategoryTitle(category)).toBe('Kyorugi Prestasi · Cadet Putri · Over 78 kg');
   });
 
@@ -172,11 +172,11 @@ describe('operator-facing weight class and category title (table refinement pass
 
 describe('compact semi-prestasi sheet labels (AUD-012)', () => {
   it('shows an en dash (never an em dash) for a missing belt/height/weight, never a guessed value', () => {
-    expect(MISSING_VALUE).toBe('–');
-    expect(beltDisplay(null)).toBe('–');
-    expect(beltDisplay('   ')).toBe('–');
-    expect(formatHeightCm(null)).toBe('–');
-    expect(formatWeightKg(null)).toBe('–');
+    expect(MISSING_VALUE).toBe('-');
+    expect(beltDisplay(null)).toBe('-');
+    expect(beltDisplay('   ')).toBe('-');
+    expect(formatHeightCm(null)).toBe('-');
+    expect(formatWeightKg(null)).toBe('-');
   });
 
   it('falls back to a humanized code (never a guessed color) when no curated rule-set label is on file', () => {
@@ -186,7 +186,7 @@ describe('compact semi-prestasi sheet labels (AUD-012)', () => {
     expect(beltDisplay('HITAM')).toBe('Hitam');
   });
 
-  it('shows the belt COLOR alone when the curated rule-set label has that shape (ACCEPTANCE §6, final polish) — never a raw GEUP_N code or the rank prefix', () => {
+  it('shows the belt COLOR alone when the curated rule-set label has that shape (ACCEPTANCE §6, final polish) - never a raw GEUP_N code or the rank prefix', () => {
     expect(beltDisplay('GEUP_9', 'Geup 9 (kuning)')).toBe('Kuning');
     expect(beltDisplay('GEUP_8', 'Geup 8 (kuning strip hijau)')).toBe('Kuning Strip Hijau');
     expect(beltDisplay('GEUP_6', 'Geup 6 (hijau strip biru)')).toBe('Hijau Strip Biru');

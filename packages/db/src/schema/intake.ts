@@ -21,7 +21,7 @@ import { ruleSet } from './rules.js';
 const FINGERPRINT_RE = `'^sha256:[0-9a-f]{64}$'`;
 
 /**
- * RAW → NORMALIZED → RESOLVED (instruction 1). One row per field whose value was normalized, is
+ * RAW -> NORMALIZED -> RESOLVED (instruction 1). One row per field whose value was normalized, is
  * invalid, or carries a suggestion. The raw value is never overwritten; the resolution (who, why,
  * when, which value) is recorded exactly once (trigger field_transformation_guard).
  */

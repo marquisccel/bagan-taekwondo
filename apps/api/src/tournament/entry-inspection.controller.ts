@@ -108,10 +108,10 @@ function intParam(
 
 /**
  * `GET /tournaments/:id/entries` (AUD-009): read-only participant / entry inspection. Everything
- * shown — eligibility, registration status, blocking reasons, grouping provenance, validation
- * issues — is what intake and the draw pipeline already PERSISTED; nothing is re-derived here.
+ * shown - eligibility, registration status, blocking reasons, grouping provenance, validation
+ * issues - is what intake and the draw pipeline already PERSISTED; nothing is re-derived here.
  * Never selects `athlete.nik_*`, and never selects `validation_issue.raw_value`/`suggestion`/`params`
- * either (a NIK-format issue's raw value IS the NIK) — only code, severity, status and field.
+ * either (a NIK-format issue's raw value IS the NIK) - only code, severity, status and field.
  */
 @Controller('tournaments/:id')
 @UseGuards(ActorGuard)

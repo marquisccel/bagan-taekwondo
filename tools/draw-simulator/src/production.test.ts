@@ -33,7 +33,7 @@ describe(
   'deterministic execution survives retries, process restarts and fresh workers',
   { timeout: 180_000 },
   () => {
-    it('same dataset, rules, engine version and seed → one report fingerprint in-process, in two fresh processes and in a worker', async () => {
+    it('same dataset, rules, engine version and seed -> one report fingerprint in-process, in two fresh processes and in a worker', async () => {
       const inProcess = probeFingerprint(dataset, rulesPath);
       expect(probeFingerprint(dataset, rulesPath)).toBe(inProcess);
       const fresh = () =>

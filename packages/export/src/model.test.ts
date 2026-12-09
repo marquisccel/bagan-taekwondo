@@ -33,7 +33,7 @@ const baseArgs = (overrides: Partial<BuildExportModelArgs> = {}): BuildExportMod
   ...overrides,
 });
 
-describe('buildExportModel — determinism and exact mapping', () => {
+describe('buildExportModel - determinism and exact mapping', () => {
   it('orders categories weight-ascending (not by categoryKey string), matching the web session view exactly', () => {
     const model = buildExportModel(
       baseArgs({
@@ -237,7 +237,7 @@ describe('buildExportModel — determinism and exact mapping', () => {
     expect(buildExportModel(args)).toEqual(buildExportModel(args));
   });
 
-  it('never recomputes participant count — it is derived from persisted pool membership, not a formula', () => {
+  it('never recomputes participant count - it is derived from persisted pool membership, not a formula', () => {
     const model = buildExportModel(
       baseArgs({
         categories: [

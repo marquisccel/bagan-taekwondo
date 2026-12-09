@@ -6,7 +6,7 @@ import { describeImpactCodes } from './impact-labels';
  * a human-readable message. The backend's command endpoints (apps/api/src/revision/revision.controller.ts)
  * map every REJECTED `CommandOutcome` onto a non-2xx HTTP status (`ApiError`), so a rejection
  * always reaches the client as a thrown `ApiClientError`, never as a resolved `{outcome:'REJECTED'}`
- * body — this normalizes both shapes into one so callers only need one branch.
+ * body - this normalizes both shapes into one so callers only need one branch.
  */
 export type CommandResult =
   | { readonly ok: true; readonly outcome: CommandOutcome }
@@ -39,7 +39,7 @@ export async function runCommand(fn: () => Promise<CommandOutcome>): Promise<Com
   }
 }
 
-/** A safe, operator-facing message for a rejection code — never the raw backend text for these. */
+/** A safe, operator-facing message for a rejection code - never the raw backend text for these. */
 export function friendlyMessage(code: string, fallback: string): string {
   if (code === 'FORBIDDEN_COMMAND' || code === 'UNAUTHORIZED_TOURNAMENT_ACCESS')
     return 'Anda tidak memiliki izin untuk melakukan tindakan ini.';
@@ -61,7 +61,7 @@ export function friendlyCommandRefusal(result: {
   switch (result.code) {
     case 'INVALID_COMMAND':
       if (result.message.includes('cannot cross categories'))
-        return 'Peserta tidak bisa dipindah ke kategori (kelas berat) yang berbeda dari sini — itu perubahan kelas, bukan sekadar pindah pool, dan belum didukung sistem ini.';
+        return 'Peserta tidak bisa dipindah ke kategori (kelas berat) yang berbeda dari sini - itu perubahan kelas, bukan sekadar pindah pool, dan belum didukung sistem ini.';
       return null;
     case 'HARD_CONSTRAINT_VIOLATED': {
       const codes = result.verdict?.level === 'RED' ? result.verdict.hardViolations : [];

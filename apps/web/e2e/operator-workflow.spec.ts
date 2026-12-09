@@ -14,10 +14,10 @@ async function connectAs(page: Page, tournamentId: string, actorId: string): Pro
 }
 
 /**
- * ACCEPTANCE §TESTING E2E minimum: open tournament → inspect category → inspect pool/bracket →
- * move participant → revision created → submit review → approve → lock → publish → amend →
+ * ACCEPTANCE §TESTING E2E minimum: open tournament -> inspect category -> inspect pool/bracket ->
+ * move participant -> revision created -> submit review -> approve -> lock -> publish -> amend ->
  * verify audit history. Uses a lockable rule set so LOCK/PUBLISH/AMEND actually succeed (the
- * shipped provisional rule set is intentionally not lockable — see the RULE_SET_NOT_READY test
+ * shipped provisional rule set is intentionally not lockable - see the RULE_SET_NOT_READY test
  * in apps/api's own contract suite for that path).
  */
 test.describe('operator workflow', () => {
@@ -57,7 +57,7 @@ test.describe('operator workflow', () => {
     await expect(page.locator('.bracket-match').first()).toBeVisible();
     await page.getByRole('tab', { name: 'Pool & Peserta' }).click();
     // The fixture's synthetic display names spell out "NIK" as part of the data-quality test case
-    // they describe (e.g. "REG CASE NIK DOT") — that is the label, not a real NIK. What must never
+    // they describe (e.g. "REG CASE NIK DOT") - that is the label, not a real NIK. What must never
     // appear is an actual NIK-shaped value (16 digits) or the raw encrypted/blind-index columns.
     const bodyText = await page.locator('main').innerText();
     expect(bodyText).not.toMatch(/\b\d{16}\b/);
@@ -70,7 +70,7 @@ test.describe('operator workflow', () => {
     await expect(page.getByRole('button', { name: /\(saat ini\)/ })).toBeVisible();
     await page.getByRole('button', { name: 'Batal' }).click();
 
-    // Swap two entries within the pool — a real command, applied by the server and reflected back
+    // Swap two entries within the pool - a real command, applied by the server and reflected back
     // after the refetch. Synchronize on the observable state (the command's response, the revision's
     // lock_version, the refetch and the server's verdict shown in the UI), never on incidental bracket
     // text: a swap inside one pool may legitimately rebuild the very same layout.

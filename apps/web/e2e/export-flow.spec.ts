@@ -43,7 +43,7 @@ function startWorkerProcess(): Promise<ChildProcessWithoutNullStreams> {
 /**
  * Phase 6 E2E minimum (ACCEPTANCE §16F): request export -> worker generates -> READY -> download
  * -> validate file, driven entirely through the real UI and a real worker process (not
- * `executeExport` called in-process, unlike the DB-level worker tests — this is the one place the
+ * `executeExport` called in-process, unlike the DB-level worker tests - this is the one place the
  * full pg-boss round trip through a separate OS process is actually exercised end to end).
  */
 test.describe('export flow', () => {

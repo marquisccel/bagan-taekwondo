@@ -1,7 +1,7 @@
 import { fingerprint, fingerprintBytes, type Fingerprint } from '@bagantkd/shared';
 
 /**
- * Four distinct fingerprints (Phase 6 ACCEPTANCE §2) — never one vague hash. Each answers a
+ * Four distinct fingerprints (Phase 6 ACCEPTANCE §2) - never one vague hash. Each answers a
  * different question about "what produced this file":
  *
  *  - sourceFingerprint: which persisted revision content did the renderer read?
@@ -14,7 +14,7 @@ import { fingerprint, fingerprintBytes, type Fingerprint } from '@bagantkd/share
  *    string, /CreationDate) is written by the renderer itself and is not semantic content. XLSX
  *    workbooks written by exceljs do not embed a timestamp and so are expected to be byte-stable
  *    for an identical ExportModel; PDF workbooks are not, and that distinction is intentional, not
- *    a bug — do not "fix" fileSha256 instability for PDF by trying to strip renderer metadata.
+ *    a bug - do not "fix" fileSha256 instability for PDF by trying to strip renderer metadata.
  */
 export interface ExportFingerprints {
   readonly sourceFingerprint: Fingerprint;
@@ -22,7 +22,7 @@ export interface ExportFingerprints {
   readonly semanticExportFingerprint: Fingerprint;
 }
 
-/** Identifies the exact persisted revision content an export reads — computed at request time, before any render. */
+/** Identifies the exact persisted revision content an export reads - computed at request time, before any render. */
 export function computeSourceFingerprint(args: {
   readonly revisionId: string;
   readonly contentFingerprint: string | null;
@@ -39,7 +39,7 @@ export function computeSourceFingerprint(args: {
   });
 }
 
-/** Identifies the normalized export request itself — computed at request time, before any render. */
+/** Identifies the normalized export request itself - computed at request time, before any render. */
 export function computeParametersFingerprint(args: {
   readonly exportType: string;
   readonly format: string;
@@ -58,12 +58,12 @@ export function computeParametersFingerprint(args: {
 
 /**
  * The semantic export fingerprint: a fingerprint of the exact canonical content a given artifact
- * covers — the whole `ExportModel` for a revision-scoped document, or just the relevant category/
+ * covers - the whole `ExportModel` for a revision-scoped document, or just the relevant category/
  * pool (plus tournament/revision identity) for a category- or pool-scoped one, so that two
  * different categories exported from the same revision never collide on the same fingerprint.
  * Since `buildExportModel` (model.ts) is a pure function with explicit deterministic ordering and
  * no wall-clock/random/path/locale-default inputs, fingerprinting any of its (sub-)content is
- * exactly "fingerprint the deterministic logical content" — nothing renderer-specific leaks in
+ * exactly "fingerprint the deterministic logical content" - nothing renderer-specific leaks in
  * because the renderers never feed anything back into the model.
  */
 export function computeSemanticExportFingerprint(content: unknown): Fingerprint {

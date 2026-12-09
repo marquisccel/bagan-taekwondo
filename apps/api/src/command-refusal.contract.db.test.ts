@@ -31,7 +31,7 @@ const athlete = (name: string, heightCm: number, contingent: string) => ({
   belt: 'GEUP 9 - KUNING',
 });
 
-describe.skipIf(!adminUrl)('API command verdict contract — postgres', () => {
+describe.skipIf(!adminUrl)('API command verdict contract - postgres', () => {
   let app: INestApplication;
   let db: Db;
   let dropDb: () => Promise<void>;

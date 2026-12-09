@@ -5,7 +5,7 @@ import type { Bracket, BracketMatch } from '../lib/api';
 import { BracketView, SoloEntryView } from './BracketView';
 
 /** Builds a full power-of-two bracket of `size` slots with round-1 real entries and later rounds
- * feeding from the previous round's matches — the same shape draw-run-repository.ts persists. */
+ * feeding from the previous round's matches - the same shape draw-run-repository.ts persists. */
 function buildBracket(size: number): Bracket {
   const rounds = Math.log2(size);
   const slots = Array.from({ length: size }, (_, i) => ({

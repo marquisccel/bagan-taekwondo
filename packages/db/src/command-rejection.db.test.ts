@@ -36,7 +36,7 @@ const athlete = (name: string, heightCm: number, contingent: string) => ({
 });
 
 for (const backend of testBackends()) {
-  describe(`clean command rejection (AUD-007) — ${backend.name}`, () => {
+  describe(`clean command rejection (AUD-007) - ${backend.name}`, () => {
     let db: TestDb;
     let tournament: string;
     let officer: CommandActor;

@@ -76,7 +76,7 @@ export class Prng {
     }
   }
 
-  /** Returns a new array; Fisher–Yates from the end. The input is not modified. */
+  /** Returns a new array; Fisher-Yates from the end. The input is not modified. */
   shuffled<T>(items: readonly T[]): T[] {
     const out = items.slice();
     for (let i = out.length - 1; i > 0; i -= 1) {

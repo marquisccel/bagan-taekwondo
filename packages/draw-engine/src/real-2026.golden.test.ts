@@ -13,7 +13,7 @@ const root = (p: string) => fileURLToPath(new URL(`../../../${p}`, import.meta.u
 const datasetPath = root('data/private/DATA_KOLEKTIF_FESTIVAL_PRESTASI - query_kolektif.csv');
 const available = existsSync(datasetPath);
 
-describe.skipIf(!available)('golden 2026: engine stages 1–4 on the real intake snapshot', () => {
+describe.skipIf(!available)('golden 2026: engine stages 1-4 on the real intake snapshot', () => {
   it('re-derives all 238 categories with no disagreement; a full-scope draw is refused for blocked categories', () => {
     const ruleSet = JSON.parse(
       readFileSync(root('fixtures/rulesets/piala-gubernur-2026.provisional.json'), 'utf-8'),

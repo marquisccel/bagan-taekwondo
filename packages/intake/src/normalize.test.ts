@@ -34,7 +34,7 @@ describe('gender', () => {
     ['Perempuan', 'FEMALE'],
     ['  laki-LAKI ', 'MALE'],
     ['PEREMPUAN', 'FEMALE'],
-  ])('%j → %s via the rule-set vocabulary', (raw, value) => {
+  ])('%j -> %s via the rule-set vocabulary', (raw, value) => {
     const t = normalizeGender(raw, rs);
     expect(t).toMatchObject({
       raw,
@@ -88,7 +88,7 @@ describe('decimal height and weight', () => {
     ['145.55', 1456, 'NORMALIZED'],
     ['145.54', 1455, 'NORMALIZED'],
     [' 160.00 ', 1600, 'UNCHANGED'],
-  ])('height %j → %i mm (%s)', (raw, mm, outcome) => {
+  ])('height %j -> %i mm (%s)', (raw, mm, outcome) => {
     expect(normalizeHeightMm(raw)).toMatchObject({ raw, value: mm, outcome });
   });
 
@@ -97,7 +97,7 @@ describe('decimal height and weight', () => {
     ['0.125', 125],
     ['58.3004', 58_300],
     ['58.3005', 58_301],
-  ])('weight %j → %i g', (raw, g) => {
+  ])('weight %j -> %i g', (raw, g) => {
     expect(normalizeWeightG(raw).value).toBe(g);
   });
 

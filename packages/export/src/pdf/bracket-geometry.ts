@@ -1,16 +1,16 @@
 import type { ExportBracketSlot, ExportMatch } from '../model.js';
 
 /**
- * Pure layout geometry for the visual bracket (ACCEPTANCE §4/§5) — computes WHERE to draw each
+ * Pure layout geometry for the visual bracket (ACCEPTANCE §4/§5) - computes WHERE to draw each
  * match and connector, entirely from the already-persisted feeder relationships (`ExportMatch.feederA/B`,
  * which carry the exact `bracket_slot`/`match` links written by the frozen Phase 3 engine). This
  * file decides pixel coordinates only; it never decides who plays whom, never infers a winner, and
- * never recomputes round/position — those are read as given from the model.
+ * never recomputes round/position - those are read as given from the model.
  *
  * Works on any subset of a bracket's matches, which is what makes tiling (bracket-tiling.ts)
  * possible: a "late" tile's matches feed from matches that live on an earlier tile, and those show
  * up here as a "virtual leaf" (a starting node labeled by the earlier match's public code) rather
- * than a real participant slot — the same "Pemenang <code>" convention already used in the round
+ * than a real participant slot - the same "Pemenang <code>" convention already used in the round
  * table, just drawn as a node instead of a table cell.
  */
 
@@ -100,7 +100,7 @@ export function computeBracketGeometry(
       }));
     }
     if (matchByUid.has(feeder.matchUid)) {
-      // Fed by a match that's also drawn on this tile — its y is computed when we process it below
+      // Fed by a match that's also drawn on this tile - its y is computed when we process it below
       // (matches are processed in round order, so an earlier round's y is already known here).
       return yByKey.get(`match:${feeder.matchUid}`) ?? 0;
     }

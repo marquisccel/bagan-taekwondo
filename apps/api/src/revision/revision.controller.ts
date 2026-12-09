@@ -14,7 +14,7 @@ import { body, num, numOrNull, str, strOrNull } from '../validation';
  * POST /revisions/:id/commands/{move-entry,swap-entry,move-pool,regenerate-pool} and
  * POST /revisions/:id/{submit-review,approve,lock,publish,amend} (Phase 4 §14). Every command's
  * authorization, concurrency and idempotency rules live in `applyDrawCommand`
- * (packages/db/command-repository.ts) — this controller only shapes the HTTP body into a
+ * (packages/db/command-repository.ts) - this controller only shapes the HTTP body into a
  * `DrawCommand` and maps a REJECTED outcome onto the stable error contract (§15).
  */
 @Controller('revisions/:id')
@@ -40,7 +40,7 @@ export class RevisionController {
         outcome.rejectionCode,
         outcome.verdict.level === 'RED' ? outcome.verdict.hardViolations.join('; ') : outcome.rejectionCode,
         // The verdict (with its machine-readable violation codes and quality impact) travels with a
-        // refusal so the client can explain it — it never computes one itself.
+        // refusal so the client can explain it - it never computes one itself.
         { verdict: outcome.verdict },
       );
     return outcome;

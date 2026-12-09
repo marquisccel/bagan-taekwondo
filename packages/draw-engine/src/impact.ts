@@ -2,8 +2,8 @@ import { poolCost, tier0Causes, type PoolEntry, type ResolvedPolicy } from './po
 
 /**
  * Canonical quality verdict of a post-draw pool change (MoveEntry / SwapEntries, AUD-005). It uses
- * exactly the engine's pool cost — the same Tier 0 (hard), Tier 1 (physical) and Tier 2
- * (contingent) definitions that built the draw — so the server, the audit trail and the UI can
+ * exactly the engine's pool cost - the same Tier 0 (hard), Tier 1 (physical) and Tier 2
+ * (contingent) definitions that built the draw - so the server, the audit trail and the UI can
  * never disagree about what "worse" means. Pure and deterministic; only the pools a command touched
  * are evaluated.
  */
@@ -86,7 +86,7 @@ function causeCounts(pools: readonly (readonly PoolEntry[])[], p: ResolvedPolicy
 
 /**
  * `before` and `after` are the SAME pools (same count, same order) of one category, before and
- * after the command. RED: a hard (Tier 0) violation the change newly introduces — the command must
+ * after the command. RED: a hard (Tier 0) violation the change newly introduces - the command must
  * be refused. YELLOW: valid but a soft quality degradation an operator should see and justify.
  * GREEN: no meaningful degradation (the pools may even have improved).
  */
