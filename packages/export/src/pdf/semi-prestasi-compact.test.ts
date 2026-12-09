@@ -512,7 +512,7 @@ describe('FINAL/OFFICIAL full-width bracket presentation', () => {
     expect(html).not.toContain('class="row"');
   });
 
-  it('a long name and contingent are wrapped/clipped inside the leaf, never overflowing the sheet', () => {
+  it('a long name and contingent are kept complete and compressed into their own column, never cut off or overflowing', () => {
     const m = makeSemiPrestasiFixtureModel([{ key: 'L', discipline: 'KYORUGI', poolSizes: [4] }]);
     const pool = m.categories[0]!.pools[0]!;
     const longName = 'Muhammad Abdurrahman Al-Fatihunnashiruddin bin Ibrahim Kusumawardhana Santoso';
@@ -523,9 +523,20 @@ describe('FINAL/OFFICIAL full-width bracket presentation', () => {
     (member as { contingent: string | null }).contingent = longContingent;
     const { html } = buildSemiPrestasiCompactSheetHtml(m, { ...opts, mode: 'OFFICIAL' }, null);
     const t = texts(html);
-    expect(t.some((x) => x.endsWith('…') || longName.startsWith(x))).toBe(true);
-    for (const x of t) expect(x.length).toBeLessThanOrEqual(78);
-    expect(html).toContain('viewBox="0 0 1500');
+    expect(t).toContain(longName);
+    expect(t).toContain(longContingent);
+    expect(html).toMatch(new RegExp(`textLength="312"[^>]*>${longName}<`));
+    expect(html).toMatch(new RegExp(`textLength="322"[^>]*>${longContingent}<`));
+    expect(html).toContain('viewBox="0 0 1180');
+  });
+
+  it('a name that fits its column is printed at its natural width, not stretched or compressed', () => {
+    const { html } = build({ mode: 'OFFICIAL' }, idOf('K-MISSING'));
+    const name = model.categories.find((c) => c.categoryKey === 'K-MISSING')!.pools[0]!.members[1]!
+      .displayName;
+    const short = [...html.matchAll(new RegExp(`<text [^>]*>${name}</text>`, 'g'))];
+    expect(short.length).toBeGreaterThan(0);
+    for (const m of short) expect(m[0]).not.toContain('textLength');
   });
 
   it('a lone walkover participant is still listed once (no table to carry them)', () => {

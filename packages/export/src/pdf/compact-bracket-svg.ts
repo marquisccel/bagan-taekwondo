@@ -66,24 +66,54 @@ const INTEGRATED_CONTINGENT_CHARS = 72;
  * whenever `CompactBracketOptions.columns` is given; a shorter row pitch than the 2-line fallback
  * since there is no wrapped second line. Column x-offsets/char budgets are fixed proportions of
  * `INTEGRATED_COLUMNS_LEAF_WIDTH` (see `OFFICIAL_BRACKET_AREA` in semi-prestasi-compact.ts). */
-const INTEGRATED_ROW_COLUMNS = 28;
-// Name and Kontingen are free-text fields a committee can enter arbitrarily long (a long full name,
-// a long club/school name) -- they get the most generous budgets here, with the fixed-vocabulary
-// columns (gender/division/weight class, each only ever one of a handful of short known values)
-// sized tightly instead of evenly, so a long name/contingent has real room rather than running into
-// its neighbor (previously 42/46 chars here still visibly overlapped a long name like
-// "SHANGRILLAH BATRISYIA PUTRI AL RACHMAN" into the Jenis Kelamin column next to it).
+const INTEGRATED_ROW_COLUMNS = 30;
+/** Font size of every leaf column and of the printed numbers, in SVG user units (the SVG is scaled to
+ * the page width, so a narrower overall viewBox prints everything larger). */
+const LEAF_FONT = 13;
+const NUMBER_FONT = 15;
+// Name and Kontingen are free text a committee can enter arbitrarily long; they get the wide columns.
+// The fixed-vocabulary columns (gender / division / weight class) are sized tightly. Each column has
+// a hard width: text that would not fit is compressed to it (see fitText), never clipped with an
+// ellipsis and never allowed to run into the neighbouring column.
 const LEAF_COLUMNS = [
-  { key: 'id', x: 2, chars: 7 },
-  { key: 'name', x: 50, chars: 50, bold: true },
-  { key: 'gender', x: 390, chars: 10 },
-  { key: 'division', x: 474, chars: 15 },
-  { key: 'weightClass', x: 602, chars: 7 },
-  // The last column before the leaf area ends (OFFICIAL_BRACKET_AREA.leafWidth) -- a wide enough
-  // budget that a real contingent name is never visibly clipped with an ellipsis, while still
-  // stopping short of the bracket's own connector columns that start right after leafWidth.
-  { key: 'contingent', x: 662, chars: 50 },
+  { key: 'id', x: 2, width: 44, maxChars: 7 },
+  { key: 'name', x: 50, width: 312, bold: true },
+  { key: 'gender', x: 372, width: 62 },
+  { key: 'division', x: 444, width: 96 },
+  { key: 'weightClass', x: 550, width: 44 },
+  { key: 'contingent', x: 604, width: 322 },
 ] as const;
+
+/** Rough rendered width of `text`, in the same units as `size`. Deliberately a little generous for
+ * capitals and wide letters and tight for narrow ones; only used to decide whether to compress. */
+function estimateTextWidth(text: string, size: number, bold: boolean): number {
+  let em = 0;
+  for (const ch of text) {
+    if ('WMmw@'.includes(ch)) em += 0.88;
+    else if (/[A-Z]/.test(ch)) em += 0.66;
+    else if (/[0-9]/.test(ch)) em += 0.55;
+    else if ("ijlI.,'|!:; ".includes(ch)) em += 0.28;
+    else em += 0.52;
+  }
+  return em * size * (bold ? 1.06 : 1);
+}
+
+/** One leaf column's text, compressed (glyphs and spacing) to the column's width only when it would
+ * not fit -- so a long full name or club name stays complete and readable instead of being cut off or
+ * colliding with the next column. */
+function leafColumnText(
+  col: { readonly x: number; readonly width: number; readonly bold?: boolean; readonly maxChars?: number },
+  y: number,
+  raw: string,
+): string {
+  const bold = col.bold === true;
+  // Only the registration id is ever clipped (a real one is a few digits; anything longer is not an id).
+  const text = col.maxChars !== undefined ? clip(raw, col.maxChars) : raw;
+  const opts = { size: LEAF_FONT, bold };
+  return estimateTextWidth(text, LEAF_FONT, bold) > col.width
+    ? textEl(col.x, y, text, { ...opts, fitWidth: col.width })
+    : textEl(col.x, y, text, opts);
+}
 
 /**
  * Presentation-only match numbers, in competition order: round ascending, then position ascending
@@ -131,7 +161,14 @@ function textEl(
   x: number,
   y: number,
   text: string,
-  opts: { size?: number; bold?: boolean; italic?: boolean; fill?: string; anchor?: 'start' | 'end' } = {},
+  opts: {
+    size?: number;
+    bold?: boolean;
+    italic?: boolean;
+    fill?: string;
+    anchor?: 'start' | 'end';
+    fitWidth?: number;
+  } = {},
 ): string {
   const parts = [
     `x="${x}"`,
@@ -143,6 +180,8 @@ function textEl(
   if (opts.bold) parts.push('font-weight="700"');
   if (opts.italic) parts.push('font-style="italic"');
   if (opts.anchor) parts.push(`text-anchor="${opts.anchor}"`);
+  if (opts.fitWidth !== undefined)
+    parts.push(`textLength="${opts.fitWidth}" lengthAdjust="spacingAndGlyphs"`);
   return `<text ${parts.join(' ')}>${esc(text)}</text>`;
 }
 
@@ -184,13 +223,16 @@ export function renderLoneEntrySvg(
     contingent: entry.contingent,
   };
   for (const col of LEAF_COLUMNS) {
-    const text = clip(values[col.key], col.chars);
-    const bold: boolean = 'bold' in col && col.bold;
-    if (text) parts.push(textEl(col.x, y - 3, text, { size: 12, bold }));
+    const text = values[col.key];
+    if (text) parts.push(leafColumnText(col, y - 3.5, text));
   }
   if (poolNumber != null) {
     parts.push(
-      textEl(leafWidth + colWidth + 3, y - 2.5, String(poolNumber), { size: 13, bold: true, fill: '#222' }),
+      textEl(leafWidth + colWidth + 3, y - 2.5, String(poolNumber), {
+        size: NUMBER_FONT,
+        bold: true,
+        fill: '#222',
+      }),
     );
   }
   return `<svg width="100%" viewBox="0 0 ${num(area.width)} ${num(height)}" style="display:block;height:auto" xmlns="http://www.w3.org/2000/svg" role="img">${parts.join('')}</svg>`;
@@ -263,9 +305,8 @@ export function renderCompactBracketSvg(bracket: ExportBracket, opts: CompactBra
           contingent: leaf.sublabel ?? '',
         };
         for (const col of LEAF_COLUMNS) {
-          const text = clip(values[col.key], col.chars);
-          const bold: boolean = 'bold' in col && col.bold;
-          if (text) parts.push(textEl(col.x, y - 3, text, { size: 12, bold }));
+          const text = values[col.key];
+          if (text) parts.push(leafColumnText(col, y - 3.5, text));
         }
         continue;
       }
@@ -302,7 +343,7 @@ export function renderCompactBracketSvg(bracket: ExportBracket, opts: CompactBra
     );
     if (opts.poolNumber != null)
       parts.push(
-        textEl(xOf(1) + 3, y - 2.5, String(opts.poolNumber), { size: 13, bold: true, fill: '#222' }),
+        textEl(xOf(1) + 3, y - 2.5, String(opts.poolNumber), { size: NUMBER_FONT, bold: true, fill: '#222' }),
       );
   }
 
@@ -350,12 +391,12 @@ export function renderCompactBracketSvg(bracket: ExportBracket, opts: CompactBra
       ? String(node.match.resolvedDisplayNo ?? '')
       : clip(node.match.publicCode ?? node.match.matchUid, 14);
     const below = !isFinal && codeSide.get(node.match.matchUid) === 'below';
-    const labelY = below ? y + (integrated ? 13 : 8) : y - 2.5;
+    const labelY = below ? y + (integrated ? 15 : 8) : y - 2.5;
     const status =
       !integrated && node.match.status !== 'PENDING' ? ` · ${matchStatusLabel(node.match.status)}` : '';
     parts.push(
       textEl(x + 3, labelY, `${code}${status}`, {
-        size: integrated ? 13 : 7,
+        size: integrated ? NUMBER_FONT : 7,
         bold: isFinal || integrated,
         fill: '#222',
       }),
