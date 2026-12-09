@@ -55,7 +55,40 @@ export function applyEntryCorrection(
     weightClass = parsed.kind === 'CANONICAL' ? parsed.code : null;
   }
 
-  const reasons: string[] = [];
+  // Data-quality reasons the entry already carried stay, unless this correction touched the field the
+  // reason is about. Category and class reasons are re-derived below.
+  const touchedHeight = has(correction, 'heightMm');
+  const touchedWeight = has(correction, 'weightG');
+  const touchedAge = has(correction, 'ageDivisionCode') || has(correction, 'birthYear');
+  const derivedReasons = new Set([
+    'UNKNOWN_CLASS',
+    'UNKNOWN_AGE_DIVISION',
+    'NO_CATEGORY_TEMPLATE',
+    'MOVEMENT_UNRESOLVED',
+    'CATEGORY_KEY_INCOMPLETE',
+    'AMBIGUOUS_WEIGHT_CLASS',
+  ]);
+  const reasons: string[] = old.blockingReasons.filter((r) => {
+    if (derivedReasons.has(r)) return false;
+    if (r === 'HEIGHT_WEIGHT_LIKELY_SWAPPED') return !(touchedHeight && touchedWeight);
+    if (r.startsWith('HEIGHT_')) return !touchedHeight;
+    if (r.startsWith('WEIGHT_')) return !touchedWeight;
+    if (r === 'AGE_DIVISION_CONFLICT') return !touchedAge;
+    return true;
+  });
+  const { heightMm: hRange, weightG: wRange } = ruleSet.plausibility;
+  if (
+    touchedHeight &&
+    member.heightMm !== null &&
+    (member.heightMm < hRange.min || member.heightMm > hRange.max)
+  )
+    reasons.push('HEIGHT_OUT_OF_RANGE');
+  if (
+    touchedWeight &&
+    member.weightG !== null &&
+    (member.weightG < wRange.min || member.weightG > wRange.max)
+  )
+    reasons.push('WEIGHT_OUT_OF_RANGE');
   if (!ruleSet.ageDivisions.some((d) => d.code === divisionCode)) reasons.push('UNKNOWN_AGE_DIVISION');
 
   const derived = deriveCategory(

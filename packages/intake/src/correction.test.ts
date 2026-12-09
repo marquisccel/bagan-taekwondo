@@ -55,4 +55,24 @@ describe('applyEntryCorrection', () => {
   it('returns null for an entry that is not in the snapshot', () => {
     expect(applyEntryCorrection(snapshot, ruleSet, 'nope', { weightG: 1 })).toBeNull();
   });
+
+  it('keeps a missing-weight block until the weight itself is corrected, then releases it', () => {
+    const nl = String.fromCharCode(10);
+    const csv = [HEADER, line('A3', '-42').replace(',155.00,40.00,', ',155.00,0.00,')].join(nl) + nl;
+    const r = runIntake({ sourceName: 'm.csv', bytes: new TextEncoder().encode(csv), ruleSet });
+    const e = r.snapshot!.entries[0]!;
+    expect(e.blockingReasons).toContain('WEIGHT_MISSING');
+    const stillBlocked = applyEntryCorrection(r.snapshot!, ruleSet, e.entryId, {
+      beltCode: e.members[0]!.beltCode,
+    })!;
+    expect(stillBlocked.snapshot.entries[0]!.eligibility).toBe('BLOCKED');
+    const fixed = applyEntryCorrection(r.snapshot!, ruleSet, e.entryId, { weightG: 41000 })!;
+    expect(fixed.snapshot.entries[0]!.eligibility).toBe('READY');
+  });
+
+  it('rejects an implausible corrected weight', () => {
+    const ok = byRef('A1');
+    const out = applyEntryCorrection(snapshot, ruleSet, ok.entryId, { weightG: 900000 })!;
+    expect(out.snapshot.entries.find((x) => x.entryId === ok.entryId)!.eligibility).toBe('BLOCKED');
+  });
 });

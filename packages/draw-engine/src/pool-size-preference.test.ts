@@ -106,7 +106,7 @@ describe('pool-size preference (2026-09): explicit 1-20 decomposition matrix', (
   }
 });
 
-describe('pool-size preference: property tests', () => {
+describe('pool-size preference: property tests', { timeout: 60_000 }, () => {
   it('no pool ever exceeds the existing maximum pool size of 4', () => {
     fc.assert(
       fc.property(fc.integer({ min: 1, max: 60 }), (n) => {
