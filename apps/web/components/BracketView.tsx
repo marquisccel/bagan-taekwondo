@@ -200,7 +200,7 @@ function MatchVertex({
           })}
         </div>
       ) : null}
-      {onSetDisplayNo && !isWalkoverLeaf ? (
+      {onSetDisplayNo ? (
         <DisplayNoField
           match={match}
           editable={editable}

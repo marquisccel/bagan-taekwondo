@@ -347,6 +347,20 @@ export function renderCompactBracketSvg(bracket: ExportBracket, opts: CompactBra
       );
   }
 
+  // A bye is a participant with no opponent: it still carries its own number at the end of its row.
+  if (integrated) {
+    for (const bye of geometry.byes) {
+      if (bye.match.resolvedDisplayNo == null || !leafYs.has(bye.y)) continue;
+      parts.push(
+        textEl(leafWidth + 3, yOf(bye.y) - 2.5, String(bye.match.resolvedDisplayNo), {
+          size: NUMBER_FONT,
+          bold: true,
+          fill: '#222',
+        }),
+      );
+    }
+  }
+
   for (const node of geometry.matches) {
     const x = xOf(node.column);
     const prevX = xOf(node.column - 1);

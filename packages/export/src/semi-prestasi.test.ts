@@ -55,12 +55,12 @@ describe('semiPrestasiFingerprintSubject', () => {
     // Match numbers are resolved once over the WHOLE revision (every category, every stream, in
     // one shared gender/weight-ascending order -- see model.ts), the same order the web session
     // view numbers from, so a number never disagrees between screen and paper. One side effect:
-    // changing a PRESTASI category's own match count (3 real matches vs 2, here) shifts the
+    // changing a PRESTASI category's own match count (3 matches vs 1, here) shifts the
     // resolvedDisplayNo of every category that sorts after it, including semi-prestasi ones whose
     // own content didn't change at all -- and since those shifted numbers are genuinely printed on
     // this document, its fingerprint (embedded on the page as the verification code) must change
     // too, or the same code would appear on two documents that print different numbers.
-    expect(fp(build(4), null)).not.toBe(fp(build(3), null));
+    expect(fp(build(4), null)).not.toBe(fp(build(2), null));
   });
 
   it('changes when a semi-prestasi category changes, and differs per category scope', () => {

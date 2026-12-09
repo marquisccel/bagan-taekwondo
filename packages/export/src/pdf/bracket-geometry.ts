@@ -41,9 +41,16 @@ export interface GeometryMatchNode {
   readonly prevX: number;
 }
 
+/** A bye: the advancing participant's own row, which carries the bye's printed number. */
+export interface GeometryBye {
+  readonly match: ExportMatch;
+  readonly y: number;
+}
+
 export interface BracketGeometry {
   readonly leaves: readonly GeometryLeaf[];
   readonly matches: readonly GeometryMatchNode[];
+  readonly byes: readonly GeometryBye[];
   readonly width: number;
   readonly height: number;
 }
@@ -116,6 +123,7 @@ export function computeBracketGeometry(
   }
 
   const nodes: GeometryMatchNode[] = [];
+  const byes: GeometryBye[] = [];
   for (const m of sorted) {
     // A WALKOVER match (INV-04: `real: false`) is a bye pairing, not a contest -- the persisted engine
     // output still records it (one feeder is a bye slot) so the bracket's shape stays a clean power of
@@ -129,7 +137,9 @@ export function computeBracketGeometry(
       const byeSide =
         m.feederA.kind === 'slot' && slotByPos.get(m.feederA.slot)?.isBye ? m.feederA : m.feederB;
       const advancing = byeSide === m.feederA ? m.feederB : m.feederA;
-      yByKey.set(`match:${m.matchUid}`, feederY(advancing));
+      const advancingY = feederY(advancing);
+      yByKey.set(`match:${m.matchUid}`, advancingY);
+      byes.push({ match: m, y: advancingY });
       continue;
     }
     const ay = feederY(m.feederA);
@@ -145,5 +155,5 @@ export function computeBracketGeometry(
   const maxColumn = nodes.reduce((max, n) => Math.max(max, n.column), 0);
   const width = LEAF_LABEL_WIDTH + (maxColumn + 1) * COL_WIDTH;
   const height = Math.max(leaves.length, 1) * ROW_HEIGHT + ROW_HEIGHT;
-  return { leaves, matches: nodes, width, height };
+  return { leaves, matches: nodes, byes, width, height };
 }
